@@ -72,115 +72,22 @@ struct WorkoutTab: View {
 
     var body: some View {
         ZStack {
-            NavigationStack {
-                ScrollView {
-                    VStack(spacing: 16) {
-                        #if DEBUG
-                        if ProcessInfo.processInfo.arguments.contains("uitest-diary-readout") { SessionDiaryReadout() }
-                        #endif
-                        // MARK: - Free Workout Section Header (outside card)
-                        HStack(spacing: 8) {
-                            Text(NSLocalizedString("Free Workout", comment: "Section title"))
-                                .font(.headline)
-                                .foregroundStyle(.secondary)
-                            InfoButton { showFreiInfo = true }
-                            Spacer()
-                        }
-                        .padding(.horizontal, 20)
+            navigationContent
+            if showFreeWorkoutRunner { freeWorkoutOverlay }
+            if let set = runningSet { programSessionOverlay(set) }
+            if TestProbe.isActive { IdleTimerProbe() }  // #36: Pruefelement, nur im Testmodus
+        }
+    }
 
-                        // MARK: - Free Workout Card
-                        freeWorkoutCard
-                            .padding(.horizontal, 16)
-
-                        // MARK: - Workout Programs Section Header
-                        HStack {
-                            Text(NSLocalizedString("Workout Programs", comment: "Section title"))
-                                .font(.headline)
-                                .foregroundStyle(.secondary)
-                            Spacer()
-                        }
-                        .padding(.horizontal, 20)
-                        .padding(.top, 8)
-
-                        // MARK: - Workout Program Rows
-                        ForEach(sets) { set in
-                            WorkoutProgramsView.WorkoutSetRow(
-                                set: set,
-                                play: { startProgram(set) },
-                                edit: { showingEditor = set },
-                                showInfo: { showingInfo = set }
-                            )
-                            .reminderHighlight(rowId: SessionDiary.programId(claudeItemId: set.claude?.itemId, uuid: set.id), tab: .workout)
-                            .padding(.horizontal, 16)
-                            .id(SessionDiary.programId(claudeItemId: set.claude?.itemId, uuid: set.id))
-                        }
-
-                        // MARK: - Add Set Card
-                        WorkoutProgramsView.AddSetCard {
-                            let fresh = WorkoutSet(
-                                name: NSLocalizedString("New Workout", comment: "Default workout name"),
-                                emoji: emojiChoices.randomElement() ?? "💪",
-                                phases: [],
-                                repetitions: 3
-                            )
-                            newDraftId = fresh.id
-                            showingEditor = fresh
-                        }
-                        .padding(.horizontal, 16)
-                        .padding(.bottom, 100) // Space for tab bar
-                    }
-                    .padding(.top, 8)
-                }
-                .scrollPosition($reminderScroll)
-                .onChange(of: router.highlight) { _, _ in scrollToReminderHighlight() }
-                .onChange(of: isSessionActive) { _, running in router.sessionRunning = running }
-                .toolbar {
-                    if !isSessionActive {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            Button(action: { showSettings = true }) {
-                                Image(systemName: "gearshape")
-                                    .accessibilityLabel("Settings")
-                            }
-                        }
-                    }
-                }
-                .toolbar(isSessionActive ? .hidden : .visible, for: .tabBar)
+    // MARK: - Navigation Content
+    private var navigationContent: some View {
+        NavigationStack {
+            scrollRoot
                 .fullScreenCover(isPresented: $showSettings) {
                     SettingsSheet()
                 }
-                .sheet(isPresented: $showFreiInfo) {
-                    InfoSheet(
-                        title: "Free Workout",
-                        description: "The free workout offers you a flexible HIIT timer with individually adjustable work and rest phases. You determine the intensity and the number of repetitions.",
-                        usageTips: [
-                            "Choose work time, rest time, and repetitions",
-                            "Work phase: Intense training",
-                            "Rest phase: Active or passive break",
-                            "Gong signals mark phase transitions",
-                            "Activity is automatically logged in Apple Health"
-                        ]
-                    )
-                }
-                .sheet(item: $showingEditor) { set in
-                    WorkoutProgramsView.SetEditorView(
-                        set: set,
-                        isNew: !sets.contains(where: { $0.id == set.id }),
-                        onSave: { edited in
-                            guard let updated = ClaudeStore.savingEdit(edited, original: set, in: sets,
-                                                                       modifiedAt: \.modifiedAt, now: Date(),
-                                                                       isNew: set.id == newDraftId) else { return }
-                            sets = updated
-                            saveSets()
-                        },
-                        onDelete: { id in
-                            if let i = sets.firstIndex(where: { $0.id == id }) {
-                                sets.remove(at: i)
-                            }
-                            saveSets()
-                            SmartReminderEngine.shared.scheduleNotifications()   // #178: Ziel weg -> neu planen
-                        }
-                    )
-                }
+                .sheet(isPresented: $showFreiInfo) { freiInfoSheet }
+                .sheet(item: $showingEditor) { set in editorSheet(for: set) }
                 .sheet(item: $showingInfo) { set in
                     WorkoutProgramsView.PresetInfoSheet(set: set)
                 }
@@ -193,115 +100,250 @@ struct WorkoutTab: View {
                     loadSets()
                 }
                 .alert("Health Access", isPresented: $showHealthAlert) {
-                    Button("Cancel", role: .cancel) { pendingProgramSet = nil }
-                        .accessibilityIdentifier("health.alert.cancel")
-                    Button("Allow") {
-                        if let set = pendingProgramSet {
-                            pendingProgramSet = nil
-                            Task {
-                                // Programm wird nie gesperrt: Start auch, wenn die Freigabe scheitert
-                                try? await HealthKitManager.shared.requestAuthorization()
-                                runningSet = set
-                            }
-                            return
-                        }
-                        Task {
-                            do {
-                                try await HealthKitManager.shared.requestAuthorization()
-                                if countdownBeforeStart > 0 {
-                                    showCountdown = true
-                                } else {
-                                    showFreeWorkoutRunner = true
-                                }
-                            } catch {
-                                print("HealthKit authorization failed: \(error)")
-                            }
-                        }
-                    }
-                    .accessibilityIdentifier("health.alert.allow")
+                    healthAlertButtons
                 } message: {
                     Text("This app can record your workouts in Apple Health to track your progress. Would you like to allow this?")
                 }
                 .alert("Workout won't be saved", isPresented: $showProgramSettingsHint) {
-                    Button("Settings") {
-                        pendingProgramSet = nil
-                        if let url = URL(string: UIApplication.openSettingsURLString) {
-                            UIApplication.shared.open(url)
-                        }
-                    }
-                    .accessibilityIdentifier("workout.notSaved.settings")
-                    Button("Start Anyway") {
-                        if let set = pendingProgramSet { runningSet = set }
-                        pendingProgramSet = nil
-                    }
-                    .accessibilityIdentifier("workout.notSaved.startAnyway")
+                    programSettingsHintButtons
                 } message: {
                     Text("Health doesn't allow this app to save workouts. You can change this in Settings.")
                 }
-                .fullScreenCover(isPresented: $showCountdown) {
-                    CountdownOverlayView(
-                        totalSeconds: countdownBeforeStart,
-                        onComplete: {
-                            showCountdown = false
-                            showFreeWorkoutRunner = true
-                        },
-                        onCancel: {
-                            showCountdown = false
-                        }
-                    )
-                }
-            }
-            .modifier(OverlayBackgroundEffect(isDimmed: isSessionActive))
-
-            // MARK: - Free Workout Runner Overlay
-            if showFreeWorkoutRunner {
-                // Dim gradient
-                Rectangle()
-                    .fill(
-                        LinearGradient(
-                            colors: [Color.black.opacity(0.06), Color.black.opacity(0.28)],
-                            startPoint: .top,
-                            endPoint: .bottom
-                        )
-                    )
-                    .ignoresSafeArea()
-                    .transition(.opacity)
-                    .zIndex(1)
-
-                WorkoutRunnerView(intervalSec: intervalSec, restSec: restSec, repeats: $repeats) {
-                    showFreeWorkoutRunner = false
-                }
-                .environmentObject(liveActivity)
-                .transition(.scale.combined(with: .opacity))
-                .animation(.smooth(duration: 0.3), value: showFreeWorkoutRunner)
-                .zIndex(2)
-            }
-
-            // MARK: - Workout Program Session Overlay
-            if let set = runningSet {
-                // Dim gradient
-                Rectangle()
-                    .fill(
-                        LinearGradient(
-                            colors: [Color.black.opacity(0.06), Color.black.opacity(0.28)],
-                            startPoint: .top,
-                            endPoint: .bottom
-                        )
-                    )
-                    .ignoresSafeArea()
-                    .transition(.opacity)
-                    .zIndex(1)
-
-                WorkoutProgramsView.WorkoutProgramSessionCard(set: set) {
-                    runningSet = nil
-                }
-                .environmentObject(liveActivity)
-                .environmentObject(streakManager)
-                .transition(.scale.combined(with: .opacity))
-                .zIndex(2)
-            }
-            if TestProbe.isActive { IdleTimerProbe() }  // #36: Pruefelement, nur im Testmodus
+                .fullScreenCover(isPresented: $showCountdown) { countdownCover }
         }
+        .modifier(OverlayBackgroundEffect(isDimmed: isSessionActive))
+    }
+
+    private var scrollRoot: some View {
+        ScrollView {
+            scrollContent
+        }
+        .scrollPosition($reminderScroll)
+        .onChange(of: router.highlight) { _, _ in scrollToReminderHighlight() }
+        .onChange(of: isSessionActive) { _, running in router.sessionRunning = running }
+        .toolbar { settingsToolbar }
+        .toolbar(isSessionActive ? .hidden : .visible, for: .tabBar)
+    }
+
+    private var scrollContent: some View {
+        VStack(spacing: 16) {
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("uitest-diary-readout") { SessionDiaryReadout() }
+            #endif
+            freeWorkoutHeader
+            // MARK: - Free Workout Card
+            freeWorkoutCard
+                .padding(.horizontal, 16)
+            programsHeader
+            programRows
+            addSetCard
+        }
+        .padding(.top, 8)
+    }
+
+    // MARK: - Free Workout Section Header (outside card)
+    private var freeWorkoutHeader: some View {
+        HStack(spacing: 8) {
+            Text(NSLocalizedString("Free Workout", comment: "Section title"))
+                .font(.headline)
+                .foregroundStyle(.secondary)
+            InfoButton { showFreiInfo = true }
+            Spacer()
+        }
+        .padding(.horizontal, 20)
+    }
+
+    // MARK: - Workout Programs Section Header
+    private var programsHeader: some View {
+        HStack {
+            Text(NSLocalizedString("Workout Programs", comment: "Section title"))
+                .font(.headline)
+                .foregroundStyle(.secondary)
+            Spacer()
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 8)
+    }
+
+    // MARK: - Workout Program Rows
+    private var programRows: some View {
+        ForEach(sets) { set in
+            WorkoutProgramsView.WorkoutSetRow(
+                set: set,
+                play: { startProgram(set) },
+                edit: { showingEditor = set },
+                showInfo: { showingInfo = set }
+            )
+            .reminderHighlight(rowId: SessionDiary.programId(claudeItemId: set.claude?.itemId, uuid: set.id), tab: .workout)
+            .padding(.horizontal, 16)
+            .id(SessionDiary.programId(claudeItemId: set.claude?.itemId, uuid: set.id))
+        }
+    }
+
+    // MARK: - Add Set Card
+    private var addSetCard: some View {
+        WorkoutProgramsView.AddSetCard {
+            let fresh = WorkoutSet(
+                name: NSLocalizedString("New Workout", comment: "Default workout name"),
+                emoji: emojiChoices.randomElement() ?? "💪",
+                phases: [],
+                repetitions: 3
+            )
+            newDraftId = fresh.id
+            showingEditor = fresh
+        }
+        .padding(.horizontal, 16)
+        .padding(.bottom, 100) // Space for tab bar
+    }
+
+    @ToolbarContentBuilder
+    private var settingsToolbar: some ToolbarContent {
+        if !isSessionActive {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(action: { showSettings = true }) {
+                    Image(systemName: "gearshape")
+                        .accessibilityLabel("Settings")
+                }
+            }
+        }
+    }
+
+    private var freiInfoSheet: some View {
+        InfoSheet(
+            title: "Free Workout",
+            description: "The free workout offers you a flexible HIIT timer with individually adjustable work and rest phases. You determine the intensity and the number of repetitions.",
+            usageTips: [
+                "Choose work time, rest time, and repetitions",
+                "Work phase: Intense training",
+                "Rest phase: Active or passive break",
+                "Gong signals mark phase transitions",
+                "Activity is automatically logged in Apple Health"
+            ]
+        )
+    }
+
+    private func editorSheet(for set: WorkoutSet) -> some View {
+        WorkoutProgramsView.SetEditorView(
+            set: set,
+            isNew: !sets.contains(where: { $0.id == set.id }),
+            onSave: { edited in
+                guard let updated = ClaudeStore.savingEdit(edited, original: set, in: sets,
+                                                           modifiedAt: \.modifiedAt, now: Date(),
+                                                           isNew: set.id == newDraftId) else { return }
+                sets = updated
+                saveSets()
+            },
+            onDelete: { id in
+                if let i = sets.firstIndex(where: { $0.id == id }) {
+                    sets.remove(at: i)
+                }
+                saveSets()
+                SmartReminderEngine.shared.scheduleNotifications()   // #178: Ziel weg -> neu planen
+            }
+        )
+    }
+
+    @ViewBuilder
+    private var healthAlertButtons: some View {
+        Button("Cancel", role: .cancel) { pendingProgramSet = nil }
+            .accessibilityIdentifier("health.alert.cancel")
+        Button("Allow") { allowHealthAccess() }
+            .accessibilityIdentifier("health.alert.allow")
+    }
+
+    private func allowHealthAccess() {
+        if let set = pendingProgramSet {
+            pendingProgramSet = nil
+            Task {
+                // Programm wird nie gesperrt: Start auch, wenn die Freigabe scheitert
+                try? await HealthKitManager.shared.requestAuthorization()
+                runningSet = set
+            }
+            return
+        }
+        Task {
+            do {
+                try await HealthKitManager.shared.requestAuthorization()
+                if countdownBeforeStart > 0 {
+                    showCountdown = true
+                } else {
+                    showFreeWorkoutRunner = true
+                }
+            } catch {
+                print("HealthKit authorization failed: \(error)")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var programSettingsHintButtons: some View {
+        Button("Settings") {
+            pendingProgramSet = nil
+            if let url = URL(string: UIApplication.openSettingsURLString) {
+                UIApplication.shared.open(url)
+            }
+        }
+        .accessibilityIdentifier("workout.notSaved.settings")
+        Button("Start Anyway") {
+            if let set = pendingProgramSet { runningSet = set }
+            pendingProgramSet = nil
+        }
+        .accessibilityIdentifier("workout.notSaved.startAnyway")
+    }
+
+    private var countdownCover: some View {
+        CountdownOverlayView(
+            totalSeconds: countdownBeforeStart,
+            onComplete: {
+                showCountdown = false
+                showFreeWorkoutRunner = true
+            },
+            onCancel: {
+                showCountdown = false
+            }
+        )
+    }
+
+    private var dimGradient: some View {
+        Rectangle()
+            .fill(
+                LinearGradient(
+                    colors: [Color.black.opacity(0.06), Color.black.opacity(0.28)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            )
+            .ignoresSafeArea()
+            .transition(.opacity)
+            .zIndex(1)
+    }
+
+    // MARK: - Free Workout Runner Overlay
+    @ViewBuilder
+    private var freeWorkoutOverlay: some View {
+        dimGradient
+
+        WorkoutRunnerView(intervalSec: intervalSec, restSec: restSec, repeats: $repeats) {
+            showFreeWorkoutRunner = false
+        }
+        .environmentObject(liveActivity)
+        .transition(.scale.combined(with: .opacity))
+        .animation(.smooth(duration: 0.3), value: showFreeWorkoutRunner)
+        .zIndex(2)
+    }
+
+    // MARK: - Workout Program Session Overlay
+    @ViewBuilder
+    private func programSessionOverlay(_ set: WorkoutSet) -> some View {
+        dimGradient
+
+        WorkoutProgramsView.WorkoutProgramSessionCard(set: set) {
+            runningSet = nil
+        }
+        .environmentObject(liveActivity)
+        .environmentObject(streakManager)
+        .transition(.scale.combined(with: .opacity))
+        .zIndex(2)
     }
 
     // MARK: - Free Workout Card
