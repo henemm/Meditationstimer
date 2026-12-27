@@ -1,0 +1,34 @@
+== GREEN 1 Unit: ./Scripts/mit-sperren.sh xcodebuild test ... -only-testing:LeanHealthTimerTests/WorkoutAbbauQuelltextTests (exit 0) ==
+** TEST SUCCEEDED **
+Test case 'WorkoutAbbauQuelltextTests.testEndSessionHatPresentableUndSpeichertWeiter()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (48168)' (0.003 seconds)
+Test case 'WorkoutAbbauQuelltextTests.testOnDisappearBeendetOhneBlatt()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (48168)' (0.001 seconds)
+Test case 'WorkoutAbbauQuelltextTests.testTaskPrueftSessionEndedVorIdleTimer()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (48168)' (0.001 seconds)
+Ergebnis: 3 Tests ausgefuehrt, 3 passed, 0 failed
+
+== GREEN 2 UI: UITEST_NO_RETRY=1 ./Scripts/mit-sperren.sh ./Scripts/run-uitests.sh WorkoutAufraeumenUITests/ (exit 0) ==
+Test Case '-[LeanHealthTimerUITests.WorkoutAufraeumenUITests testAbbruchImStartvorlaufGibtBildschirmsperreFrei]' passed (38.598 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutAufraeumenUITests testDeepLinkImHintergrundRaeumtAuf]' passed (50.939 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutAufraeumenUITests testReiterwechselImTrainingRaeumtAuf]' passed (39.981 seconds).
+Test Suite 'WorkoutAufraeumenUITests' passed at 2026-12-27 12:39:43.800.
+** TEST SUCCEEDED **
+  ✅ ALLE TESTS BESTANDEN
+Ergebnis: 3 Tests ausgefuehrt, 3 passed, 0 failed
+
+== GREEN 3 UI: UITEST_NO_RETRY=1 ./Scripts/mit-sperren.sh ./Scripts/run-uitests.sh SessionFeedbackUITests/ (exit 0) ==
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testBlattZeigtRueckmeldungOhneVorauswahl]' passed (110.326 seconds).
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testNatuerlichesEndeIstBeendet]' passed (339.926 seconds).
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testSpeichernSchreibtRueckmeldungInsTagebuch]' passed (117.599 seconds).
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testUeberspringenLaesstRueckmeldungLeer]' passed (108.362 seconds).
+Test Suite 'SessionFeedbackUITests' passed at 2026-12-27 13:03:24.949.
+** TEST SUCCEEDED **
+  ✅ ALLE TESTS BESTANDEN
+Ergebnis: 4 Tests ausgefuehrt, 4 passed, 0 failed
+
+Gesamt (aus den passed-Zeilen oben gezaehlt): Executed 10 tests, with 0 failures
+
+== Nachlauf nach Rebase auf origin/main 9036a6b8 (enthaelt #31 Dauerton): WorkoutAufraeumenUITests/ ==
+Test Case '-[LeanHealthTimerUITests.WorkoutAufraeumenUITests testAbbruchImStartvorlaufGibtBildschirmsperreFrei]' passed (39.038 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutAufraeumenUITests testDeepLinkImHintergrundRaeumtAuf]' passed (51.402 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutAufraeumenUITests testReiterwechselImTrainingRaeumtAuf]' passed (38.152 seconds).
+  ✅ ALLE TESTS BESTANDEN
+Executed 3 tests, with 0 failures
