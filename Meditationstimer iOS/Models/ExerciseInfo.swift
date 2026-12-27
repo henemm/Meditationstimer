@@ -65,6 +65,13 @@ enum ExerciseCategory: String, CaseIterable {
     case warmup = "Aufwärmen"
     case cooldown = "Cool-Down"
 
+    /// Anzeigetext in der Sprache der App (#91); `rawValue` bleibt der deutsche Wert für Speicherung und Abbildung.
+    var localizedName: String { localizedName(bundle: .main) }
+
+    func localizedName(bundle: Bundle) -> String {
+        NSLocalizedString("exercise.category.\(self)", tableName: nil, bundle: bundle, value: rawValue, comment: "Exercise category")
+    }
+
     var emoji: String {
         switch self {
         case .strength: return "💪"

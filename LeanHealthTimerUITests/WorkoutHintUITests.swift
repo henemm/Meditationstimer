@@ -415,5 +415,7 @@ final class WorkoutHintUITests: XCTestCase {
         XCTAssertTrue(instructions.waitForExistence(timeout: 10), "Anleitungstext fehlt")
         XCTAssertFalse(effect.label.isEmpty, "Wirkung leer")
         XCTAssertFalse(instructions.label.isEmpty, "Anleitung leer")
+        // #91: Kategorie im Wortlaut der App-Sprache aus dem Katalog (Planke = core)
+        XCTAssertEqual(element("exerciseDetail.category").label, UITestCatalog.text("exercise.category.core"), "Kategorie")
     }
 }

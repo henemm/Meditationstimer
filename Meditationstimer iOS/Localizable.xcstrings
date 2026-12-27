@@ -4164,6 +4164,15 @@
         }
       }
     },
+    "exercise.category.strength" : {"comment" : "Exercise category", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Kraft"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Strength"}}}},
+    "exercise.category.stretching" : {"comment" : "Exercise category", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Dehnung"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Stretching"}}}},
+    "exercise.category.core" : {"comment" : "Exercise category", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Core"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Core"}}}},
+    "exercise.category.cardio" : {"comment" : "Exercise category", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Cardio"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Cardio"}}}},
+    "exercise.category.legs" : {"comment" : "Exercise category", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Beine"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Legs"}}}},
+    "exercise.category.upperBody" : {"comment" : "Exercise category", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Oberkörper"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Upper Body"}}}},
+    "exercise.category.fullBody" : {"comment" : "Exercise category", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Ganzkörper"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Full Body"}}}},
+    "exercise.category.warmup" : {"comment" : "Exercise category", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Aufwärmen"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Warm-up"}}}},
+    "exercise.category.cooldown" : {"comment" : "Exercise category", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Cool-Down"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Cool-down"}}}},
     "exercise.highKnees.instructions" : {
       "comment" : "Instructions for High Knees exercise",
       "localizations" : {

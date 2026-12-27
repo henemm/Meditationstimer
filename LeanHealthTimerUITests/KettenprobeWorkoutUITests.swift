@@ -424,8 +424,8 @@ final class KettenprobeWorkoutUITests: KettenprobeUITestCase {
         schliesse(name)
 
         oeffneUebungsblatt(name)
-        let kategorien = try gelesen("forms", ["kind": "exercise"])["categories"] as? [KetteJson] ?? []
-        let kategorie = try XCTUnwrap(kategorien.first { $0["id"] as? String == felder["category"] as? String }?["name"] as? String)
+        // Wortlaut der Kategorie kommt aus dem Katalog in der Sprache der App (#91), nicht aus dem deutschen Dienstnamen.
+        let kategorie = UITestCatalog.text("exercise.category.\(try XCTUnwrap(felder["category"] as? String))")
         XCTAssertEqual(currentLabel(app.meditationElement("exerciseDetail.category")), kategorie, "Kategorie im Uebungs-Blatt")
         for feld in ["effect", "instructions", "notes"] {
             XCTAssertEqual(currentLabel(app.meditationElement("exerciseDetail.\(feld)")), try XCTUnwrap(felder[feld] as? String), feld)
