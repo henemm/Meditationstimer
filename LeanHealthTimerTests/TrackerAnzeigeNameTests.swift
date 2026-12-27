@@ -54,10 +54,10 @@ final class TrackerAnzeigeNameTests: XCTestCase {
 
     // AC-4
     func testAnsichtenNutzenDisplayName() throws {
-        for pfad in ["Meditationstimer iOS/Tracker/LevelSelectionView.swift", "Meditationstimer iOS/SmartRemindersView.swift", "Meditationstimer iOS/Views/DayDetailSheet.swift"] {
+        for pfad in ["Meditationstimer iOS/Tracker/LevelSelectionView.swift", "Meditationstimer iOS/SmartRemindersView.swift", "Meditationstimer iOS/Views/DayDetailSheet.swift", "Meditationstimer iOS/Views/HabitStripView.swift"] {
             let text = try String(contentsOf: Self.root.appendingPathComponent(pfad), encoding: .utf8)
             XCTAssertTrue(text.contains("displayName"), "\(pfad): displayName fehlt")
-            for roh in ["Text(tracker.name)", "Text(\"\\(tracker.icon) \\(tracker.name)\")", ".navigationTitle(tracker.name)", "Text(row.name)"] {
+            for roh in ["Text(tracker.name)", "Text(\"\\(tracker.icon) \\(tracker.name)\")", ".navigationTitle(tracker.name)", "Text(row.name)", "Text(tracker.name)", ".accessibilityLabel(tracker.name)"] {
                 XCTAssertFalse(text.contains(roh), "\(pfad): roher Name \(roh)")
             }
         }

@@ -29,7 +29,7 @@ Gespeichert wird der englische Schlüssel (`TrackerPreset.name`). Anzeige ohne �
 1. **Eine Quelle:** `Tracker.displayName` (Services/TrackerModels.swift) = die bestehende Zeile aus `TrackerRow`. `TrackerRow`, `LevelSelectionView` (Titel und Navigationstitel) und `SmartRemindersView` (Auswahl) nutzen sie. Schlüssel ohne Katalogeintrag (eigene Namen, Lieferungen von Claude) kommen unverändert zurück.
 2. **Katalog:** fehlende Schlüssel ergänzt, Deutsch = `TrackerPreset.localizedName` bzw. übliche Stufenwörter, Englisch = Schlüssel. Vor der Änderung Hauptstand geholt (#91 ändert dieselbe Datei).
    *Alternative:* `preset.localizedName` beim Anlegen speichern; verworfen, weil gespeicherte Namen sprachfest wären und Bestand nicht mitzöge.
-3. Nicht angefasst: `HabitStripView` (Gewohnheiten von Claude).
+3. ~~Nicht angefasst: `HabitStripView`~~ — abgelöst durch F002 (Klarstellungen).
 
 ## Acceptance Criteria
 
@@ -53,3 +53,5 @@ Unit-Test `TrackerAnzeigeNameTests` liest den Katalog (Muster `UITestCatalog`) u
 ## Klarstellungen
 
 - Adversary F001 (2026-12-27, Tech Lead): Das Ticketziel „überall“ gilt; `DayDetailSheet` (Tagesdetail) zeigt den Namen ebenfalls über `displayName` (Feld in `TrackerDayEntries.Row`). Test AC-4 prüft auch dessen Quelltext. Scope erweitert um `Services/TrackerDayEntries.swift` und `Views/DayDetailSheet.swift`.
+- Adversary F002 (Tech Lead): `HabitStripView` zeigt Vorlagen-Tracker (z. B. Stimmung) in der Kalender-Leiste; `displayName` lässt Namen aus Lieferungen von Claude unverändert, daher kein Widerspruch zu Entscheidung 3. Titel und Bedienhilfe-Beschriftung nutzen `displayName`; Test AC-4 prüft die Datei mit.
+- Adversary F003 (Tech Lead): Die Ziel-Zeile der Challenge-Karte zeigt den Namen aus der Lieferung von Claude bzw. dem versteckten Challenge-Tracker; das ist kein Vorlagenname und bleibt außerhalb von #97.
