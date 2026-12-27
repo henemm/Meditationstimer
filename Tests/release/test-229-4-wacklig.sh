@@ -24,6 +24,7 @@ case "$*" in *"list devices"*) echo "    iPhone 17 Pro (00000000-0000-0000-0000-
 ATTRAPPE
 cat >"$TMP/bin/xcodebuild" <<'ATTRAPPE'
 #!/bin/sh
+case "$*" in *-showBuildSettings*) exit 0 ;; esac   # Aufräumschritt (#358): kein Testlauf, nichts löschen
 n=$(($(cat "$FALL/zaehler" 2>/dev/null || echo 0) + 1)); echo "$n" >"$FALL/zaehler"
 cat "$FALL/versuch$n"
 ATTRAPPE
@@ -54,7 +55,7 @@ nennt() { printf '%s\n' "$AUS" | grep -qF -- "$1"; check "$NAME: Ausgabe nennt �
 nennt_nicht() { ! printf '%s\n' "$AUS" | grep -qF -- "$1"; check "$NAME: Ausgabe ohne „$1“" $? "steht da: $(printf '%s\n' "$AUS" | grep -F -- "$1" | head -3)"; }
 # Letzte Aussage des Laufs: die Zeile zwischen den beiden Strichen des Abschlusses.
 abschluss() {
-  local zeile; zeile=$(printf '%s\n' "$AUS" | grep -E 'BESTANDEN|FEHLGESCHLAGEN|KEIN GRÜN' | tail -1)
+  local zeile; zeile=$(printf '%s\n' "$AUS" | grep -E 'BESTANDEN|FEHLGESCHLAGEN|KEIN GRÜN|KEIN TEST' | tail -1)
   printf '%s' "$zeile" | grep -qF -- "$1"; check "$NAME: Abschlusszeile „$1“" $? "war „${zeile}“"
 }
 protokoll() { grep -qF -- "$1" "$TMP/xcuitest_output.log"; check "$NAME: Protokoll nennt „$1“" $? "fehlt"; }
@@ -125,11 +126,20 @@ fall "Bau gescheitert"
 printf 'Foo.swift:1:1: error: kaputt\n** TEST FAILED **\n' | versuch 1
 fahre; code 1; nennt_nicht "WACKLIG"; abschluss "$ROT"
 
-# Ein Nulllauf (#33) bleibt, wie er ist: kein Test heißt wacklig; gezählt wird er ohnehin nur über „Executed N tests“.
-fall "kein einziger Test"
+# Nulllauf (#33, #29): TEST SUCCEEDED ohne ausgeführten Test ist rot, nie grün.
+KEINTEST="KEIN TEST AUSGEFÜHRT"
+fall "kein einziger Test (Executed 0)"
 erfolg 0 | versuch 1
-fahre; code 0; nennt_nicht "WACKLIG"
+fahre; code 1; nennt_nicht "$GRUEN"; abschluss "$KEINTEST"
+
+fall "Erfolg ganz ohne Executed-Zeile"
+printf '** TEST SUCCEEDED **\n' | versuch 1
+fahre; code 1; nennt_nicht "$GRUEN"; abschluss "$KEINTEST"
+
+fall "ein einziger Test (Executed 1 test)"
+{ gruen "$A"; printf '\t Executed 1 test, with 0 failures (0 unexpected) in 1.0 (1.1) seconds\n** TEST SUCCEEDED **\n'; } | versuch 1
+fahre; code 0; abschluss "$GRUEN"
 
 echo "---"
-echo "Executed $((PASS+FAIL)) checks, $PASS passed, $FAIL failed"
+echo "Executed $((PASS+FAIL)) tests, with $FAIL failures"
 [ "$FAIL" -eq 0 ]

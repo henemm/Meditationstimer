@@ -200,7 +200,7 @@ gemeinsamen Simulator leeren, wenn er über der Grenze liegt; eigene Läufe dahe
 Ohne Schrägstrich baut das Skript den Filter `LeanHealthTimerUITests/LeanHealthTimerUITests/<methode>`
 — es unterstellt, die Testklasse heiße wie das Target. Trifft der Filter nichts, läuft **kein einziger
 Test**, `xcodebuild` meldet trotzdem `** TEST SUCCEEDED **`, und das Skript druckt „ALLE TESTS
-BESTANDEN" (#33, #29 — beide offen). Am 2026-09-23 hat das in der Abschlussvalidierung von #25d
+BESTANDEN" (#33, #29). Seit #33 meldet das Skript in diesem Fall „KEIN TEST AUSGEFÜHRT“ und endet mit 1 (Prüfung `Tests/release/test-229-4-wacklig.sh`). Am 2026-09-23 hat das in der Abschlussvalidierung von #25d
 beinahe ein falsches Grün durchgewinkt.
 
 **Ein Testlauf gilt nur als bestanden, wenn im Protokoll `Executed N tests` mit N ≥ 1 steht.**

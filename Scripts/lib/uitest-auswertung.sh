@@ -26,14 +26,22 @@ uitest_tests() {
     }' "$@"
 }
 
+# uitest_ausgefuehrt <protokoll>: größte Zahl aus den Zeilen „Executed N test(s)“ (xcodebuild meldet je Suite und gesamt), 0 ohne
+# solche Zeile. Nur N >= 1 belegt, dass ein Test lief; „TEST SUCCEEDED“ allein tut das nicht (#33, #29).
+uitest_ausgefuehrt() {
+  LC_ALL=C sed -n 's/.*Executed \([0-9][0-9]*\) tests\{0,1\}.*/\1/p' "$1" 2>/dev/null | sort -n | tail -1 | grep . || echo 0
+}
+
 # uitest_abschluss <protokoll> [<protokoll des ersten Versuchs>]: druckt das Ergebnis eines Aufrufs, vermerkt wacklige Tests auch
-# im Protokoll. Rückgabe: 0 alles grün, 1 rot, 3 kein dauerhaftes Rot, aber mindestens ein wackliger Test.
+# im Protokoll. Rückgabe: 0 alles grün (mit N >= 1 ausgeführten Tests), 1 rot oder kein Test gelaufen, 3 kein dauerhaftes Rot, aber mindestens ein wackliger Test.
 uitest_abschluss() {
   local log="$1" strich="═══════════════════════════════════════════════════════════════════════" wacklig rot offen code=1
   [ -f "$log" ] || : >"$log"
   wacklig=$(uitest_tests wacklig "$@"); rot=$(uitest_tests rot "$@"); offen=$(uitest_tests offen "$@")
   if [ -z "$rot$wacklig" ]; then
-    if grep -q "TEST SUCCEEDED" "$log"; then code=0; fi
+    if grep -q "TEST SUCCEEDED" "$log"; then
+      if [ "$(uitest_ausgefuehrt "$log")" -ge 1 ]; then code=0; else code=4; fi
+    fi
   elif [ -z "$rot$offen" ] && grep -qE "TEST (SUCCEEDED|FAILED)" "$log"; then
     code=3
   fi
@@ -43,6 +51,7 @@ uitest_abschluss() {
   case "$code" in
     0) echo "  ✅ ALLE TESTS BESTANDEN" ;;
     3) echo "  ⚠️  KEIN GRÜN: wacklige Tests (im selben Aufruf rot und grün)" ;;
+    4) echo "  ❌ KEIN TEST AUSGEFÜHRT (kein „Executed N tests“ mit N >= 1; Filter prüfen)" ;;
     *) echo "  ❌ TESTS FEHLGESCHLAGEN" ;;
   esac
   echo "$strich"
@@ -57,5 +66,6 @@ uitest_abschluss() {
     grep -h "failed" "$@" 2>/dev/null || echo "  (keine Details verfügbar)"
     echo ""
   fi
+  [ "$code" -eq 4 ] && return 1
   return "$code"
 }
