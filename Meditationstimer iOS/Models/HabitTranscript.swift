@@ -80,7 +80,7 @@ enum HabitTranscript {
             var item = frame(plan)
             item?["ended"] = stop?.ended
             item?["progress"] = Rules.compact(["days": days(plan, trackers, now: today, calendar: calendar),
-                                               "goals": goals.isEmpty ? nil : goals, "extendedBy": 0])
+                                               "goals": goals.isEmpty ? nil : goals, "extendedBy": plan.extendedBy ?? 0])   // #380
             return item
         }
     }

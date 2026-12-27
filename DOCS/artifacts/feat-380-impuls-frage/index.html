@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impuls-Challenge: Frage bei ausgelassenem Tag</title>
+<style>
+:root{--page:#ECECF1;--ink:#1B1B22;--muted:#5D5D6B;--rule:#D4D4DD;--bg:#F2F2F7;--card:#fff;--fill:#E5E5EA;--sec:#8A8A8E;--blue:#007AFF;--green:#34C759;--dot:#C7C7CC}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 -apple-system,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 16px 48px;display:grid;gap:22px}
+h1{font-size:26px;margin:0}p{margin:0;max-width:70ch}.muted{color:var(--muted)}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.lab{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}.rec{color:#1f9d45;font-weight:600}
+.phone{background:var(--bg);border-radius:28px;border:1px solid var(--rule);padding:18px 12px;display:grid;gap:10px;align-content:start;min-height:330px}
+.h{font-size:19px;color:var(--sec);padding:0 4px}
+.card{background:var(--card);border-radius:20px;padding:14px;display:grid;gap:9px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.top{display:flex;align-items:center;gap:8px}.top b{font-size:16px}.top .d{margin-left:auto;font-size:14px;color:var(--sec)}.more{color:var(--sec);font-size:18px}
+.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--dot);display:block}.dots .g{background:var(--green)}.dots .b{background:var(--blue)}
+.mom{font-size:12px;color:var(--sec)}.btn{background:var(--blue);color:#fff;border-radius:999px;font-weight:700;font-size:13px;padding:6px 16px;justify-self:start}
+.q{background:var(--bg);border-radius:14px;padding:10px;display:grid;gap:8px}.q p{font-size:14px}
+.opts{display:grid;gap:6px}.opts span{background:var(--card);border:1px solid var(--fill);border-radius:999px;text-align:center;font-size:14px;padding:7px 10px;color:var(--blue)}
+.opts span.s{color:var(--sec)}
+.link{font-size:13px;color:var(--blue)}
+.sheet{background:#fff;border-radius:16px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.18);display:grid;font-size:15px;text-align:center}
+.sheet span{padding:9px;border-top:1px solid var(--fill);color:var(--blue)}.sheet span:first-child{border:0;color:var(--sec);font-size:13px}
+</style></head><body><div class="wrap">
+<h1>Impuls-Challenge: Frage bei ausgelassenem Tag (#380)</h1>
+<p class="muted">Beispiel: Challenge „7 Tage ruhiger Abend“, heute ist Tag 4, Tag 2 wurde ausgelassen. Nur hell. Die Karte „Heute“ ist wie in der App (Punkte grün erledigt, blau heute, grau ausgelassen).</p>
+<div class="row">
+<div><div class="lab">Heute</div><div class="phone"><div class="h">Heute</div><div class="card">
+<div class="top"><span>🌙</span><b>7 Tage ruhiger Abend</b><span class="d">Tag 4 von 7</span><span class="more">···</span></div>
+<div class="dots"><i class="g"></i><i></i><i class="g"></i><i class="b"></i><i></i><i></i><i></i></div>
+<div class="mom">☾ Abends</div><div>Lege heute das Telefon eine Stunde vor dem Schlafen weg.</div><div class="btn">Abschließen</div></div></div>
+<p class="muted" style="margin-top:8px">Tag 2 ist grau, die App fragt nichts.</p></div>
+
+<div><div class="lab">Entwurf A <span class="rec">· Empfehlung</span></div><div class="phone"><div class="h">Heute</div><div class="card">
+<div class="top"><span>🌙</span><b>7 Tage ruhiger Abend</b><span class="d">Tag 4 von 7</span><span class="more">···</span></div>
+<div class="dots"><i class="g"></i><i></i><i class="g"></i><i class="b"></i><i></i><i></i><i></i></div>
+<div class="q"><p>Tag 2 ist ausgefallen. Was möchtest du tun?</p><div class="opts"><span>Nachholen</span><span>Um einen Tag verlängern</span><span class="s">So lassen</span></div></div>
+<div class="mom">☾ Abends</div><div>Lege heute das Telefon eine Stunde vor dem Schlafen weg.</div><div class="btn">Abschließen</div></div></div>
+<p class="muted" style="margin-top:8px">Die Frage steht in der Karte und bleibt, bis du antwortest. Eine Antwort gilt für diesen Tag, danach keine Frage mehr dazu.</p></div>
+
+<div><div class="lab">Entwurf B · Alternative</div><div class="phone"><div class="h">Heute</div><div class="card">
+<div class="top"><span>🌙</span><b>7 Tage ruhiger Abend</b><span class="d">Tag 4 von 7</span><span class="more">···</span></div>
+<div class="dots"><i class="g"></i><i></i><i class="g"></i><i class="b"></i><i></i><i></i><i></i></div>
+<div class="link">Tag 2 ausgefallen – was jetzt?</div>
+<div class="mom">☾ Abends</div><div>Lege heute das Telefon eine Stunde vor dem Schlafen weg.</div><div class="btn">Abschließen</div></div>
+<div class="sheet"><span>Tag 2 ausgefallen</span><span>Nachholen</span><span>Um einen Tag verlängern</span><span>So lassen</span></div></div>
+<p class="muted" style="margin-top:8px">Nur eine leise Zeile; die drei Antworten erscheinen erst nach dem Tippen (Apple-Auswahlblatt). Ruhiger, aber ein Schritt mehr.</p></div>
+</div>
+<p><b>Gleich in beiden:</b> Ohne ausgelassenen Tag erscheint nichts. „Nachholen“ trägt den Tag als erledigt ein (nicht bei Ziel-Tagen, die sich aus Meditation/Workout füllen: dort nur verlängern oder so lassen). „Verlängern“ macht aus „Tag 4 von 7“ „Tag 4 von 8“. „So lassen“ ändert nichts. Die Zahl „x von 7 Tagen“ am Ende (#379) nutzt dieselbe Gesamtzahl.</p>
+</div></body></html>

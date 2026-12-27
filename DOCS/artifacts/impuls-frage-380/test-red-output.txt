@@ -1,0 +1,39 @@
+# #380 TDD RED, 2026-12-27 12:15 CET
+
+## UI: ChallengeFrageUITests (Executed 6 tests lt. Einzelergebnissen unten: 5 rot, 1 gruen = Gegenprobe ohne Luecke)
+Test Case '-[LeanHealthTimerUITests.ChallengeFrageUITests testFrageErscheintBeiAusgelassenemTag]' failed 
+Test Case '-[LeanHealthTimerUITests.ChallengeFrageUITests testKeineFrageOhneAusgelassenenTag]' passed 
+Test Case '-[LeanHealthTimerUITests.ChallengeFrageUITests testMehrereAusgelasseneTageNacheinander]' failed 
+Test Case '-[LeanHealthTimerUITests.ChallengeFrageUITests testNachholenMachtTagErledigt]' failed 
+Test Case '-[LeanHealthTimerUITests.ChallengeFrageUITests testSoLassenAendertNichtsUndBleibtBeantwortet]' failed 
+Test Case '-[LeanHealthTimerUITests.ChallengeFrageUITests testVerlaengernErhoehtGesamtzahl]' failed 
+Test Case '-[LeanHealthTimerUITests.ChallengeFrageUITests testFrageErscheintBeiAusgelassenemTag]' failed 
+Test Case '-[LeanHealthTimerUITests.ChallengeFrageUITests testMehrereAusgelasseneTageNacheinander]' failed 
+Test Case '-[LeanHealthTimerUITests.ChallengeFrageUITests testNachholenMachtTagErledigt]' failed 
+Test Case '-[LeanHealthTimerUITests.ChallengeFrageUITests testSoLassenAendertNichtsUndBleibtBeantwortet]' failed 
+Test Case '-[LeanHealthTimerUITests.ChallengeFrageUITests testVerlaengernErhoehtGesamtzahl]' failed 
+ChallengeFrageUITests.swift:114: error: -[LeanHealthTimerUITests.ChallengeFrageUITests testSoLassenAendertNichtsUndBleibtBeantwortet] : XCTAssertTrue failed - challengeMissed.leave_claude.handy-beim-essen-weg-s3h4p6 fehlt
+ChallengeFrageUITests.swift:135: error: -[LeanHealthTimerUITests.ChallengeFrageUITests testMehrereAusgelasseneTageNacheinander] : XCTAssertTrue failed - Frage 1 von 3 fehlt
+ChallengeFrageUITests.swift:58: error: -[LeanHealthTimerUITests.ChallengeFrageUITests testFrageErscheintBeiAusgelassenemTag] : XCTAssertTrue failed - challengeMissed_claude.handy-beim-essen-weg-s3h4p6 fehlt in der Karte
+ChallengeFrageUITests.swift:78: error: -[LeanHealthTimerUITests.ChallengeFrageUITests testNachholenMachtTagErledigt] : XCTAssertTrue failed - challengeMissed.makeUp_claude.handy-beim-essen-weg-s3h4p6 fehlt
+ChallengeFrageUITests.swift:96: error: -[LeanHealthTimerUITests.ChallengeFrageUITests testVerlaengernErhoehtGesamtzahl] : XCTAssertTrue failed - challengeMissed.extend_claude.handy-beim-essen-weg-s3h4p6 fehlt
+
+## Unit ChallengeFrageKernTests: Kompilierfehler (API fehlt) - Auszug
+ChallengeFrageKernTests.swift:104:11: error: value of type 'ClaudeStoredChallenge' has no member 'extendedBy'
+ChallengeFrageKernTests.swift:112:11: error: value of type 'ClaudeStoredChallenge' has no member 'madeUpDays'
+ChallengeFrageKernTests.swift:112:42: error: value of type 'ClaudeStoredChallenge' has no member 'askedDays'
+ChallengeFrageKernTests.swift:114:27: error: value of type 'ChallengeTodayItem' has no member 'missedDay'
+ChallengeFrageKernTests.swift:121:96: error: extra argument 'asked' in call
+ChallengeFrageKernTests.swift:123:54: error: value of type 'ChallengeProgress.Decisions' has no member 'asked'
+ChallengeFrageKernTests.swift:123:61: error: use [:] to get an empty dictionary literal
+ChallengeFrageKernTests.swift:135:30: error: value of type 'ClaudeStoredChallenge' has no member 'extendedBy'
+ChallengeFrageKernTests.swift:136:30: error: value of type 'ClaudeStoredChallenge' has no member 'madeUpDays'
+ChallengeFrageKernTests.swift:137:30: error: value of type 'ClaudeStoredChallenge' has no member 'askedDays'
+ChallengeFrageKernTests.swift:139:29: error: value of type 'ChallengeTodayItem' has no member 'missedDay'
+ChallengeFrageKernTests.swift:145:11: error: value of type 'ClaudeStoredChallenge' has no member 'extendedBy'
+ChallengeFrageKernTests.swift:145:29: error: value of type 'ClaudeStoredChallenge' has no member 'madeUpDays'
+ChallengeFrageKernTests.swift:145:60: error: value of type 'ClaudeStoredChallenge' has no member 'askedDays'
+
+## Unit ClaudeAnswerMissedDayTests: Kompilierfehler
+ClaudeAnswerMissedDayTests.swift:53:42: error: 'MissedDayAnswer' is not a member type of enum 'Lean_Health_Timer.ClaudeStore'
+(Beide Unit-Dateien gemeinsam: Build der Test-Bundles scheitert, ** TEST FAILED **, 0 Tests ausgefuehrt)
