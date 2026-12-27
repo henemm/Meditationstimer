@@ -82,4 +82,28 @@ final class WorkoutAufraeumenUITests: XCTestCase {
         XCTAssertTrue(waitForValue("off", timeout: 10), "Nach Reiterwechsel bleibt die Bildschirmsperre aus")
         XCTAssertFalse(element("workout.training.close").exists, "Trainingskarte steht nach Reiterwechsel noch")
     }
+
+    /// #14: Nach mehr als 3 s Training wechselt ein Link aus dem Hintergrund den Reiter. Zurueck im Workout-Reiter
+    /// ist die Karte weg und die Bildschirmsperre frei (kein Zombie, der den Bildschirm wieder wach haelt).
+    func testDeepLinkImHintergrundRaeumtAuf() throws {
+        launch(countdown: 0)
+        openWorkoutTab()
+        startPreset(until: element("workout.training.close"))
+        XCTAssertTrue(waitForValue("on", timeout: 5), "Im Training haelt die App den Bildschirm wach")
+        Thread.sleep(forTimeInterval: 5)  // ueber der Mindestdauer (3 s), damit Health/Bewertung greifen wuerden
+
+        XCUIDevice.shared.press(.home)
+        let url = try XCTUnwrap(URL(string: "henemm-lht://start?tab=atem&preset=Box%20Breathing"))
+        XCUIDevice.shared.system.open(url)
+        // Moegliche System-Rueckfrage zum Oeffnen: zweiter Knopf = Oeffnen (in jeder Sprache)
+        let alert = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+        if alert.waitForExistence(timeout: 3), alert.buttons.count == 2 { alert.buttons.element(boundBy: 1).tap() }
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 15), "App kommt nach dem Link nicht nach vorn")
+
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 10), "Tab-Leiste fehlt nach dem Link")
+        app.tapWithoutIdleWait(app.tabBars.buttons.element(boundBy: 1))
+        Thread.sleep(forTimeInterval: 2)  // ein Neustart der Karte (.task) setzt die Sperre sonst gleich wieder
+        XCTAssertTrue(waitForValue("off", timeout: 10), "Nach dem Link haelt die App den Bildschirm weiter wach")
+        XCTAssertFalse(element("workout.training.close").exists, "Trainingskarte steht nach dem Link noch")
+    }
 }

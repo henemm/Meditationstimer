@@ -682,6 +682,8 @@ enum WorkoutProgramsView {
             .liveHeldProbe()  // #247 AC-3: was ActivityKit haelt, nur UI-Test
             #endif
             .task {
+                guard !sessionEnded else { return }  // #14: nach Ende beim Zurueckkehren nicht neu starten
+
                 // 0. Prepare audio session
                 sounds.prepare()
 
@@ -728,7 +730,8 @@ enum WorkoutProgramsView {
                 // (Aufraeumpfad bei Reiterwechsel/abgebrochenem Startvorlauf).
                 guard !isInBackground else { return }
                 Task {
-                    await endSession(manual: true)
+                    // #14: Karte unsichtbar, Blatt/Hinweis erschiene nie -> ohne Blatt speichern und schliessen
+                    await endSession(manual: true, presentable: false)
                 }
             }
             .sheet(isPresented: $showEffortSheet, onDismiss: { close() }) {  // #36: auch bei Wegwischen schliesst die Karte
@@ -918,7 +921,7 @@ enum WorkoutProgramsView {
             Task { await liveActivity.update(phase: phase, endDate: endDate, phaseEndDate: phaseEnd, isPaused: paused, step: step) }
         }
 
-        func endSession(manual: Bool) async {
+        func endSession(manual: Bool, presentable: Bool = true) async {
             print("[WorkoutPrograms] endSession(manual: \(manual)) called")
 
             // Guard: Prevent double execution (callback + onDisappear); Flag vor jedem await
@@ -943,7 +946,7 @@ enum WorkoutProgramsView {
             await playClosingSound(manual: manual)
             sounds.stopKeepAlive()  // #31: nach dem Schlussgong, Abbruch laeuft ueber denselben Weg
 
-            if await logSession() { return }  // Effort-Sheet ruft close()
+            if await logSession(presentable: presentable) { return }  // Effort-Sheet ruft close()
 
             print("[WorkoutPrograms] close() called")
             close()
@@ -960,7 +963,8 @@ enum WorkoutProgramsView {
         }
 
         /// Schreibt die Sitzung nach HealthKit. Liefert `true`, wenn das Effort-Sheet erscheint.
-        private func logSession() async -> Bool {
+        /// `presentable == false` (#14): speichert, zeigt aber weder Blatt noch Speicherhinweis.
+        private func logSession(presentable: Bool) async -> Bool {
             guard let clock, clock.meetsMinimum else { return false }
             do {
                 let result = try await WorkoutSessionLog.write(
@@ -969,6 +973,7 @@ enum WorkoutProgramsView {
                     logger: logger
                 )
                 if WorkoutSaveCheck.failed(result) {
+                    guard presentable else { return false }
                     showSaveFailedAlert = true  // #122: Karte schliesst nach Bestaetigung
                     return true
                 }
@@ -978,14 +983,14 @@ enum WorkoutProgramsView {
 
                 await streakManager.updateStreaks()
 
-                if #available(iOS 18.0, *), let workout = workout {
+                if presentable, #available(iOS 18.0, *), let workout = workout {
                     lastWorkout = workout
                     showEffortSheet = true
                     return true
                 }
             } catch {
                 print("[WorkoutPrograms] HealthKit logging failed: \(error)")
-                if WorkoutSaveCheck.failed(nil) {
+                if presentable, WorkoutSaveCheck.failed(nil) {
                     showSaveFailedAlert = true
                     return true
                 }
