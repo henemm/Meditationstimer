@@ -32,7 +32,7 @@ struct ExerciseDetailSheet: View {
                         HStack {
                             Text(info.category.emoji)
                                 .font(.title2)
-                            Text(info.category.rawValue)
+                            Text(info.category.localizedName)
                                 .accessibilityIdentifier("exerciseDetail.category")
                                 .font(.subheadline)
                                 .fontWeight(.semibold)
