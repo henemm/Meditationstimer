@@ -300,6 +300,7 @@ struct WorkoutTab: View {
                 .transition(.scale.combined(with: .opacity))
                 .zIndex(2)
             }
+            if TestProbe.isActive { IdleTimerProbe() }  // #36: Pruefelement, nur im Testmodus
         }
     }
 
@@ -951,3 +952,17 @@ let defaultWorkoutSets: [WorkoutSet] = [
 #endif
 
 #endif // os(iOS)
+
+/// #36: macht die Bildschirmsperre (`isIdleTimerDisabled`) fuer UI-Tests lesbar: `on` = Sperre aus (App haelt wach).
+private struct IdleTimerProbe: View {
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 0.5)) { _ in
+            Color.clear.frame(width: 1, height: 1)
+                .accessibilityElement()
+                .accessibilityIdentifier("workout.idleTimer")
+                .testProbe(UIApplication.shared.isIdleTimerDisabled ? "on" : "off")
+        }
+        .allowsHitTesting(false)
+        .probeOnly()
+    }
+}

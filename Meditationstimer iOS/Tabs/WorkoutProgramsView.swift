@@ -679,7 +679,8 @@ enum WorkoutProgramsView {
                     },
                     onCancel: {
                         showCountdown = false
-                        close()
+                        // #36: gleiche Aufraeumarbeit wie ein Ende (Leerlaufsperre, Live Activity), nicht erst ueber onDisappear
+                        Task { await endSession(manual: true) }
                     }
                 )
             }
@@ -705,7 +706,7 @@ enum WorkoutProgramsView {
                     await endSession(manual: true)
                 }
             }
-            .sheet(isPresented: $showEffortSheet) {
+            .sheet(isPresented: $showEffortSheet, onDismiss: { close() }) {  // #36: auch bei Wegwischen schliesst die Karte
                 effortScoreSheet
             }
             .alert("Not Saved to Health", isPresented: $showSaveFailedAlert) {

@@ -109,6 +109,14 @@ struct ContentView: View {
         .onChange(of: selectedTab) { _, tab in
             if router.highlight?.tab != tab { router.highlight = nil }
         }
+        #if DEBUG
+        // #36: `uitest-tab-switch` wechselt 2 s nach Beginn einer Sitzung den Reiter wie ein Deep-Link/Kurzbefehl
+        // (`selectedTab` wird von aussen gesetzt, die Tab-Leiste ist im Training ausgeblendet). Nur mit `enable-testing`.
+        .onChange(of: router.sessionRunning) { _, running in
+            guard running, TestProbe.isActive, CommandLine.arguments.contains("uitest-tab-switch") else { return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { selectedTab = .meditation }
+        }
+        #endif
         .onAppear {
             routePendingReminder()
             // Permissions are now requested on-demand in each tab when needed
