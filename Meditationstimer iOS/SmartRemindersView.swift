@@ -496,7 +496,7 @@ struct ReminderEditorView: View {
                         if !trackers.isEmpty {
                             Section(header: Text("Custom Trackers")) {
                                 ForEach(trackers) { tracker in
-                                    Text("\(tracker.icon) \(tracker.name)")
+                                    Text("\(tracker.icon) \(tracker.displayName)")
                                         .tag(ReminderSource.tracker(tracker.id, tracker.name))
                                 }
                             }

@@ -201,6 +201,10 @@ final class Tracker {
     // MARK: Core Properties
     var id: UUID
     var name: String
+
+    /// Display name: catalog translation of `name` (preset keys); custom names unchanged (#97)
+    var displayName: String { String(localized: String.LocalizationValue(name)) }
+
     var icon: String  // SF Symbol name or Emoji
     var type: TrackerType
     var trackingMode: TrackingMode  // Legacy - use effectiveValueType/effectiveSuccessCondition
