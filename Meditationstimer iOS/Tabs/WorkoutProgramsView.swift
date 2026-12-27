@@ -1057,15 +1057,15 @@ enum WorkoutProgramsView {
 
             if nextIndex < set.phases.count {
                 // Next exercise in current round
-                return "Als nächstes: \(set.phases[nextIndex].name)"
+                return String(format: NSLocalizedString("Up next: %@", comment: ""), set.phases[nextIndex].name)
             } else if currentRound < set.repetitions {
                 // Next round, first exercise
                 let nextRound = currentRound + 1
                 let firstExercise = set.phases[0].name
                 if nextRound == set.repetitions {
-                    return "Als nächstes: Letzte Runde mit \(firstExercise)"
+                    return String(format: NSLocalizedString("Up next: Last round with %@", comment: ""), firstExercise)
                 } else {
-                    return "Als nächstes: Runde \(nextRound) mit \(firstExercise)"
+                    return String(format: NSLocalizedString("Up next: Round %lld with %@", comment: ""), nextRound, firstExercise)
                 }
             } else {
                 return "Erholung"  // Fallback (session ending)
@@ -1120,6 +1120,7 @@ enum WorkoutProgramsView {
                                 exerciseNameWithInfoButton(phase)
 
                                 Text(nextExerciseInfo)
+                                    .accessibilityIdentifier("workout.training.nextInfo")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                                     .multilineTextAlignment(.center)
