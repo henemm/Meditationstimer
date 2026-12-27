@@ -24,6 +24,7 @@ Weitere feste Projektregeln (Begründung und Anlässe: `DOCS/arbeitsweise.md`):
 - **Einstieg jeder Aufgabe über `/00-intake`.** Workflow-Checkpoints (Keywords) setzt nur der Hook auf Hennings getippte Freigabe; nie `WORKFLOW_CALLER=phase_listener` o. ä. selbst setzen, nie einen Hook umgehen.
 - **Hintergrund-Klänge:** Claude optimiert nur den Klang; Auswahl, Endlosschleifen und Einbau macht Henning. Offene Punkte nennen, keinen eigenen nächsten Schritt vorschlagen.
 - **Kein Hinweis „von Claude“ in der App (PO 30.11.2026):** Was Claude liefert, sieht aus wie Eigenes; kein Kennzeichen, kein Abschnitt „Von Claude“. Henning gibt Claude selbst den Auftrag. Herkunft bleibt nur intern (Aktualisieren, Zurücknehmen, Überschreibschutz).
+- **Alte und von Claude erzeugte Issues nur mit PO-Ja (PO 27.12.2026, #326):** Issues älter als vier Wochen und von Claude erzeugte (Nebenbefunde, Adversary-Funde, Testpflege) werden nur nach ausdrücklichem Ja des PO je Issue umgesetzt; gearbeitet wird in Epics, die der PO will.
 - **Antworten an Henning ohne Git-Vokabular** (kein checkout, branch, merge, commit, PR); Befehle zum Eintippen bekommt er nie.
 
 ---

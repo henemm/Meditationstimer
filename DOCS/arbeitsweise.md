@@ -81,3 +81,8 @@ werden genannt, aber nicht als eigener nächster Schritt vorgeschlagen.
 
 Branch, Commit (Conventional Commits), PR mit `Closes #N`, CI (`ios-tests.yml`) abwarten, Merge-Commit auf `main`, Issue schließen: alles Claude.
 Rote CI wird nie überbrückt.
+
+## Alte und von Claude erzeugte Issues (PO-Vorgabe 27.12.2026, #326)
+
+Wortlaut: „Bitte keine "alten" Issues ohne strenge Rückfrage umsetzen. Auch keine von Claude generierten Issues. Arbeite grundsätzlich in Epics.“
+Anlass: Die Warteschlange der Alttickets (#32, #105, #124, #25 u. a.) wurde weiter abgearbeitet, obwohl der PO sie nicht mehr wollte. Seitdem gilt: Issues älter als vier Wochen und von Claude erzeugte Issues (Nebenbefunde, Adversary-Funde, Testpflege) setzt Claude nur nach ausdrücklichem Ja des PO je Issue um; neue Arbeit kommt aus Epics, die der PO will.
