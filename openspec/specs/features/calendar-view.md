@@ -97,26 +97,33 @@ The system SHALL show details when user taps a day.
 - THEN mindfulness total minutes show (with session list)
 - AND workout total minutes show (with session list)
 - AND NoAlc status shows (if entry exists)
-- AND tracker entries show (habits section, #47)
+- AND the habits section shows (see Habits Section, #47)
 - AND individual session times display
 
-#### Scenario: Day Detail - Tracker Section
+#### Scenario: Day Detail - Habits Section (#47)
 - GIVEN DayDetailSheet is open
-- AND day has tracker logs
-- WHEN displaying tracker section
-- THEN shows each logged tracker with:
-  - Icon + Name
-  - What was logged (e.g., "😌 Entspannt" for Mood)
-  - Timestamp of reflection
-- AND non-judgmental presentation
+- AND at least one active tracker (NoAlc excluded, it shows from HealthKit in the summary) has an entry on that day
+- WHEN displaying the section "Gewohnheiten" / "Habits"
+- THEN there is one row per active tracker, in the order of the tracker list (`displayOrder`)
+- AND a tracker with an entry shows its icon, name, value (level label, count, or checkmark), note and time of the latest entry
+- AND a tracker without an entry shows a gray row "kein Eintrag" / "no entry", without red or judging symbol
+- AND inactive and deleted trackers do not appear
+- AND on a challenge question day the question stands above the answer (#170)
+- AND the section is hidden when no tracker has an entry that day
+
+#### Scenario: Day Opens for Habit Entries Only (#47)
+- GIVEN a day without meditation (< 2 min), workout (< 2 min) or NoAlc
+- WHEN the day has at least one tracker entry
+- THEN tapping the day opens the DayDetailSheet (also with `calendarFilterEnabled`)
+- AND a day with only empty trackers opens no sheet
+- AND a new entry made after the calendar was already shown opens the day on the next visit (UI test `test_entryAddedAfterCalendarVisit_dayOpensSheetWithFilledRow`)
+- AND grouping runs once per load, not per day cell (`TrackerDayEntries.group`)
 
 #### Scenario: Empty Day Tap
-- GIVEN user taps a day with no activity
+- GIVEN user taps a day with no activity (no meditation or workout ≥ 2 min, no NoAlc, no tracker entry)
 - WHEN tap occurs
-- THEN DayDetailSheet still opens
-- AND shows "Keine Aktivität" / "No activity" message
-- AND allows user to add NoAlc entry
-- AND allows user to add missed tracker reflection (backlog)
+- THEN no sheet opens (`TrackerDayEntries.hasActivity` is false)
+- AND the day number stays regular, not bold
 
 ### Requirement: Streak Display
 The system SHALL display current streaks for all activity types.
