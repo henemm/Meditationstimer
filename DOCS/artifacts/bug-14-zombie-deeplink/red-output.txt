@@ -1,0 +1,17 @@
+== RED Unit: xcodebuild test -only-testing:LeanHealthTimerTests/WorkoutAbbauQuelltextTests (Code unveraendert) ==
+Failing tests:
+	WorkoutAbbauQuelltextTests.testEndSessionHatPresentableUndSpeichertWeiter()
+	WorkoutAbbauQuelltextTests.testEndSessionHatPresentableUndSpeichertWeiter()
+	WorkoutAbbauQuelltextTests.testOnDisappearBeendetOhneBlatt()
+	WorkoutAbbauQuelltextTests.testTaskPrueftSessionEndedVorIdleTimer()
+** TEST FAILED **
+Test suite 'WorkoutAbbauQuelltextTests' started on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (31999)'
+Test case 'WorkoutAbbauQuelltextTests.testEndSessionHatPresentableUndSpeichertWeiter()' failed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (31999)' (0.783 seconds)
+Test case 'WorkoutAbbauQuelltextTests.testOnDisappearBeendetOhneBlatt()' failed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (31999)' (0.002 seconds)
+Test case 'WorkoutAbbauQuelltextTests.testTaskPrueftSessionEndedVorIdleTimer()' failed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (31999)' (0.001 seconds)
+
+== RED UI: UITEST_NO_RETRY=1 run-uitests.sh WorkoutAufraeumenUITests/testDeepLinkImHintergrundRaeumtAuf (Code unveraendert) ==
+  ❌ TESTS FEHLGESCHLAGEN
+** TEST FAILED **
+LeanHealthTimerUITests/WorkoutAufraeumenUITests.swift:106: error: -[LeanHealthTimerUITests.WorkoutAufraeumenUITests testDeepLinkImHintergrundRaeumtAuf] : XCTAssertTrue failed - Nach dem Link haelt die App den Bildschirm weiter wach
+Test Case '-[LeanHealthTimerUITests.WorkoutAufraeumenUITests testDeepLinkImHintergrundRaeumtAuf]' failed (66.145 seconds).
