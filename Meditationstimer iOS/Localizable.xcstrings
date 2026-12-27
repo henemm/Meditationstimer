@@ -11207,7 +11207,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als nächstes: %@"
+            "value" : "Als Nächstes: %@"
           }
         },
         "en" : {
@@ -11224,7 +11224,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als nächstes: Letzte Runde mit %@"
+            "value" : "Als Nächstes: Letzte Runde mit %@"
           }
         },
         "en" : {
@@ -11241,7 +11241,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als nächstes: Runde %lld mit %@"
+            "value" : "Als Nächstes: Runde %lld mit %@"
           }
         },
         "en" : {
