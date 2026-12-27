@@ -2,7 +2,7 @@
 entity_id: feature-155-heute-karte
 type: feature
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-27
 status: draft
 workflow: feat-155-heute-karte
 issue: 155
@@ -31,7 +31,7 @@ Freigabe dieser Spec durch den PO.
 
 ## Purpose
 
-Eine angenommene Impuls-Challenge (63-2) ist bisher unsichtbar. Diese Runde zeigt sie: Im Tracker-Reiter steht oben unter der Überschrift „Heute“ eine Karte je laufender oder bevorstehender Challenge mit Titel, Symbol, „Tag X von N“, Impuls des Tages und einem Knopf „Abschließen“. Der Knopf öffnet ein Blatt mit freiwilliger Notiz (und der Nachfrage der Challenge, falls es eine gibt) und schreibt den Eintrag über die Schnittstelle aus 63-3. Vor dem Start steht „Startet am …“, einen Tag nach dem letzten Tag ein ruhiger Abschluss.
+Eine angenommene Impuls-Challenge (63-2) ist bisher unsichtbar. Diese Runde zeigt sie: Im Tracker-Reiter steht oben unter der Überschrift „Heute“ eine Karte je laufender oder bevorstehender Challenge mit Titel, Symbol, „Tag X von N“, Impuls des Tages und einem Knopf „Abschließen“. Der Knopf öffnet ein Blatt mit freiwilliger Notiz (und der Nachfrage der Challenge, falls es eine gibt) und schreibt den Eintrag über die Schnittstelle aus 63-3. Vor dem Start steht „Startet am …“, am letzten Tag (sobald erledigt) und am Tag danach ein ruhiger Abschluss mit der Zahl der erledigten Tage (fortgeschrieben durch #379).
 
 Was Henning merkt: Eine Challenge von Claude erscheint oben im Tracker-Reiter und lässt sich dort täglich abschließen. Ohne Challenge sieht der Reiter aus wie bisher.
 
@@ -80,8 +80,8 @@ Festgelegt (Tech Lead):
 1. **Reine Zustandsfunktion.** Die Anzeigelogik steckt in einer reinen, testbaren Funktion (nur Foundation) in `ChallengeTodayCard.swift`: `ChallengeTodayState.items(frames:entryDaysByItemId:notesByItemId:today:calendar:locale:) -> [ChallengeTodayItem]`. Die Ansicht rendert nur das Ergebnis. Der Name ist ein Vorschlag; maßgeblich sind die Testnamen.
 2. **Zustände je Challenge** (`ChallengeTodayItem.phase`):
    - `upcoming`: `progress.day == 0` (heute vor dem Starttag). Anzeige: Symbol, Titel, rechts „N Tage“, Zeile „Startet am <Wochentag>, <Tag>. <Monat>.“, Beschreibung (falls vorhanden), kein Knopf.
-   - `running`: `!isFinished` und `day >= 1`. Anzeige: Titel/Symbol, „Tag X von N“, Punktreihe, Moment, Impulstext, dann entweder Knopf „Abschließen“ (heute offen) oder „Erledigt“ mit Notiz (heute erledigt, `done` oder `madeUp`). Ist `impulseIndex == nil` (kein Impuls zu diesem Tag), entfallen Moment und Impulstext, Knopf bzw. Erledigt bleiben.
-   - `closing`: heute ist genau der Tag nach `lastDay`. Anzeige: Symbol, Titel, Satz „Die N Tage sind vorbei. Deine Notizen findest du an den einzelnen Tagen im Kalender.“ Keine Zahl außer der Tageszahl im Satz, kein Lob, keine Wertung, kein Knopf.
+   - `running`: `!isFinished` und `day >= 1`, außer am letzten Tag, wenn er erledigt ist (dann `closing`, #379). Anzeige: Titel/Symbol, „Tag X von N“, Punktreihe, Moment, Impulstext, dann entweder Knopf „Abschließen“ (heute offen) oder „Erledigt“ mit Notiz (heute erledigt, `done` oder `madeUp`). Ist `impulseIndex == nil` (kein Impuls zu diesem Tag), entfallen Moment und Impulstext, Knopf bzw. Erledigt bleiben.
+   - `closing` (fortgeschrieben durch #379, PO-Entscheidung 27.12.2026): am letzten Tag (`day == totalDays`, `!isFinished`), sobald dieser Tag `done` oder `madeUp` ist, und am Tag nach `lastDay`. `ChallengeTodayItem.doneDays` = Zahl der Tage in `dayList` mit `done` oder `madeUp`. Anzeige: Symbol, Titel, große Zeile „x von y Tagen – geschafft“ (wenn `doneDays == totalDays`), sonst „x von y Tagen“, darunter „Deine Notizen findest du an den einzelnen Tagen im Kalender.“ Kein Lob, keine Wertung, kein Knopf. `challengeClosingText` trägt den Wert `<doneDays>/<totalDays>`. Spec: `feature-379-ruhiger-abschluss.md`.
    - `hidden`: ab dem zweiten Tag nach `lastDay`, und bei nicht berechenbarem Rahmen (`compute == nil`, z. B. ungültiges Startdatum): keine Karte, kein Absturz.
 3. **Punktreihe:** je Tag des Rahmens (1 bis `totalDays`) ein Punkt mit drei möglichen Farben: grün (Tag erledigt, auch heute nach dem Abschließen), blau (heute, noch offen), grau (kein Eintrag oder noch nicht erreicht). Ausgelassene Tage stehen neutral grau, ohne Hinweis.
 4. **Daten lesen:** Rahmen über `ClaudeStore.loadChallenges(from: .standard)`; Einträge und heutige Notiz aus den Logs des Trackers mit `challengeItemId == itemId` (eigene `@Query` auf Tracker mit `challengeItemId != nil`, weil der Filter aus 63-3 diese Tracker aus der Liste herausnimmt). Die Karte aktualisiert sich bei `claudeStoreDidChange`, beim Erscheinen und beim Tageswechsel (`.NSCalendarDayChanged`). „Heute“ stammt aus einem `@State`-Wert, damit Tests und Tageswechsel steuerbar sind.
@@ -127,7 +127,9 @@ Tests (nicht im Budget): `LeanHealthTimerTests/ChallengeTodayStateTests.swift` (
 | Knopf auf der Karte, wenn heute offen | „Abschließen“ | „Complete“ |
 | Zustand, wenn heute erledigt | „Erledigt“, darunter die Notiz in Anführungszeichen („Vor allem beim Warten auf den Bus.“), falls vorhanden | „Done“ |
 | vor dem Start | „Startet am Montag, 7. Dezember.“ (Muster: Wochentag, Tag. Monat) | „Starts on Monday, December 7.“ |
-| nach dem letzten Tag, genau einen Tag lang | „Die 14 Tage sind vorbei. Deine Notizen findest du an den einzelnen Tagen im Kalender.“ | „The 14 days are over. You will find your notes on the individual days in the calendar.“ |
+| am letzten Tag (erledigt) und am Tag danach, alle Tage erledigt (#379) | „14 von 14 Tagen – geschafft“ | „14 of 14 days – done“ |
+| am letzten Tag (erledigt) und am Tag danach, nicht alle erledigt (#379) | „12 von 14 Tagen“ | „12 of 14 days“ |
+| darunter (#379) | „Deine Notizen findest du an den einzelnen Tagen im Kalender.“ | „You will find your notes on the individual days in the calendar.“ |
 | Blatt: Leiste links | „Abbrechen“ (vorhanden) | „Cancel“ |
 | Blatt: Titel | „Tag 5“ (Muster `Tag %lld`) | „Day 5“ |
 | Blatt: Leiste rechts, auch mit leerem Notizfeld | „Abschließen“ | „Complete“ |
@@ -156,7 +158,7 @@ Blatt: `challengeSheetTitle`, `challengeSheetQuestion`, `challengeSheetNote`, `c
 - **AC-1:** **Vor dem Start.** Given heute = 2026-11-13, When die Zustandsfunktion läuft, Then ist die Phase `upcoming`, die Kopfzeile „7 Tage“, es gibt keinen Knopf, keinen Impulstext und keine Punktreihe, und die Beschreibung (falls vorhanden) wird mitgegeben. Test: `testBeforeStartIsUpcomingWithoutButton`.
 - **AC-2:** **Laufend, heute offen.** Given heute = 2026-11-17 mit Einträgen am 14. und 16., Then Phase `running`, „Tag 4 von 7“, Impuls 4 mit Moment `evening`, Knopf sichtbar (`isDone == false`), keine Notiz. Test: `testRunningOpenShowsDayImpulseAndButton`.
 - **AC-3:** **Laufend, heute erledigt.** Given Eintrag am 17. mit Notiz „Vor allem beim Warten auf den Bus.“, Then `isDone == true`, kein Knopf, Notiz im Ergebnis; ein Eintrag ohne Notiz ergibt `isDone == true` und Notiz `nil`; Einträge anderer Tage liefern keine Notiz für heute. Tests: `testRunningDoneShowsNote`, `testRunningDoneWithoutNote`, `testNoteOfOtherDayIsNotShownToday`.
-- **AC-4:** **Ende.** Given heute = 2026-11-20 (letzter Tag), Then `running` mit „Tag 7 von 7“; heute = 2026-11-21 (Tag nach dem letzten Tag), Then `closing` mit der Tageszahl 7 und ohne Knopf; heute = 2026-11-22 und später, Then `hidden` (kein Element). Tests: `testLastDayIsStillRunning`, `testDayAfterLastDayIsClosing`, `testSecondDayAfterEndIsHidden`.
+- **AC-4:** **Ende.** Given heute = 2026-11-20 (letzter Tag), Then `running` mit „Tag 7 von 7“, solange der Tag offen ist (ist er erledigt, `closing`, #379); heute = 2026-11-21 (Tag nach dem letzten Tag), Then `closing` mit `totalDays` 7, `doneDays` = Zahl der erledigten Tage und ohne Knopf; heute = 2026-11-22 und später, Then `hidden` (kein Element). Tests: `testLastDayIsStillRunning`, `testDayAfterLastDayIsClosing`, `testSecondDayAfterEndIsHidden`.
 - **AC-5:** **Datumstext.** Given Start 2026-12-07 (ein Montag) und Locale `de_DE`, Then lautet der Text „Startet am Montag, 7. Dezember.“; unter `en_US` „Starts on Monday, December 7.“; der Wochentag stimmt für einen zweiten Starttag (2026-12-24, Donnerstag, „Startet am Donnerstag, 24. Dezember.“). Tests: `testStartsOnTextGerman`, `testStartsOnTextEnglish`.
 - **AC-6:** **Mehrere und keine.** Given zwei Rahmen (laufend, vorbereitet) in dieser Reihenfolge, Then zwei Elemente in dieser Reihenfolge; Given ein Rahmen `hidden` und einer `running`, Then genau ein Element; Given keine Rahmen oder nur `hidden`, Then die leere Liste (die Ansicht zeigt dann weder Karte noch Überschrift). Tests: `testTwoChallengesKeepStoredOrder`, `testHiddenChallengesAreDropped`, `testNoChallengesGivesEmptyList`.
 - **AC-7:** **Punktreihe.** Given Start 2026-11-14, `days` 7, heute = 2026-11-17, Einträge am 14. und 16., Then sieben Punkte: grün, grau, grün, blau, grau, grau, grau; mit zusätzlichem Eintrag am 17. wird der vierte Punkt grün; ein ausgelassener Tag trägt keine eigene Farbe oder Markierung (grau wie ein künftiger). Tests: `testDotsColorsOpenToday`, `testDotsTodayDoneIsGreen`, `testSkippedDayIsNeutralGrey`.
@@ -174,7 +176,7 @@ Blatt: `challengeSheetTitle`, `challengeSheetQuestion`, `challengeSheetNote`, `c
 - **AC-16:** **Abbrechen schreibt nichts.** Given das offene Blatt mit eingetipptem Text, When Henning „Abbrechen“ wählt, Then bleibt die Karte offen (Knopf „Abschließen“ sichtbar, kein „Erledigt“). Test: `testCancelSheetWritesNothing`.
 - **AC-17:** **Start in der Zukunft.** Given eine Challenge mit Start in drei Tagen und Beschreibung, Then zeigt die Karte „N Tage“, „Startet am <Wochentag>, <Tag>. <Monat>.“ (`challengeStartsOn`, der erwartete Text wird im Test aus dem Datum gebildet) und die Beschreibung (`challengeDescription`), aber weder `challengeCompleteButton` noch `challengeImpulseText`. Test: `testFutureStartShowsStartsOnWithoutButton`.
 - **AC-18:** **Keine Challenge, kein „Heute“.** Given keine Challenge, Then gibt es weder `challengeTodaySection` noch eine Karte, und die Überschrift „Tracker“ steht wie bisher. Test: `testNoChallengeShowsNoTodaySection`.
-- **AC-19:** **Ruhiger Abschluss.** Given eine Challenge mit 7 Tagen und Start vor 7 Tagen (heute ist der Tag nach dem letzten Tag), Then zeigt die Karte den Satz „Die 7 Tage sind vorbei. Deine Notizen findest du an den einzelnen Tagen im Kalender.“ (`challengeClosingText`) ohne Knopf und ohne „Tag X von N“; Given Start vor 8 Tagen, Then gibt es keine Karte und keine Überschrift „Heute“. Tests: `testQuietClosingOneDayAfterLastDay`, `testNoCardTwoDaysAfterEnd`.
+- **AC-19:** **Ruhiger Abschluss.** Given eine Challenge mit 7 Tagen und Start vor 7 Tagen (heute ist der Tag nach dem letzten Tag), Then zeigt die Karte den Abschluss „x von 7 Tagen“ (`challengeClosingText`, Wert `<doneDays>/7`, #379) ohne Knopf und ohne „Tag X von N“; Given Start vor 8 Tagen, Then gibt es keine Karte und keine Überschrift „Heute“. Tests: `testQuietClosingOneDayAfterLastDay`, `testNoCardTwoDaysAfterEnd`.
 - **AC-20:** **Zwei Challenges.** Given zwei Lieferungen (unterschiedliche `itemId`), beide laufend, Then stehen zwei Karten (`challengeCard_<itemId>`) untereinander unter einer Überschrift „Heute“; Abschließen der einen lässt die andere offen. Test: `testTwoRunningChallengesStackedIndependent`.
 
 **Nachweise (Durchlauf, Suite, Umfang)**
@@ -220,5 +222,6 @@ Blatt: `challengeSheetTitle`, `challengeSheetQuestion`, `challengeSheetNote`, `c
 
 ## Changelog
 
+- 2026-12-27: Fortgeschrieben durch #379 (PO-Entscheidung 27.12.2026, Variante A): ruhiger Abschluss schon am letzten Tag, sobald erledigt, und am Folgetag; mit Zahl „x von y Tagen“ (bei allen Tagen „– geschafft“), weiterhin ohne Lob und ohne Wertung. Der Satz „Die N Tage sind vorbei …“ entfällt.
 - 2026-12-01: AC-24 geprüft gegen gemergten 63-3-Stand `23287d9d05673e99034ff1272980fd48a3a9c563` (`Services/ChallengeProgress.swift`): alle genannten Namen und Signaturen stimmen. Präzisierung ohne Spec-Abweichung: `dayList` reicht nur bis heute (Tage 1…`day`); die Punkte nach heute bildet die Zustandsfunktion selbst als grau. Festgelegte Test-Schnittstelle für RED: `ChallengeTodayState.items(frames: [ClaudeStoredChallenge], entryDaysByItemId: [String: Set<Date>], notesByItemId: [String: [Date: String]], today:calendar:locale:) -> [ChallengeTodayItem]` und `ChallengeTodayState.startsOnText(startDay:calendar:locale:) -> String`; `ChallengeTodayItem` mit `itemId`, `title`, `symbol`, `description`, `phase` (`.upcoming`/`.running`/`.closing`), `day`, `totalDays`, `impulse: ClaudeChallenge.Impulse?`, `isDone`, `todayNote`, `dots: [Dot]` (`.done`/`.today`/`.neutral`), `startsOnText: String?`.
 - 2026-12-01: Initial spec created (Runde 63-4: Karte „Heute“ im Tracker-Reiter, Entwurf A, Blatt mit Notiz, ruhiger Abschluss einen Tag; Schnittstelle gegen Nachbar-Arbeitskopie 63-3, Merge ausstehend)
