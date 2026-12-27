@@ -38,7 +38,7 @@ final class IntroTextUITests: XCTestCase {
 
     private func openMeditationTab() {
         app.dismissStartHealthSheetIfAny()
-        let tab = app.tabBars.buttons["Meditation"]
+        let tab = app.tabButton(0)
         XCTAssertTrue(tab.waitForExistence(timeout: 10), "Tab Meditation fehlt")
         tab.tap()
     }

@@ -138,7 +138,7 @@ final class BackgroundMeditationUITests: XCTestCase {
     /// Gibt true zurück wenn die Session läuft (Pause-Button vorhanden).
     @discardableResult
     private func startFreeWorkout() -> Bool {
-        let workoutTab = app.tabBars.buttons["Workout"]
+        let workoutTab = app.tabButton(1)
         guard workoutTab.waitForExistence(timeout: 10) else {
             XCTFail("Workout-Tab nicht gefunden")
             return false
@@ -163,7 +163,7 @@ final class BackgroundMeditationUITests: XCTestCase {
     /// Gibt true zurück wenn die Session läuft.
     @discardableResult
     private func startBreathingExercise() -> Bool {
-        let meditationTab = app.tabBars.buttons["Meditation"]
+        let meditationTab = app.tabButton(0)
         guard meditationTab.waitForExistence(timeout: 10) else {
             XCTFail("Meditation-Tab nicht gefunden")
             return false

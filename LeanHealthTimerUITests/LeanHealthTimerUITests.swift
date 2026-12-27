@@ -7,12 +7,7 @@ final class LeanHealthTimerUITests: XCTestCase {
     // .accessibilityIdentifier kommt auf der iPhone-Tab-Bar nachweislich nicht an
     // (siehe openspec/specs/bug-21-uitest-erfolge-tab.md).
     private func tab(_ index: Int, in app: XCUIApplication) -> XCUIElement {
-        let count = app.tabBars.buttons.count
-        guard count == 4 else {
-            XCTFail("Erwartet 4 Tabs (Meditation/Workout/Tracker/Erfolge), gefunden \(count) — Tab-Reihenfolge geändert?")
-            return app.tabBars.buttons.firstMatch
-        }
-        return app.tabBars.buttons.element(boundBy: index)
+        app.tabButton(index)
     }
 
     // MARK: - NoAlc Reminder Bug Fix (2026-01-24)
@@ -63,7 +58,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         sleep(5)
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5), "Tracker tab should exist")
         trackerTab.tap()
 
@@ -115,9 +110,9 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Verify all 4 tabs exist
-        let meditationTab = app.tabBars.buttons["Meditation"]
-        let workoutTab = app.tabBars.buttons["Workout"]
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let meditationTab = tab(0, in: app)
+        let workoutTab = tab(1, in: app)
+        let trackerTab = tab(2, in: app)
         let erfolgeTab = tab(3, in: app)
 
         XCTAssertTrue(meditationTab.waitForExistence(timeout: 5), "Meditation tab should exist")
@@ -132,7 +127,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launchArguments = ["enable-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
 
-        let meditationTab = app.tabBars.buttons["Meditation"]
+        let meditationTab = tab(0, in: app)
         XCTAssertTrue(meditationTab.waitForExistence(timeout: 5), "Meditation tab should exist")
         XCTAssertTrue(meditationTab.isSelected, "Meditation tab should be selected by default")
     }
@@ -146,7 +141,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Meditation tab (should be default)
-        let meditationTab = app.tabBars.buttons["Meditation"]
+        let meditationTab = tab(0, in: app)
         XCTAssertTrue(meditationTab.waitForExistence(timeout: 5), "Meditation tab should exist")
         meditationTab.tap()
 
@@ -162,7 +157,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Meditation tab
-        let meditationTab = app.tabBars.buttons["Meditation"]
+        let meditationTab = tab(0, in: app)
         XCTAssertTrue(meditationTab.waitForExistence(timeout: 5), "Meditation tab should exist")
         meditationTab.tap()
 
@@ -178,7 +173,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Meditation tab
-        let meditationTab = app.tabBars.buttons["Meditation"]
+        let meditationTab = tab(0, in: app)
         XCTAssertTrue(meditationTab.waitForExistence(timeout: 5), "Meditation tab should exist")
         meditationTab.tap()
 
@@ -194,7 +189,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Meditation tab
-        let meditationTab = app.tabBars.buttons["Meditation"]
+        let meditationTab = tab(0, in: app)
         XCTAssertTrue(meditationTab.waitForExistence(timeout: 5), "Meditation tab should exist")
         meditationTab.tap()
 
@@ -212,7 +207,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
 
@@ -235,7 +230,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Go to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
         sleep(1)
@@ -279,7 +274,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
         sleep(1)
@@ -346,7 +341,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         app.launch()
 
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
         sleep(1)
@@ -401,7 +396,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
         sleep(1)
@@ -418,7 +413,7 @@ final class LeanHealthTimerUITests: XCTestCase {
 
             let addTrackerButton = app.buttons["Add Tracker"]
             guard addTrackerButton.waitForExistence(timeout: 3) else {
-                XCTAssertTrue(app.tabBars.buttons["Tracker"].exists, "Tracker tab should exist")
+                XCTAssertTrue(tab(2, in: app).exists, "Tracker tab should exist")
                 return
             }
             addTrackerButton.tap()
@@ -429,7 +424,7 @@ final class LeanHealthTimerUITests: XCTestCase {
             guard moodPreset.waitForExistence(timeout: 3) else {
                 let cancelButton = app.buttons["Cancel"]
                 if cancelButton.exists { cancelButton.tap() }
-                XCTAssertTrue(app.tabBars.buttons["Tracker"].exists, "Tracker tab should exist")
+                XCTAssertTrue(tab(2, in: app).exists, "Tracker tab should exist")
                 return
             }
             moodPreset.tap()
@@ -439,7 +434,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         // Find and tap the Notice button
         noticeButton = app.buttons["Notice"]
         guard noticeButton.waitForExistence(timeout: 3) else {
-            XCTAssertTrue(app.tabBars.buttons["Tracker"].exists, "Tracker tab should exist")
+            XCTAssertTrue(tab(2, in: app).exists, "Tracker tab should exist")
             return
         }
         noticeButton.tap()
@@ -457,7 +452,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
         sleep(1)
@@ -474,7 +469,7 @@ final class LeanHealthTimerUITests: XCTestCase {
 
             let addTrackerButton = app.buttons["Add Tracker"]
             guard addTrackerButton.waitForExistence(timeout: 3) else {
-                XCTAssertTrue(app.tabBars.buttons["Tracker"].exists, "Tracker tab should exist")
+                XCTAssertTrue(tab(2, in: app).exists, "Tracker tab should exist")
                 return
             }
             addTrackerButton.tap()
@@ -484,7 +479,7 @@ final class LeanHealthTimerUITests: XCTestCase {
             guard moodPreset.waitForExistence(timeout: 3) else {
                 let cancelButton = app.buttons["Cancel"]
                 if cancelButton.exists { cancelButton.tap() }
-                XCTAssertTrue(app.tabBars.buttons["Tracker"].exists, "Tracker tab should exist")
+                XCTAssertTrue(tab(2, in: app).exists, "Tracker tab should exist")
                 return
             }
             moodPreset.tap()
@@ -493,7 +488,7 @@ final class LeanHealthTimerUITests: XCTestCase {
 
         noticeButton = app.buttons["Notice"]
         guard noticeButton.waitForExistence(timeout: 3) else {
-            XCTAssertTrue(app.tabBars.buttons["Tracker"].exists, "Tracker tab should exist")
+            XCTAssertTrue(tab(2, in: app).exists, "Tracker tab should exist")
             return
         }
         noticeButton.tap()
@@ -514,7 +509,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.dismissHealthSheetIfAny()
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
 
@@ -559,7 +554,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.dismissHealthSheetIfAny()
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
 
@@ -605,7 +600,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
 
@@ -647,7 +642,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.dismissHealthSheetIfAny()  // #229 Runde 8: Start-Blatt nach Health-Reset der Kette-Klassen (#249)
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
         sleep(1)
@@ -680,7 +675,7 @@ final class LeanHealthTimerUITests: XCTestCase {
                 // Sheet didn't load - close and pass gracefully
                 let cancelButton = app.buttons["Cancel"]
                 if cancelButton.exists { cancelButton.tap() }
-                XCTAssertTrue(app.tabBars.buttons["Tracker"].exists, "Tracker tab should exist")
+                XCTAssertTrue(tab(2, in: app).exists, "Tracker tab should exist")
                 return
             }
         }
@@ -693,7 +688,7 @@ final class LeanHealthTimerUITests: XCTestCase {
             XCTAssertTrue(true, "Counter increment succeeded")
         } else {
             // No counter tracker available - pass test
-            XCTAssertTrue(app.tabBars.buttons["Tracker"].exists, "Tracker tab should exist")
+            XCTAssertTrue(tab(2, in: app).exists, "Tracker tab should exist")
         }
     }
 
@@ -706,7 +701,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.dismissHealthSheetIfAny()  // #229 Runde 8: Start-Blatt nach Health-Reset der Kette-Klassen (#249)
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
         sleep(1)
@@ -746,7 +741,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.dismissHealthSheetIfAny()
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
         sleep(1)
@@ -799,7 +794,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.dismissHealthSheetIfAny()
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
         sleep(1)
@@ -950,7 +945,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Meditation tab
-        let meditationTab = app.tabBars.buttons["Meditation"]
+        let meditationTab = tab(0, in: app)
         XCTAssertTrue(meditationTab.waitForExistence(timeout: 5), "Meditation tab should exist")
         meditationTab.tap()
 
@@ -974,7 +969,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Meditation tab
-        let meditationTab = app.tabBars.buttons["Meditation"]
+        let meditationTab = tab(0, in: app)
         XCTAssertTrue(meditationTab.waitForExistence(timeout: 5))
         meditationTab.tap()
 
@@ -999,7 +994,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Meditation tab
-        let meditationTab = app.tabBars.buttons["Meditation"]
+        let meditationTab = tab(0, in: app)
         XCTAssertTrue(meditationTab.waitForExistence(timeout: 5))
         meditationTab.tap()
 
@@ -1043,7 +1038,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Meditation tab
-        let meditationTab = app.tabBars.buttons["Meditation"]
+        let meditationTab = tab(0, in: app)
         XCTAssertTrue(meditationTab.waitForExistence(timeout: 5))
         meditationTab.tap()
 
@@ -1091,7 +1086,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Workout tab
-        let workoutTab = app.tabBars.buttons["Workout"]
+        let workoutTab = tab(1, in: app)
         XCTAssertTrue(workoutTab.waitForExistence(timeout: 5))
         workoutTab.tap()
 
@@ -1134,7 +1129,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Workout tab
-        let workoutTab = app.tabBars.buttons["Workout"]
+        let workoutTab = tab(1, in: app)
         XCTAssertTrue(workoutTab.waitForExistence(timeout: 5))
         workoutTab.tap()
 
@@ -1176,9 +1171,9 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Start on Meditation tab
-        let meditationTab = app.tabBars.buttons["Meditation"]
-        let workoutTab = app.tabBars.buttons["Workout"]
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let meditationTab = tab(0, in: app)
+        let workoutTab = tab(1, in: app)
+        let trackerTab = tab(2, in: app)
         let erfolgeTab = tab(3, in: app)
 
         XCTAssertTrue(meditationTab.waitForExistence(timeout: 5))
@@ -1216,7 +1211,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Meditation tab
-        let meditationTab = app.tabBars.buttons["Meditation"]
+        let meditationTab = tab(0, in: app)
         XCTAssertTrue(meditationTab.waitForExistence(timeout: 5))
         meditationTab.tap()
 
@@ -1247,7 +1242,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Meditation tab
-        let meditationTab = app.tabBars.buttons["Meditation"]
+        let meditationTab = tab(0, in: app)
         XCTAssertTrue(meditationTab.waitForExistence(timeout: 5))
         meditationTab.tap()
 
@@ -1272,7 +1267,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Meditation tab
-        let meditationTab = app.tabBars.buttons["Meditation"]
+        let meditationTab = tab(0, in: app)
         XCTAssertTrue(meditationTab.waitForExistence(timeout: 5))
         meditationTab.tap()
 
@@ -1297,7 +1292,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Workout tab
-        let workoutTab = app.tabBars.buttons["Workout"]
+        let workoutTab = tab(1, in: app)
         XCTAssertTrue(workoutTab.waitForExistence(timeout: 5))
         workoutTab.tap()
 
@@ -1330,7 +1325,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Workout tab
-        let workoutTab = app.tabBars.buttons["Workout"]
+        let workoutTab = tab(1, in: app)
         XCTAssertTrue(workoutTab.waitForExistence(timeout: 5))
         workoutTab.tap()
 
@@ -1360,7 +1355,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Workout tab
-        let workoutTab = app.tabBars.buttons["Workout"]
+        let workoutTab = tab(1, in: app)
         XCTAssertTrue(workoutTab.waitForExistence(timeout: 5))
         workoutTab.tap()
 
@@ -1387,7 +1382,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Meditation tab
-        let meditationTab = app.tabBars.buttons["Meditation"]
+        let meditationTab = tab(0, in: app)
         XCTAssertTrue(meditationTab.waitForExistence(timeout: 5))
         meditationTab.tap()
 
@@ -1416,7 +1411,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Workout tab
-        let workoutTab = app.tabBars.buttons["Workout"]
+        let workoutTab = tab(1, in: app)
         XCTAssertTrue(workoutTab.waitForExistence(timeout: 5))
         workoutTab.tap()
 
@@ -1448,7 +1443,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launchArguments = ["enable-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
 
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
 
@@ -1469,7 +1464,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Meditation tab
-        let meditationTab = app.tabBars.buttons["Meditation"]
+        let meditationTab = tab(0, in: app)
         XCTAssertTrue(meditationTab.waitForExistence(timeout: 5))
         meditationTab.tap()
 
@@ -1491,7 +1486,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Workout tab
-        let workoutTab = app.tabBars.buttons["Workout"]
+        let workoutTab = tab(1, in: app)
         XCTAssertTrue(workoutTab.waitForExistence(timeout: 5))
         workoutTab.tap()
 
@@ -1515,7 +1510,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Meditation tab
-        let meditationTab = app.tabBars.buttons["Meditation"]
+        let meditationTab = tab(0, in: app)
         XCTAssertTrue(meditationTab.waitForExistence(timeout: 5))
         meditationTab.tap()
         sleep(2)
@@ -1555,7 +1550,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Workout tab
-        let workoutTab = app.tabBars.buttons["Workout"]
+        let workoutTab = tab(1, in: app)
         XCTAssertTrue(workoutTab.waitForExistence(timeout: 5))
         workoutTab.tap()
 
@@ -1588,7 +1583,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Workout tab
-        let workoutTab = app.tabBars.buttons["Workout"]
+        let workoutTab = tab(1, in: app)
         XCTAssertTrue(workoutTab.waitForExistence(timeout: 5))
         workoutTab.tap()
 
@@ -1645,7 +1640,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Workout tab
-        let workoutTab = app.tabBars.buttons["Workout"]
+        let workoutTab = tab(1, in: app)
         XCTAssertTrue(workoutTab.waitForExistence(timeout: 5))
         workoutTab.tap()
 
@@ -1699,7 +1694,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.dismissHealthSheetIfAny()
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
         sleep(2)
@@ -1724,7 +1719,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.dismissHealthSheetIfAny()  // #229 Runde 8: Start-Blatt nach Health-Reset der Kette-Klassen (#249)
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
         sleep(2)
@@ -1762,7 +1757,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
         sleep(3)
@@ -1799,7 +1794,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.dismissHealthSheetIfAny()  // #229 Runde 8: Start-Blatt nach Health-Reset der Kette-Klassen (#249)
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
         sleep(1)
@@ -1877,7 +1872,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         }
 
         // Sheet closed - we're back on TrackerTab
-        XCTAssertTrue(app.tabBars.buttons["Tracker"].waitForExistence(timeout: 3), "Should be back on Tracker tab")
+        XCTAssertTrue(tab(2, in: app).waitForExistence(timeout: 3), "Should be back on Tracker tab")
         sleep(1)
 
         // COUNT AFTER: How many NoAlc texts on TrackerTab AFTER adding?
@@ -1899,7 +1894,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Workout tab
-        let workoutTab = app.tabBars.buttons["Workout"]
+        let workoutTab = tab(1, in: app)
         XCTAssertTrue(workoutTab.waitForExistence(timeout: 5))
         workoutTab.tap()
 
@@ -1929,7 +1924,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         let playButton = app.buttons["play.circle.fill"]
         guard playButton.waitForExistence(timeout: 3) else {
             // Program might not have expanded - pass gracefully
-            XCTAssertTrue(app.tabBars.buttons["Workout"].exists, "Workout tab should exist")
+            XCTAssertTrue(tab(1, in: app).exists, "Workout tab should exist")
             return
         }
         playButton.tap()
@@ -1950,7 +1945,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         let pauseButton = app.buttons["Pause"]
         guard pauseButton.waitForExistence(timeout: 5) else {
             // HealthKit might have blocked - pass gracefully
-            XCTAssertTrue(app.tabBars.buttons["Workout"].exists, "Workout tab should exist")
+            XCTAssertTrue(tab(1, in: app).exists, "Workout tab should exist")
             return
         }
 
@@ -1978,7 +1973,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Workout tab
-        let workoutTab = app.tabBars.buttons["Workout"]
+        let workoutTab = tab(1, in: app)
         XCTAssertTrue(workoutTab.waitForExistence(timeout: 5))
         workoutTab.tap()
 
@@ -2058,7 +2053,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.dismissHealthSheetIfAny()
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5), "Tracker tab must exist")
         trackerTab.tap()
         sleep(2)
@@ -2135,7 +2130,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
         sleep(1)
@@ -2317,7 +2312,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5), "Tracker tab must exist")
         trackerTab.tap()
         sleep(2)
@@ -2385,7 +2380,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.dismissHealthSheetIfAny()  // #229 Runde 8: Start-Blatt nach Health-Reset der Kette-Klassen (#249)
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5), "Tracker tab must exist")
         trackerTab.tap()
         sleep(3)
@@ -2422,7 +2417,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.dismissHealthSheetIfAny()  // #229 Runde 8: Start-Blatt nach Health-Reset der Kette-Klassen (#249)
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
         sleep(3)
@@ -2473,7 +2468,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.dismissHealthSheetIfAny()  // #229 Runde 8: Start-Blatt nach Health-Reset der Kette-Klassen (#249)
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
         sleep(2)
@@ -2537,7 +2532,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.dismissHealthSheetIfAny()
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
         trackerTab.tap()
         sleep(3)
@@ -2621,7 +2616,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         }
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 10), "Tracker tab must exist")
         trackerTab.tap()
         sleep(3)
@@ -2679,7 +2674,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         }
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 10), "Tracker tab must exist")
         trackerTab.tap()
         sleep(3)
@@ -2716,7 +2711,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         } else {
             // No level-based tracker - skip test gracefully
             print("INFO: No level-based tracker found (trackerDateButton not present)")
-            XCTAssertTrue(app.tabBars.buttons["Tracker"].exists, "Tracker tab should exist")
+            XCTAssertTrue(tab(2, in: app).exists, "Tracker tab should exist")
         }
     }
 
@@ -2761,7 +2756,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         sleep(3)
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5), "Tracker tab should exist")
         trackerTab.tap()
 
@@ -2946,7 +2941,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5), "Tracker tab should exist")
         trackerTab.tap()
 
@@ -2980,7 +2975,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
+        let trackerTab = tab(2, in: app)
         XCTAssertTrue(trackerTab.waitForExistence(timeout: 5), "Tracker tab should exist")
         trackerTab.tap()
 
@@ -3035,7 +3030,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Workout tab
-        let workoutTab = app.tabBars.buttons["Workout"]
+        let workoutTab = tab(1, in: app)
         XCTAssertTrue(workoutTab.waitForExistence(timeout: 5), "Workout tab should exist")
         workoutTab.tap()
 
@@ -3115,7 +3110,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.launch()
 
         // Navigate to Workout tab
-        let workoutTab = app.tabBars.buttons["Workout"]
+        let workoutTab = tab(1, in: app)
         XCTAssertTrue(workoutTab.waitForExistence(timeout: 5), "Workout tab should exist")
         workoutTab.tap()
 
