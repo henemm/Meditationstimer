@@ -53,9 +53,9 @@ prepare_simulator() {
     echo "📱 Simulator vorbereiten..."
     echo ""
 
-    # Alle Simulatoren stoppen
-    echo "   → Stoppe alle Simulatoren..."
-    xcrun simctl shutdown all 2>/dev/null || true
+    # Nur den eigenen Simulator stoppen (#123: nie alle, parallele Sitzungen nutzen eigene Geräte)
+    echo "   → Stoppe Simulator $SIMULATOR_NAME..."
+    xcrun simctl shutdown "$SIMULATOR_ID" 2>/dev/null || true
 
     # CoreSimulator Service neustarten (behebt 90% der Launch-Fehler)
     echo "   → Starte CoreSimulator Service neu..."
@@ -131,7 +131,7 @@ clean_derived_data() {
 
     # Simulator auch zurücksetzen
     echo "   → Setze Simulator zurück..."
-    xcrun simctl shutdown all 2>/dev/null || true
+    xcrun simctl shutdown "$SIMULATOR_ID" 2>/dev/null || true
     xcrun simctl erase "$SIMULATOR_ID" 2>/dev/null || true
     echo "   ✅ Simulator zurückgesetzt"
     echo ""
