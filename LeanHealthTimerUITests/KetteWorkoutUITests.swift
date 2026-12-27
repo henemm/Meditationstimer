@@ -357,6 +357,24 @@ final class KetteWorkoutUITests: XCTestCase {
         assertAbsentWhileTraining("workout.training.sideLabel", "Seitenzeile trotz bothSides false")
     }
 
+    // MARK: - Hintergrund-Absicherung (#31)
+
+    /// #31: Waehrend des Trainings haelt ein stiller Dauerton die App im Hintergrund am Leben (wie in der Meditation);
+    /// nach dem Beenden ist er wieder aus.
+    func testStillerDauertonHaeltTrainingImHintergrundAmLeben() throws {
+        let item = try ChainDelivery(Self.tabata).base()
+        try deliverAndStart(item, "Dauerton")
+        let keep = element("workout.training.keepAlive")
+        XCTAssertTrue(keep.waitForExistence(timeout: 10), "Pruefelement fehlt")
+        let end = Date().addingTimeInterval(15)
+        while (try? keep.snapshot())?.value as? String != "on", Date() < end { wait(seconds: 0.3) }
+        XCTAssertEqual((try? keep.snapshot())?.value as? String, "on", "Dauerton laeuft im Training nicht")
+        app.tapWithoutIdleWait(element("workout.training.close"))
+        let off = Date().addingTimeInterval(15)
+        while (try? element("workout.training.keepAlive").snapshot())?.value as? String != "off", Date() < off { wait(seconds: 0.3) }
+        XCTAssertEqual((try? element("workout.training.keepAlive").snapshot())?.value as? String, "off", "Dauerton bleibt nach dem Beenden an")
+    }
+
     // MARK: - Klang am Seitenwechsel (#341)
 
     /// Klangprotokoll `workout.training.sounds`: `<klang>@<seite>` in Reihenfolge; bleibt nach dem Schliessen lesbar (AC-8).
