@@ -35,6 +35,10 @@ Der Haupt-Agent koordiniert und liest/schreibt Specs und Docs; Code und Tests en
 
 ---
 
+**Einordnung neuer Issues:** Regeln für den stündlichen Einordnungs-Auftrag (Ort `cloud`/`imac`/`server`, Art, Epic) stehen in `.github/einordnung.md`.
+
+---
+
 ## Entry-Points (Workflow starten)
 
 | Command | Wann | Was passiert |
