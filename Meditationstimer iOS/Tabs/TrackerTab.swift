@@ -38,6 +38,7 @@ struct TrackerTab: View {
     // #213: aus der Quelle erfuellte Ziel-Tage je itemId; neu geladen beim Oeffnen und bei Rueckkehr in den Vordergrund
     @Environment(\.scenePhase) private var scenePhase
     @State private var sourceDays: [String: Set<Date>] = [:]
+    @State private var sourcesLoaded = false   // #380: erst nach geladener Quelle fragen Rahmen mit Ziel-Tagen
     @State private var sourceReload = 0
     @State private var weekSourceDays: [String: Set<Date>] = [:]   // #177: erfuellte Tage der auto-Wochenkarten je itemId
 
@@ -126,6 +127,7 @@ struct TrackerTab: View {
     private func reloadChallenges() {
         challengeFrames = ClaudeStore.loadChallenges(from: .standard)
         challengeToday = AppClock.now
+        sourcesLoaded = false
         sourceReload += 1
     }
 
@@ -141,6 +143,7 @@ struct TrackerTab: View {
             result[f.claude.itemId] = HabitSourceLoader.fulfilledDays(f, minutes: minutes, trackers: allTrackers, today: today, calendar: cal)
         }
         sourceDays = result
+        sourcesLoaded = true
     }
 
     /// #177: Wochenkarten mit `auto`: Minuten ab Wochenbeginn bis heute bzw. gelungene Tage des Ziel-Trackers;
@@ -182,7 +185,8 @@ struct TrackerTab: View {
             }
         }
         return ChallengeTodayState.items(frames: challengeFrames, entryDaysByItemId: entries, notesByItemId: notes,
-                                         sourceDaysByItemId: sourceDays, today: challengeToday, calendar: .current,
+                                         sourceDaysByItemId: sourceDays, sourcesLoaded: sourcesLoaded,
+                                         today: challengeToday, calendar: .current,
                                          locale: .current).map { item in
             var item = item   // #213: Name eines Claude-Trackers, der beim Annehmen noch nicht bekannt war
             if let id = item.goal?.trackerId, item.goal?.trackerName?.isEmpty ?? true { item.goal?.trackerName = goalTracker(id)?.name }

@@ -43,6 +43,7 @@ enum ChallengeTodayState {
     /// Je Rahmen hoechstens ein Element (vorbereitet, laufend, ruhiger Abschluss), in gespeicherter Reihenfolge.
     static func items(frames: [ClaudeStoredChallenge], entryDaysByItemId: [String: Set<Date>],
                       notesByItemId: [String: [Date: String]], sourceDaysByItemId: [String: Set<Date>] = [:],
+                      sourcesLoaded: Bool = true,
                       today: Date, calendar: Calendar, locale: Locale) -> [ChallengeTodayItem] {
         frames.compactMap { frame in
             let id = frame.claude.itemId
@@ -78,7 +79,9 @@ enum ChallengeTodayState {
                 let position = ChallengeStages.position(stageDays: frame.stageDays, total: p.totalDays, day: p.day)
                 var item = make(.running, isDone: isDone, note: isDone ? note : nil, dots: dots(p, stage: position))
                 item.stagePosition = position
-                if let missed = p.oldestUnaskedMissedDay(asked: decisions.asked) {   // #380
+                // #380: Rahmen mit Ziel-Tagen fragen erst, wenn die Quelle geladen ist (sonst gilt ein erfuellter Ziel-Tag als ausgelassen)
+                let waitsForSource = !sourcesLoaded && frame.impulses.contains { $0.kind == .goal }
+                if !waitsForSource, let missed = p.oldestUnaskedMissedDay(asked: decisions.asked) {
                     let index = calendar.dateComponents([.day], from: p.startDay, to: missed).day ?? 0
                     item.missedDay = missed
                     item.canMakeUp = !frame.impulses.indices.contains(index) || frame.impulses[index].kind != .goal
