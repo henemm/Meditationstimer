@@ -1,0 +1,17 @@
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testEditorZeigtAusgerollteSchritteUndBehaeltTeile]' passed (168.637 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testHuefteOeffnenLaeuftBisZumEndeMitHinweis]' passed (551.636 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testLieferprobeKraftZuHauseLaeuftOhneZutun]' passed (737.798 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testPhysioLaeuftBisZumEndeMitHinweis]' passed (473.049 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testProgrammOhneTeileZeigtBisherigeRundenzeile]' passed (92.268 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testRuecknahmeEntferntProgramm]' passed (89.672 seconds).
+  ✅ ALLE TESTS BESTANDEN
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_exercisePicker_showsOnlyCatalogOptions]' passed (576.000 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_exercisePickerOption_isTappableById]' passed (66.559 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining]' passed (206.591 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines]' passed (196.797 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent]' passed (65.929 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch]' passed (369.978 seconds).
+  ✅ ALLE TESTS BESTANDEN
+Test Case '-[LeanHealthTimerUITests.WorkoutCountdownUITests testWorkoutProgramStartetErstNachCountdown]' passed (103.205 seconds).
+  ✅ ALLE TESTS BESTANDEN
+Executed 13 tests, with 0 failures
