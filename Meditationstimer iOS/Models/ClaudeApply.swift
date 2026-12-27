@@ -83,6 +83,15 @@ struct ClaudeStoredChallenge: Codable, Equatable {
     var impulses: [ClaudeChallenge.Impulse]
     var claude: ClaudeOrigin
     var stageDays: [Int]? = nil   // #175: Dauer je Stufe (nil bei einer Stufe und in Altdaten)
+    var extendedBy: Int? = nil   // #380: Tage verlaengert (nil in Altdaten)
+    var madeUpDays: [String]? = nil   // #380: nachgeholte Tage `JJJJ-MM-TT` (Ortszeit)
+    var askedDays: [String]? = nil   // #380: schon gefragte ausgelassene Tage `JJJJ-MM-TT` (Ortszeit)
+
+    /// #380: Gespeicherte Entscheidungen fuer den Rechenkern; unlesbare Tage fallen weg.
+    func decisions(calendar: Calendar) -> ChallengeProgress.Decisions {
+        func days(_ list: [String]?) -> Set<Date> { Set((list ?? []).compactMap { ChallengeProgress.startDay(from: $0, calendar: calendar) }) }
+        return ChallengeProgress.Decisions(extendedBy: extendedBy ?? 0, madeUp: days(madeUpDays), asked: days(askedDays))
+    }
 }
 
 struct ClaudeApplyState: Codable, Equatable {

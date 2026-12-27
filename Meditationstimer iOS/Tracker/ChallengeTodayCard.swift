@@ -33,6 +33,9 @@ struct ChallengeTodayItem: Equatable, Identifiable {
     var week: WeekRhythm.Progress? = nil
     /// #379: Zahl der erledigten Tage (`done` oder `madeUp`) fuer den ruhigen Abschluss.
     var doneDays = 0
+    /// #380: aeltester ausgelassener, noch nicht gefragter Tag (nur laufend); Nachholen nur bei Impuls-Tagen, nicht bei Ziel-Tagen.
+    var missedDay: Date? = nil
+    var canMakeUp = false
     var id: String { itemId }
 }
 
@@ -43,8 +46,9 @@ enum ChallengeTodayState {
                       today: Date, calendar: Calendar, locale: Locale) -> [ChallengeTodayItem] {
         frames.compactMap { frame in
             let id = frame.claude.itemId
+            let decisions = frame.decisions(calendar: calendar)   // #380
             guard let p = ChallengeProgress.compute(startDate: frame.startDate, days: frame.days,
-                                                    impulseCount: frame.impulses.count,
+                                                    impulseCount: frame.impulses.count, decisions: decisions,
                                                     entryDays: entryDaysByItemId[id] ?? [],
                                                     sourceDays: sourceDaysByItemId[id] ?? [],
                                                     today: today, calendar: calendar) else { return nil }
@@ -74,6 +78,11 @@ enum ChallengeTodayState {
                 let position = ChallengeStages.position(stageDays: frame.stageDays, total: p.totalDays, day: p.day)
                 var item = make(.running, isDone: isDone, note: isDone ? note : nil, dots: dots(p, stage: position))
                 item.stagePosition = position
+                if let missed = p.oldestUnaskedMissedDay(asked: decisions.asked) {   // #380
+                    let index = calendar.dateComponents([.day], from: p.startDay, to: missed).day ?? 0
+                    item.missedDay = missed
+                    item.canMakeUp = !frame.impulses.indices.contains(index) || frame.impulses[index].kind != .goal
+                }
                 return item
             }
             return calendar.date(byAdding: .day, value: 1, to: p.lastDay) == todayKey ? closing() : nil
@@ -428,6 +437,7 @@ struct ChallengeTodayCard: View {
         }
         .accessibilityElement(children: .ignore).accessibilityIdentifier("challengeDots")   // #233: Wert je Tag x/o/-
         .testProbe(String(item.dots.map { $0 == .done ? "x" : $0 == .today ? "o" : "-" })).probeOnly()
+        if let missed = item.missedDay { missedQuestion(missed) }
         if let goal = item.goal {
             Text(goalLine(goal)).accessibilityIdentifier("challengeGoalLine_\(item.itemId)").testProbe(goalValue)
             Text("füllt sich von selbst").font(.subheadline).foregroundStyle(.secondary)
@@ -462,6 +472,31 @@ struct ChallengeTodayCard: View {
             Button(action: onOpen) { Text("Abschließen").bold() }.buttonStyle(.borderedProminent)
                 .buttonBorderShape(.capsule).controlSize(.small).accessibilityIdentifier("challengeCompleteButton")
         }
+    }
+
+    /// #380 (Variante A): Frage zum aeltesten ausgelassenen Tag mit drei Antworten, bis zur Antwort.
+    private func missedQuestion(_ missed: Date) -> some View {
+        let cal = Calendar.current
+        let number = ChallengeProgress.startDay(from: item.startDate, calendar: cal)
+            .map { (cal.dateComponents([.day], from: $0, to: missed).day ?? 0) + 1 } ?? 0
+        return VStack(alignment: .leading, spacing: 8) {
+            Text("Tag \(number) ist ausgefallen. Was möchtest du tun?").font(.subheadline)
+            if item.canMakeUp { missedButton("Nachholen", .makeUp, "makeUp", missed) }
+            missedButton("Um einen Tag verlängern", .extend, "extend", missed)
+            missedButton("So lassen", .leave, "leave", missed)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("challengeMissed_\(item.itemId)")
+    }
+
+    private func missedButton(_ title: LocalizedStringKey, _ answer: ClaudeStore.MissedDayAnswer, _ key: String,
+                              _ missed: Date) -> some View {
+        Button(title) {
+            ClaudeStore.answerMissedDay(itemId: item.itemId, day: missed, answer: answer,
+                                        writer: ChallengeEntryWriter(context: modelContext))
+        }
+        .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.small)
+        .accessibilityIdentifier("challengeMissed.\(key)_\(item.itemId)")
     }
 
     private func submitInline() {

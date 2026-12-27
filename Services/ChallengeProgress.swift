@@ -21,11 +21,18 @@ struct ChallengeProgress: Equatable {
     struct Decisions: Equatable {
         var extendedBy: Int = 0
         var madeUp: Set<Date> = []
+        var asked: Set<Date> = []   // #380: schon gefragte ausgelassene Tage
 
-        init(extendedBy: Int = 0, madeUp: Set<Date> = []) {
+        init(extendedBy: Int = 0, madeUp: Set<Date> = [], asked: Set<Date> = []) {
             self.extendedBy = extendedBy
             self.madeUp = madeUp
+            self.asked = asked
         }
+    }
+
+    /// #380: Aeltester ausgelassener Tag (`skipped`), der nicht in `asked` steht; heute ist nie ausgelassen.
+    func oldestUnaskedMissedDay(asked: Set<Date>) -> Date? {
+        dayList.first { $0.status == .skipped && !asked.contains($0.date) }?.date
     }
 
     let day: Int

@@ -159,6 +159,38 @@ enum ClaudeStore {
         center?.post(name: .claudeStoreDidChange, object: nil)
     }
 
+    /// #380: Antwort auf die Frage zu einem ausgelassenen Tag.
+    enum MissedDayAnswer { case makeUp, extend, leave }
+
+    /// #380: Nachholen schreibt einen Eintrag ohne Notiz und merkt den Tag als nachgeholt; Verlaengern zaehlt `extendedBy` hoch;
+    /// jede Antwort merkt den Tag als gefragt und meldet `claudeStoreDidChange`. Unlesbarer Speicher, unbekannte Kennung,
+    /// schon gefragter Tag oder Schreibfehler: nichts merken, nichts melden, false.
+    @MainActor @discardableResult
+    static func answerMissedDay(itemId: String, day: Date, answer: MissedDayAnswer, writer: ChallengeEntryWriter,
+                                in defaults: UserDefaults = .standard, center: NotificationCenter? = .default,
+                                now: Date = AppClock.now, calendar: Calendar = .current) -> Bool {
+        guard var challenges = readChallenges(from: defaults),
+              let index = challenges.lastIndex(where: { $0.claude.itemId == itemId }) else { return false }
+        var plan = challenges[index]
+        let key = HabitTranscript.dayText(day, calendar)
+        guard !(plan.askedDays ?? []).contains(key) else { return false }
+        switch answer {
+        case .makeUp:
+            guard writer.complete(itemId: itemId, title: plan.title, symbol: plan.symbol, startDate: plan.startDate,
+                                  days: plan.days, decisions: plan.decisions(calendar: calendar), day: day, note: nil,
+                                  today: now, calendar: calendar) else { return false }
+            plan.madeUpDays = (plan.madeUpDays ?? []) + [key]
+        case .extend: plan.extendedBy = (plan.extendedBy ?? 0) + 1
+        case .leave: break
+        }
+        plan.askedDays = (plan.askedDays ?? []) + [key]
+        challenges[index] = plan
+        guard let data = try? JSONEncoder().encode(challenges) else { return false }
+        defaults.set(data, forKey: challengesKey)
+        center?.post(name: .claudeStoreDidChange, object: nil)
+        return true
+    }
+
     /// #267 D5: Beendete Plaene; fehlend oder unlesbar -> leere Liste, ohne Schreiben.
     static func loadEndedChallenges(from defaults: UserDefaults) -> [ClaudeEndedChallenge] {
         guard let data = defaults.data(forKey: endedChallengesKey) else { return [] }

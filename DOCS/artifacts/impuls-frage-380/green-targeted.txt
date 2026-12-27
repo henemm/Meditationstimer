@@ -1,0 +1,130 @@
+# #380 GREEN gezielt, 2026-12-27 13:22 CET
+
+## Unit: ChallengeFrageKernTests, ClaudeAnswerMissedDayTests, ChallengeProgressTests, ChallengeTodayStateTests, HabitTranscriptChallengeTests
+Test case 'HabitTranscriptChallengeTests.testAuswahlUeberFuenfzigStelltZielGewohnheitVorNoAlc()' passed (0.044 seconds)
+Test case 'HabitTranscriptChallengeTests.testFelderEinesPlansNurDieVereinbarten()' passed (0.005 seconds)
+Test case 'HabitTranscriptChallengeTests.testFesterBestandGleichGoldendateiStufenplaene()' passed (0.027 seconds)
+Test case 'HabitTranscriptChallengeTests.testGegenprobeVergleichMeldetAbweichungInDenBeispieldateien()' passed (0.009 seconds)
+Test case 'HabitTranscriptChallengeTests.testGeloeschtesZielLaesstNurDieSummeWeg()' passed (0.006 seconds)
+Test case 'HabitTranscriptChallengeTests.testGemeldetWerdenPlaeneBisNeunzigTageNachDemLetztenTag()' passed (0.006 seconds)
+Test case 'HabitTranscriptChallengeTests.testHeuteOffenUndSpaetesterEintragZaehlt()' passed (0.006 seconds)
+Test case 'HabitTranscriptChallengeTests.testHoechstensZwanzigPlaeneMitDemSpaetestenStarttag()' passed (0.010 seconds)
+Test case 'HabitTranscriptChallengeTests.testKeineMinutenKeinGewohnheitsnameKeineUhrzeitInDerAbschrift()' passed (0.008 seconds)
+Test case 'HabitTranscriptChallengeTests.testNachsendenOhneGewohnheitenNenntDasFehlende()' passed (0.019 seconds)
+Test case 'HabitTranscriptChallengeTests.testNachsendungGleichGoldendateiGekuerzt()' passed (0.014 seconds)
+Test case 'HabitTranscriptChallengeTests.testNichtLesbareMinutenLassenNurDieMinutenStufenWeg()' passed (0.010 seconds)
+Test case 'HabitTranscriptChallengeTests.testNochNichtBegonnenerPlanHatLeereTage()' passed (0.005 seconds)
+Test case 'HabitTranscriptChallengeTests.testNullTageNennenTrackerDaysImVermerk()' passed (5.783 seconds)
+Test case 'HabitTranscriptChallengeTests.testOhnePlaeneNenntDerVermerkNurDasFenster()' passed (0.398 seconds)
+Test case 'HabitTranscriptChallengeTests.testPlaeneNurMitZugangZuDenAntworten()' passed (0.011 seconds)
+Test case 'HabitTranscriptChallengeTests.testReihenfolgeNachStarttagDannKennungUndJedeKennungEinmal()' passed (0.004 seconds)
+Test case 'HabitTranscriptChallengeTests.testSymbolUndLaengenWerdenBereinigt()' passed (0.003 seconds)
+Test case 'HabitTranscriptChallengeTests.testTageStatusUndNotizenAusDenAntworten()' passed (0.006 seconds)
+Test case 'HabitTranscriptChallengeTests.testUngueltigePlaeneEntfallenEinzeln()' passed (0.014 seconds)
+Test case 'HabitTranscriptChallengeTests.testVerkleinernMitPlaenenNenntFensterImVermerk()' passed (2.615 seconds)
+Test case 'HabitTranscriptChallengeTests.testZeitumstellungAzorenSprungtagStehtGenauEinmal()' passed (0.009 seconds)
+Test case 'HabitTranscriptChallengeTests.testZeitumstellungBerlinTageLueckenlos()' passed (0.009 seconds)
+Test case 'HabitTranscriptChallengeTests.testZielStufenMeldenNurSummen()' passed (0.007 seconds)
+Test case 'HabitTranscriptChallengeTests.testZuGrossAuchOhnePlaeneLaesstGewohnheitenUndPlaeneWeg()' passed (2.396 seconds)
+Test case 'HabitTranscriptChallengeTests.testZuGrossePlaeneFehlenZuerstUndDasFensterBeginntNeuBeiNeunzig()' passed (6.962 seconds)
+Test case 'ChallengeTodayStateTests.testBeforeStartIsUpcomingWithoutButton()' passed (0.005 seconds)
+Test case 'ChallengeTodayStateTests.testCardEndedAfterLastDayOfStageThree()' passed (0.002 seconds)
+Test case 'ChallengeTodayStateTests.testCardSourcesAreGenericAndHaveNoOriginLabel()' passed (0.004 seconds)
+Test case 'ChallengeTodayStateTests.testDayAfterLastDayIsClosing()' passed (0.000 seconds)
+Test case 'ChallengeTodayStateTests.testDayChangesAtMidnightNotCutoffHour()' passed (0.000 seconds)
+Test case 'ChallengeTodayStateTests.testDotsColorsOpenToday()' passed (0.000 seconds)
+Test case 'ChallengeTodayStateTests.testDotsTodayDoneIsGreen()' passed (0.009 seconds)
+Test case 'ChallengeTodayStateTests.testGoalDayItemFillsItselfWithGoal()' passed (0.000 seconds)
+Test case 'ChallengeTodayStateTests.testHiddenChallengesAreDropped()' passed (0.000 seconds)
+Test case 'ChallengeTodayStateTests.testImpulseDayItemHasNoGoalAndIsNotAuto()' passed (0.000 seconds)
+Test case 'ChallengeTodayStateTests.testInvalidStartDateIsHiddenNotCrash()' passed (0.080 seconds)
+Test case 'ChallengeTodayStateTests.testItemInStageTwoHasStagePosition()' passed (0.002 seconds)
+Test case 'ChallengeTodayStateTests.testItemsDotsOnlyOfRunningStage()' passed (0.002 seconds)
+Test case 'ChallengeTodayStateTests.testLastDayIsStillRunning()' passed (0.001 seconds)
+Test case 'ChallengeTodayStateTests.testMissingImpulseKeepsButton()' passed (0.018 seconds)
+Test case 'ChallengeTodayStateTests.testNewKeysHaveGermanAndEnglish()' passed (0.007 seconds)
+Test case 'ChallengeTodayStateTests.testNoChallengesGivesEmptyList()' passed (0.001 seconds)
+Test case 'ChallengeTodayStateTests.testNoteOfOtherDayIsNotShownToday()' passed (0.001 seconds)
+Test case 'ChallengeTodayStateTests.testQuestionDayInLaterStageKeepsNoteAndStagePosition()' passed (0.008 seconds)
+Test case 'ChallengeTodayStateTests.testRunningDoneShowsNote()' passed (0.001 seconds)
+Test case 'ChallengeTodayStateTests.testRunningDoneWithoutNote()' passed (0.001 seconds)
+Test case 'ChallengeTodayStateTests.testRunningOpenShowsDayImpulseAndButton()' passed (0.001 seconds)
+Test case 'ChallengeTodayStateTests.testSecondDayAfterEndIsHidden()' passed (0.026 seconds)
+Test case 'ChallengeTodayStateTests.testSingleStageItemHasNoStagePosition()' passed (0.001 seconds)
+Test case 'ChallengeTodayStateTests.testSkippedDayIsNeutralGrey()' passed (0.000 seconds)
+Test case 'ChallengeTodayStateTests.testStartDayStableInOtherTimeZones()' passed (0.002 seconds)
+Test case 'ChallengeTodayStateTests.testStartsOnTextEnglish()' passed (0.007 seconds)
+Test case 'ChallengeTodayStateTests.testStartsOnTextGerman()' passed (0.001 seconds)
+Test case 'ChallengeTodayStateTests.testTwoChallengesKeepStoredOrder()' passed (0.001 seconds)
+Test case 'ChallengeTodayStateTests.testUpcomingShowsTotalDaysOfAllStages()' passed (0.001 seconds)
+Test case 'ClaudeAnswerMissedDayTests.testExtendRaisesExtendedByAndRemembersDay()' passed (0.014 seconds)
+Test case 'ClaudeAnswerMissedDayTests.testLeaveOnlyRemembersDay()' passed (0.015 seconds)
+Test case 'ClaudeAnswerMissedDayTests.testMakeUpFailureRemembersNothing()' passed (0.014 seconds)
+Test case 'ClaudeAnswerMissedDayTests.testMakeUpWritesEntryAndRemembersDay()' passed (0.013 seconds)
+Test case 'ClaudeAnswerMissedDayTests.testNextMissedDayAfterAnswer()' passed (0.008 seconds)
+Test case 'ClaudeAnswerMissedDayTests.testUnknownItemIdWritesNothing()' passed (0.010 seconds)
+Test case 'ChallengeFrageKernTests.testAskedDaysAreSkipped()' passed (0.001 seconds)
+Test case 'ChallengeFrageKernTests.testDecisionsCarryAsked()' passed (0.000 seconds)
+Test case 'ChallengeFrageKernTests.testExtendedByFromFrameRaisesTotalDays()' passed (0.001 seconds)
+Test case 'ChallengeFrageKernTests.testGoalDayCannotBeMadeUp()' passed (0.001 seconds)
+Test case 'ChallengeFrageKernTests.testItemCarriesMissedDayAndCanMakeUp()' passed (0.001 seconds)
+Test case 'ChallengeFrageKernTests.testItemSkipsAskedDaysFromFrame()' passed (0.001 seconds)
+Test case 'ChallengeFrageKernTests.testItemWithoutGapHasNoMissedDay()' passed (0.001 seconds)
+Test case 'ChallengeFrageKernTests.testMadeUpDayIsNotMissed()' passed (0.001 seconds)
+Test case 'ChallengeFrageKernTests.testNewFieldsRoundTrip()' passed (0.001 seconds)
+Test case 'ChallengeFrageKernTests.testOldestMissedDayComesFirst()' passed (0.001 seconds)
+Test case 'ChallengeFrageKernTests.testOldStoredFrameWithoutNewFieldsDecodesAndAsks()' passed (0.001 seconds)
+Test case 'ChallengeFrageKernTests.testTodayIsNeverMissed()' passed (0.002 seconds)
+Test case 'ChallengeProgressTests.testAfterEndIsFinishedNoImpulse()' passed (0.001 seconds)
+Test case 'ChallengeProgressTests.testBeforeStartDayZeroNoImpulse()' passed (0.000 seconds)
+Test case 'ChallengeProgressTests.testComputeSourceDayCountsAsDone()' passed (0.001 seconds)
+Test case 'ChallengeProgressTests.testComputeWithoutSourceDaysUnchanged()' passed (0.001 seconds)
+Test case 'ChallengeProgressTests.testEntriesOutsideRangeDoNotCount()' passed (0.001 seconds)
+Test case 'ChallengeProgressTests.testExtensionDayHasNoImpulse()' passed (0.000 seconds)
+Test case 'ChallengeProgressTests.testFirstDayOpenWithImpulseOne()' passed (0.000 seconds)
+Test case 'ChallengeProgressTests.testLastDayStillRunning()' passed (0.000 seconds)
+Test case 'ChallengeProgressTests.testMadeUpDayNeedsEntry()' passed (0.063 seconds)
+Test case 'ChallengeProgressTests.testMadeUpOutsideRangeIgnored()' passed (0.000 seconds)
+Test case 'ChallengeProgressTests.testMiddleDayStatusList()' passed (0.000 seconds)
+Test case 'ChallengeProgressTests.testShorterRevisionRecomputesFromCurrentFrame()' passed (0.000 seconds)
+Test case 'ChallengeProgressTests.testStartDateIsLocalCalendarDay()' passed (0.018 seconds)
+Test case 'ChallengeProgressTests.testTodayWithEntryIsDone()' passed (0.001 seconds)
+ChallengeFrageKernTests: 12 passed, 0 failed
+ClaudeAnswerMissedDayTests: 6 passed, 0 failed
+ChallengeProgressTests: 14 passed, 0 failed
+ChallengeTodayStateTests: 30 passed, 0 failed
+HabitTranscriptChallengeTests: 26 passed, 0 failed
+Unit gesamt: 89 Zeilen passed, 0 failed (Xcode 27 druckt fuer Unit keine Executed-Zeile).
+(testTranscriptReportsRealExtendedBy: Ergebniszeile im Protokoll durch xcodebuild-Logzeile ueberschrieben; Lauf ** TEST SUCCEEDED **, 0 failed)
+** TEST SUCCEEDED **
+
+## UI: ChallengeFrageUITests/ (eigener Simulator feat380-frage, UITEST_NO_RETRY=1)
+Test Case '-[LeanHealthTimerUITests.ChallengeFrageUITests testFrageErscheintBeiAusgelassenemTag]' passed (62.755 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeFrageUITests testKeineFrageOhneAusgelassenenTag]' passed (44.466 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeFrageUITests testMehrereAusgelasseneTageNacheinander]' passed (81.011 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeFrageUITests testNachholenMachtTagErledigt]' passed (77.216 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeFrageUITests testSoLassenAendertNichtsUndBleibtBeantwortet]' passed (84.477 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeFrageUITests testVerlaengernErhoehtGesamtzahl]' passed (80.354 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 430.280 (430.299) seconds
+
+## UI: ChallengeHeuteKarteUITests/ (eigener Simulator feat380-frage, UITEST_NO_RETRY=1)
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testCancelSheetWritesNothing]' passed (58.351 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testCardShowsDayImpulseAndMoment]' passed (52.004 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testCompleteWithEmptyNoteWorks]' passed (49.661 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testCompleteWithNoteShowsDoneAndNote]' passed (53.311 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailImpulseDayUnchanged]' passed (146.315 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailShowsQuestionAboveAnswerOnQuestionDay]' passed (68.496 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testFutureStartShowsStartsOnWithoutButton]' passed (42.501 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testImpulseDayKeepsHeaderAndSheetFlow]' passed (77.806 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testNoCardTwoDaysAfterEnd]' passed (44.017 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testNoChallengeShowsNoTodaySection]' passed (42.767 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithEmptyNoteShowsDoneOnly]' passed (40.187 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithNoteShowsDoneAndNoteWithoutSheet]' passed (43.050 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayShowsHeaderQuestionNoteField]' passed (42.827 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionOnlyOnMarkedDayInMixedChallenge]' passed (43.569 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuietClosingOneDayAfterLastDay]' passed (39.453 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testSheetShowsQuestionAsHeading]' passed (41.498 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testSheetWithoutQuestionHasNoHeading]' passed (41.924 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testTapDoneChangesNote]' passed (58.078 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testTwoRunningChallengesStackedIndependent]' passed (78.460 seconds).
+	 Executed 19 tests, with 0 failures (0 unexpected) in 1064.279 (1064.314) seconds
