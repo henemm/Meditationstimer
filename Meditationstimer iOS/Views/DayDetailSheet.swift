@@ -454,7 +454,7 @@ struct HabitRow: View {
                 .frame(width: 32)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(row.name)
+                Text(row.displayName)
                     .font(.body.weight(.medium))
 
                 if let entry = row.entry {

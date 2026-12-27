@@ -22,6 +22,8 @@ enum TrackerDayEntries {
     struct Row: Identifiable, Equatable {
         let trackerID: UUID
         let name: String
+        /// Anzeigename (Katalogübersetzung, #97); `name` bleibt Schlüssel
+        let displayName: String
         let icon: String
         let entry: Entry?
         var challengeItemId: String? = nil
@@ -58,6 +60,7 @@ enum TrackerDayEntries {
                 Row(
                     trackerID: item.tracker.id,
                     name: item.tracker.name,
+                    displayName: item.tracker.displayName,
                     icon: item.tracker.icon,
                     entry: item.days[day].flatMap { entry(for: item.tracker, logs: $0) },
                     challengeItemId: item.tracker.challengeItemId

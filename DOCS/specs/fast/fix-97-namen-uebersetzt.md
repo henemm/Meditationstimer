@@ -49,3 +49,7 @@ Neue Tests erst rot, dann grün; Build grün; betroffene Tests (Tracker, Katalog
 ## Test Plan
 
 Unit-Test `TrackerAnzeigeNameTests` liest den Katalog (Muster `UITestCatalog`) und prüft AC-1 bis AC-3 in englischer Simulatorsprache; AC-4 im selben Test: er liest die Quelltexte von `LevelSelectionView` und `SmartRemindersView` und verlangt `displayName`, kein `Text(tracker.name)`, `Text("\(tracker.icon) \(tracker.name)")` oder `.navigationTitle(tracker.name)`. Kurzer Lauf nur dieser Klasse über `Scripts/mit-sperren.sh`.
+
+## Klarstellungen
+
+- Adversary F001 (2026-12-27, Tech Lead): Das Ticketziel „überall“ gilt; `DayDetailSheet` (Tagesdetail) zeigt den Namen ebenfalls über `displayName` (Feld in `TrackerDayEntries.Row`). Test AC-4 prüft auch dessen Quelltext. Scope erweitert um `Services/TrackerDayEntries.swift` und `Views/DayDetailSheet.swift`.
