@@ -222,19 +222,39 @@ final class MantraThemaUITests: XCTestCase {
         XCTAssertEqual(d["note"], "-", "Sitzung darf keine Notiz haben: \(d)")
     }
 
+    /// Startet die offene Meditation ohne die lange Alert-Wartezeit von `startOpenMeditation()` (bis 5 s), damit
+    /// die Sitzung beim Beenden sicher juenger als 5 s ist. Setzt voraus, dass die App laeuft und Health schon erteilt ist.
+    private func startMeditationQuickly(file: StaticString = #filePath, line: UInt = #line) {
+        let tab = app.tabBars.buttons.element(boundBy: 0)
+        XCTAssertTrue(tab.waitForExistence(timeout: 10), "Reiter fehlt", file: file, line: line)
+        tab.tap()
+        let play = app.buttons["play.circle.fill"]
+        XCTAssertTrue(play.waitForExistence(timeout: 5), "Play fehlt", file: file, line: line)
+        play.tap()
+        let alert = app.healthAccessAlert
+        if alert.waitForExistence(timeout: 0.5) {
+            alert.buttons["health.alert.allow"].firstMatch.tap()
+            if !app.allowHealthSheetCompletely() { app.dismissHealthSheetIfAny() }
+        }
+    }
+
     /// Verhalten: Eine Meditation unter 5 s zeigt nach "Beenden" kein Blatt.
     func testNoSheetForVeryShortMeditation() throws {
         launch(["-introText", ""])
-        startMeditation()
-        XCTAssertTrue(element("meditation.ring").waitForExistence(timeout: 10), "Ring fehlt")
-        XCTAssertTrue(endButton().waitForExistence(timeout: 5), "Beenden fehlt")
-        endButton().tap()
-        XCTAssertFalse(topicSheet().waitForExistence(timeout: 5), "Blatt darf unter 5 s nicht erscheinen")
-        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 10), "Karte ist nicht zurueck")
-        // Gegenprobe: dieselbe App zeigt das Blatt nach einer Meditation ueber 5 s (sonst waere "kein Blatt" ein Leerlauf).
+        // Zuerst der lange Lauf: erteilt Health und belegt, dass das Blatt ueberhaupt erscheinen kann (Gegenprobe).
         startMeditation()
         runLongerThanFiveSecondsAndEnd()
         XCTAssertTrue(topicSheet().waitForExistence(timeout: 10), "Blatt fehlt nach Meditation ueber 5 s")
+        element("meditation.topic.skip").tap()
+        XCTAssertTrue(gone(topicSheet()), "Blatt schliesst nicht")
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 10), "Karte ist nicht zurueck")
+        // Danach der kurze Lauf: sofort beenden, deutlich unter 5 s.
+        startMeditationQuickly()
+        XCTAssertTrue(element("meditation.ring").waitForExistence(timeout: 10), "Ring fehlt")
+        XCTAssertTrue(endButton().waitForExistence(timeout: 2), "Beenden fehlt")
+        endButton().tap()
+        XCTAssertFalse(topicSheet().waitForExistence(timeout: 5), "Blatt darf unter 5 s nicht erscheinen")
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 10), "Karte ist nicht zurueck")
     }
 
     // MARK: - AC-7

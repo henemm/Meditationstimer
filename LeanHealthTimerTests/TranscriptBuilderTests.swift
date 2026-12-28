@@ -1370,8 +1370,9 @@ extension TranscriptBuilderTests {
         return f.date(from: s)!
     }
 
-    private func t191Build(_ diary: [SessionDiaryEntry]) -> Data {
-        TranscriptBuilder.build(sets: [], presets: [], claudeExercises: [], log: [], diary: diary,
+    private func t191Build(_ diary: [SessionDiaryEntry], sets: [WorkoutSet] = [],
+                           presets: [AtemView.Preset] = []) -> Data {
+        TranscriptBuilder.build(sets: sets, presets: presets, claudeExercises: [], log: [], diary: diary,
                                 streaks: zeroStreaks, now: t191Utc("2026-11-24T08:30:00Z"))
     }
 
@@ -1396,10 +1397,11 @@ extension TranscriptBuilderTests {
         let diary = [
             t191Entry(.meditation, "2026-11-23T07:00:00Z", note: "Dankbarkeit"),
             t191Entry(.meditation, "2026-11-23T08:00:00Z"),
-            t191Entry(.workout, "2026-11-23T09:00:00Z", program: "own.x", rating: .right, note: "Gut"),
-            t191Entry(.breath, "2026-11-23T10:00:00Z", program: "own.y", note: "Atemnotiz"),
+            t191Entry(.workout, "2026-11-23T09:00:00Z", program: ownId(2), rating: .right, note: "Gut"),
+            t191Entry(.breath, "2026-11-23T10:00:00Z", program: ownId(1), note: "Atemnotiz"),
         ]
-        let list = try t191Sessions(t191Build(diary))
+        let list = try t191Sessions(t191Build(diary, sets: [program("Training", id: uuid(2))],
+                                              presets: [breath("Atem", id: uuid(1))]))
         XCTAssertEqual(list.count, 4)
         XCTAssertEqual(try t191Find(list, "2026-11-23T07:00:00Z")["topic"] as? String, "Dankbarkeit")
         XCTAssertNil(try t191Find(list, "2026-11-23T08:00:00Z")["topic"])
