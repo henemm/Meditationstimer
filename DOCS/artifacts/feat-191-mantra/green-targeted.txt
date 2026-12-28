@@ -609,742 +609,108 @@ Test Suite 'Selected tests' passed at 2026-12-28 10:29:21.031.
 ═══════════════════════════════════════════════════════════════════════
 
 ===== green-server (npm test) =====
+(Einzelzeilen bestandener Tests (✔) gekürzt; Zusammenfassung unverändert)
 
 > test
 > node --test 'test/*.test.ts'
 
-✔ testAnswerMinAusPaarSchlafCheckNullUndZweiWerdenAbgelehnt (335.756375ms)
-✔ testAnswerMaxAusPaarSchlafCheckSiebenUndVierWerdenAbgelehnt (417.982584ms)
-✔ testJokerEarnEveryDaysAusPaarBestandStufenNullUndEinunddreissigWerdenAbgelehnt (627.74725ms)
-✔ testReminderOhneWhyWirdAbgelehnt (271.416917ms)
-✔ testUebungOhneWhyWirdAbgelehnt (300.658667ms)
-✔ AC-1: all migrations apply once, and the account tables exist (106.741375ms)
-✔ AC-2: findOrCreate gives one account per apple_sub, also when called at the same time (135.165041ms)
-✔ AC-3: createSession hands out 43-character tokens and stores only their SHA-256 (84.122333ms)
-✔ AC-4/AC-5: resolveSession finds a valid session, refreshes it, and ends only the one session (155.10275ms)
-✔ AC-6: createSession for an unknown account is refused by the foreign key (120.988458ms)
-✔ AC-7/AC-8/AC-10: deleteAccount removes every row of the account and leaves the other one untouched (178.719959ms)
-✔ deleteAccount: zwei token-zeilen kommen als sortierte liste, konto ganz weg (173.495833ms)
-✔ deleteAccount: ohne token-zeile und unbekanntes konto (128.435709ms)
-✔ delete: rundweg mit client_id (176.277459ms)
-✔ accounts: delete nimmt oauth zeilen mit (200.028833ms)
-✔ AC-12: the account functions write nothing to the console, and an error names neither token nor apple_sub (128.340334ms)
-✔ tuer: erstes konto schliesst die tuer, vorhandenes bleibt nutzbar (143.879666ms)
-✔ tuer: gleichzeitige erstanmeldungen ergeben genau ein konto (288.934625ms)
-✔ tuer: liste entscheidet, auch ueber vorhandene konten (183.183208ms)
-✔ tuer: doorFromEnv liest die liste streng und nennt nie den wert (0.554416ms)
-✔ tuer offen: neue konten bis zur grenze (137.066042ms)
-✔ tuer offen: bestandskonto ueber der grenze kommt herein (155.873083ms)
-✔ tuer offen: ablehnung schreibt nichts und gibt die verbindung frei (198.910542ms)
-✔ tuer offen: gleitendes fenster von 24 stunden (115.549584ms)
-✔ tuer offen: gleichzeitige neue konten ergeben genau die grenze (348.302625ms)
-✔ tuer: doorFromEnv liest streng und nennt nie den wert (0.382ms)
-✔ sitzungsablauf: innerhalb der frist gilt (145.591417ms)
-✔ sitzungsablauf: abgelaufen ist null (139.932167ms)
-✔ sitzungsablauf: grenze genau 90 tage (162.258125ms)
-✔ sitzungsablauf: benutzung verlaengert (166.815ms)
-✔ sitzungsablauf: abgelaufene wird nicht belebt (124.037958ms)
-✔ sitzungsablauf: je sitzung (180.522625ms)
-✔ sitzungsablauf: logout und delete mit abgelaufener sitzung (180.504333ms)
 2026-12-28T09:31:49.892Z listening
 2026-12-28T09:31:50.008Z migrated
-✔ kreuz: gueltige app-sitzung an /mcp -> 401 mit www-authenticate (239.379667ms)
 2026-12-28T09:31:50.126Z listening
 2026-12-28T09:31:50.222Z migrated
-✔ kreuz: claude-access- und refresh-token an den app-tueren -> 401 (167.845708ms)
 2026-12-28T09:31:50.293Z listening
 2026-12-28T09:31:50.424Z migrated
-✔ kreuz: claude-token von A sieht und aendert nur A, app-sitzung von A holt nichts von B (245.347708ms)
 2026-12-28T09:31:49.858Z listening
 2026-12-28T09:31:49.959Z migrated
-✔ mcp revisionen: initialize wird in allen drei Revisionen beantwortet (143.179125ms)
 2026-12-28T09:31:49.986Z listening
 2026-12-28T09:31:50.116Z migrated
 2026-12-28T09:31:50.125Z oauth authorization refused: invalid_redirect_uri
-✔ claude code: loopback-ruecksprung mit freiem port wird angenommen, anderer pfad abgelehnt (147.711584ms)
 2026-12-28T09:31:50.134Z listening
 2026-12-28T09:31:50.237Z migrated
-✔ proxy: x-forwarded-proto bestimmt das secure-cookie, der aussteller bleibt der konfigurierte origin (115.390208ms)
 2026-12-28T09:31:50.249Z listening
 2026-12-28T09:31:50.392Z migrated
-✔ es256: der aussteller kennt nur ES256 und claudes dokument ohne angabe wird angenommen (153.336ms)
 2026-12-28T09:31:49.856Z listening
 2026-12-28T09:31:49.945Z migrated
 2026-12-28T09:31:49.951Z account refused
-✔ tuer app: fremdes konto wird abgewiesen, nichts gespeichert (120.448125ms)
 2026-12-28T09:31:49.966Z listening
 2026-12-28T09:31:50.100Z migrated
 2026-12-28T09:31:50.112Z account refused
 2026-12-28T09:31:50.115Z oauth authorization refused: access_denied
-✔ tuer web: fremdes konto wird abgewiesen, nichts gespeichert (176.589208ms)
 2026-12-28T09:31:50.143Z listening
 2026-12-28T09:31:50.256Z migrated
 2026-12-28T09:31:50.261Z account refused
 2026-12-28T09:31:50.269Z account refused
 2026-12-28T09:31:50.273Z oauth authorization refused: access_denied
-✔ tuer ohne liste: erstes konto, danach nur noch dieses, ueber beide wege (159.554958ms)
 2026-12-28T09:31:50.302Z listening
 2026-12-28T09:31:50.467Z migrated
-✔ ende zu ende: dasselbe konto ueber app und web, claude liefert, app holt ab (275.908792ms)
 2026-12-28T09:31:50.578Z listening
 2026-12-28T09:31:50.696Z migrated
-✔ verbindung trennen: alles des kontos weg, 401 fuer sitzung und claude-token, anderes konto unberuehrt (196.843542ms)
 2026-12-28T09:31:50.776Z listening
 2026-12-28T09:31:50.912Z migrated
-✔ kaputte gewohnheit: die abschrift der app kommt an, meditation und gesunde gewohnheit stehen im rueckblick (192.4655ms)
 2026-12-28T09:31:50.969Z listening
 2026-12-28T09:31:51.115Z migrated
-✔ claude aendert beantwortete gewohnheiten: die naechste abschrift wird angenommen, der verlauf bleibt (192.364166ms)
 2026-12-28T09:31:51.160Z listening
 2026-12-28T09:31:51.277Z migrated
-✔ ohne scope wie claude code: zustimmung bestaetigt, code, token, mcp antwortet (149.921ms)
 2026-12-28T09:31:51.310Z listening
 2026-12-28T09:31:51.420Z migrated
-✔ leerer scope und scope aus leerzeichen laufen wie ohne scope (153.770125ms)
 2026-12-28T09:31:51.464Z listening
 2026-12-28T09:31:51.577Z migrated
-✔ claude.ai mit scope habits offline_access bleibt unveraendert (139.842ms)
 2026-12-28T09:31:51.604Z listening
 2026-12-28T09:31:51.739Z migrated
 2026-12-28T09:31:51.776Z oauth authorization refused: access_denied
-✔ fremder scope foo wird nicht durch habits ersetzt: access_denied mit genau einer protokollzeile (181.847416ms)
 2026-12-28T09:31:51.786Z listening
 2026-12-28T09:31:51.926Z migrated
-✔ post auf /oauth/auth ohne scope bleibt unveraendert (148.741292ms)
 2026-12-28T09:31:51.935Z listening
 2026-12-28T09:31:52.072Z migrated
 2026-12-28T09:31:52.073Z oauth authorization refused: invalid_redirect_uri
 2026-12-28T09:31:52.075Z oauth authorization refused: invalid_client
 2026-12-28T09:31:52.076Z oauth authorization refused: login_required
 2026-12-28T09:31:52.077Z oauth authorization refused: invalid_target
-✔ ablehnungen der autorisierung: je genau eine zeile mit dem code, ohne werte (153.6475ms)
 ℹ fremder rücksprung: 400 <!DOCTYPE html><title>error</title><p>invalid_redirect_uri</p>
 ℹ unbekannter client: 400 <!DOCTYPE html><title>error</title><p>invalid_client</p>
 ℹ prompt=none ohne sitzung: 303 login_required
 ℹ fremde ressource: 303 invalid_target
-✔ testWechselSkalaZuNotizWirdAbgelehntMitFeldpfadGrundUndAusweg (156.746708ms)
-✔ testWechselNotizZuSkalaWirdAbgelehnt (151.597875ms)
-✔ testAntwortEntferntWirdAbgelehnt: vorher eine Antwort, jetzt keine (111.91275ms)
-✔ testAntwortNeuHinzugekommenWirdAbgelehnt: vorher keine Antwort, jetzt eine (180.295ms)
-✔ testGleicheAntwortartWirdAngenommen: dieselbe Antwortart bleibt änderbar (Revision 2) (151.871083ms)
-✔ testAbgelehnterWechselSpeichertNichts: Anzahl und Inhalt der Lieferungen bleiben unverändert (113.660625ms)
-✔ testNichtTextAntwortartMeldetPrueferGrund (166.079041ms)
-✔ testAnswerAlsZahlMeldetFormfehler (166.460125ms)
-✔ testAnswerAlsNullMeldetFormfehler (154.668417ms)
-✔ testAnswerAlsTextMeldetFormfehler (119.653583ms)
-✔ testAbschriftNurUebergehtDenVergleich (156.992708ms)
 2026-12-28T09:31:49.878Z listening
 2026-12-28T09:31:49.975Z migrated
-✔ gekürzte Abschrift habits-gekuerzt-ab-tag.json: über die echte Route angenommen, history zeigt shortened unverändert (634.009958ms)
 2026-12-28T09:31:50.072Z listening
 2026-12-28T09:31:50.177Z migrated
-✔ gekürzte Abschrift habits-gekuerzt-ohne-tage.json: über die echte Route angenommen, history zeigt shortened unverändert (159.517625ms)
-✔ Goldendateien der App sind vorhanden und Fassung 2 (4.245209ms)
-✔ Dienst nimmt empty.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (2.756416ms)
-✔ Dienst nimmt full.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (2.2355ms)
-✔ Dienst nimmt limits.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (5.669167ms)
-✔ Dienst nimmt habits.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (2.640042ms)
-✔ Dienst nimmt habits-defekt.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (0.286291ms)
-✔ Dienst nimmt habits-geaendert.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (0.244333ms)
-✔ Dienst nimmt reminders.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (0.994083ms)
-✔ Dienst nimmt habits-stufenplaene.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (1.0975ms)
-✔ Dienst nimmt habits-gekuerzt.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (0.227083ms)
-✔ Dienst nimmt habits-gekuerzt-ab-tag.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (0.540166ms)
-✔ Dienst nimmt habits-gekuerzt-ohne-tage.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (0.344958ms)
-✔ Dienst nimmt habits-beendet.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (0.235541ms)
-✔ Dienst lehnt veränderte Kopien von full.json je mit Begründung ab (1.210333ms)
-✔ Dienst lehnt reminders.json mit einem ungefilterten Eintrag ab (39.742375ms)
-✔ /app/transcript: ungültiges UTF-8 (0xFF) -> 400, nie 500, nichts gespeichert (74.08325ms)
-✔ /app/transcript: \u0000 in einem Wert -> 400, nie 500, nichts gespeichert (69.038125ms)
-✔ /app/transcript: \u0000 in einem Schlüssel -> 400, nie 500, nichts gespeichert (59.336792ms)
-✔ /app/transcript: einzelnes Surrogat \ud800 tief verschachtelt in einem Wert -> 400, nie 500, nichts gespeichert (116.362542ms)
-✔ /app/transcript: einzelnes Surrogat \ud800 in einem Schlüssel -> 400, nie 500, nichts gespeichert (106.968917ms)
-✔ /app/deliveries/result: ungültiges UTF-8 (0xFF) -> 400, nie 500, Lieferung bleibt claimed (146.413042ms)
-✔ /app/deliveries/result: \u0000 in einem Wert -> 400, nie 500, Lieferung bleibt claimed (140.297542ms)
-✔ /app/deliveries/result: \u0000 in einem Schlüssel -> 400, nie 500, Lieferung bleibt claimed (132.112416ms)
-✔ /app/deliveries/result: einzelnes Surrogat \ud800 tief verschachtelt in einem Wert -> 400, nie 500, Lieferung bleibt claimed (160.941375ms)
-✔ /app/deliveries/result: einzelnes Surrogat \ud800 in einem Schlüssel -> 400, nie 500, Lieferung bleibt claimed (151.396833ms)
-✔ /app/deliveries/claim: Körper mit \u0000 oder ungültigem UTF-8 -> 400, nie 500 (149.992709ms)
-✔ Routen: die drei Schluessel sind da (88.892ms)
-✔ /app/transcript: GET gibt 405 (157.721ms)
-✔ /app/transcript: ohne Konto 401, vor Geraetepruefung (118.1195ms)
-✔ /app/transcript: 405 kommt vor 401 (169.667667ms)
-✔ /app/deliveries/claim: GET gibt 405 (152.81725ms)
-✔ /app/deliveries/claim: ohne Konto 401, vor Geraetepruefung (118.291708ms)
-✔ /app/deliveries/claim: 405 kommt vor 401 (186.073625ms)
-✔ /app/deliveries/result: GET gibt 405 (174.372042ms)
-✔ /app/deliveries/result: ohne Konto 401, vor Geraetepruefung (146.350042ms)
-✔ /app/deliveries/result: 405 kommt vor 401 (89.469167ms)
-✔ /app/deliveries/claim: fehlender X-Device 400 (154.552541ms)
-✔ /app/deliveries/claim: X-Device keine UUID 400 (139.290709ms)
-✔ /app/deliveries/claim: 400 (Geraet) kommt vor 415 (151.645917ms)
-✔ /app/deliveries/result: fehlender X-Device 400 (173.86475ms)
-✔ /app/deliveries/result: X-Device keine UUID 400 (152.735958ms)
-✔ /app/deliveries/result: 400 (Geraet) kommt vor 415 (177.060166ms)
-✔ /app/transcript: kein application/json gibt 415, vor 413 (173.820708ms)
-✔ /app/transcript: Koerper ueber 256 KiB gibt 413, vor 400 (Form) (135.321584ms)
-✔ /app/transcript: kein JSON gibt 400 ohne Inhalt aus dem Koerper (200.299708ms)
-✔ /app/deliveries/claim: kein application/json gibt 415, vor 413 (143.309ms)
-✔ /app/deliveries/claim: Koerper ueber 256 KiB gibt 413, vor 400 (Form) (155.33175ms)
-✔ /app/deliveries/claim: kein JSON gibt 400 ohne Inhalt aus dem Koerper (163.235875ms)
-✔ /app/deliveries/result: kein application/json gibt 415, vor 413 (152.618625ms)
-✔ /app/deliveries/result: Koerper ueber 256 KiB gibt 413, vor 400 (Form) (134.534792ms)
-✔ /app/deliveries/result: kein JSON gibt 400 ohne Inhalt aus dem Koerper (175.726083ms)
-✔ /app/transcript: gueltig gibt 204 und wird gespeichert (190.639958ms)
-✔ /app/transcript: ungueltige Form gibt 400, nichts gespeichert, Antwort ohne Inhalte (249.908334ms)
-✔ /app/transcript: generatedAt am 30. Februar gibt 400 (nicht 500), nichts gespeichert (138.213125ms)
-✔ /app/transcript: aeltere oder gleich alte gibt 204 ohne Wirkung (162.553292ms)
-✔ /app/transcript: Konto kommt aus appAccount (151.550208ms)
-✔ /app/deliveries/claim: 204 wenn nichts wartet (173.630667ms)
-✔ /app/deliveries/claim: 200 mit deliveryId und delivery, aelteste zuerst (196.455459ms)
-✔ /app/deliveries/claim: fremdes Konto sieht nichts (219.217917ms)
-✔ /app/deliveries/result: accepted gibt 204 und Zustand accepted (118.504333ms)
-✔ /app/deliveries/result: rejected mit errors gibt 204 und speichert sie (150.782916ms)
-✔ /app/deliveries/result: fremdes Geraet gibt 409 (155.882ms)
-✔ /app/deliveries/result: zweites Ergebnis gibt 409 (143.363292ms)
-✔ /app/deliveries/result: fremdes Konto gibt 409 (152.748ms)
-✔ /app/deliveries/result: errors an accepted gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (139.323583ms)
-✔ /app/deliveries/result: rejected ohne errors gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (83.335417ms)
-✔ /app/deliveries/result: rejected mit leerer errors-Liste gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (140.852833ms)
-✔ /app/deliveries/result: 101 Fehler gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (121.322334ms)
-✔ /app/deliveries/result: message ueber 300 Zeichen gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (114.002125ms)
-✔ /app/deliveries/result: leere message gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (101.860833ms)
-✔ /app/deliveries/result: fehlendes code gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (99.736625ms)
-✔ /app/deliveries/result: unbekannter outcome gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (100.220875ms)
-✔ /app/deliveries/result: fehlender outcome gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (97.288791ms)
-✔ /app/deliveries/result: fehlende deliveryId gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (95.995375ms)
-✔ /app/deliveries/result: Koerper kein Objekt gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (113.349584ms)
-✔ /app/deliveries/result: genau 100 Fehler und message mit 300 Zeichen sind erlaubt (83.376625ms)
-✔ Parallele Abholung ueber die Route: jede Lieferung hoechstens einmal (98.882917ms)
-✔ Claim Format AC-1: ohne Header nur v1, danach 204, v2 bleibt waiting (102.005083ms)
-✔ Claim Format AC-2: Header 1,2 liefert beide in Altersreihenfolge, dann 204 (96.516292ms)
-✔ Claim Format: Header 2 liefert nur v2 (86.252083ms)
-✔ Claim Format AC-6: Header "leer" gibt nie 400, Auswahl nur v1 (114.047125ms)
-✔ Claim Format AC-6: Header "abc" gibt nie 400, Auswahl nur v1 (115.88075ms)
-✔ Claim Format AC-6: Header "1;2" gibt nie 400, Auswahl nur v1 (128.959333ms)
-✔ Claim Format AC-6: Header "-1" gibt nie 400, Auswahl nur v1 (95.090625ms)
-✔ Claim Format AC-6: Header "4" gibt nie 400, Auswahl nur v1 (104.4155ms)
-✔ Claim Format AC-6: Header "1,,2x" gibt nie 400, Auswahl nur v1 (110.402791ms)
-✔ Claim Format AC-6: Header "2000 Zeichen" gibt nie 400, Auswahl nur v1 (105.530667ms)
-✔ Claim Format AC-6: Header "2, 1" gibt nie 400, Auswahl v1 und v2 (117.810708ms)
-✔ Claim Format AC-6: Header "1,2" gibt nie 400, Auswahl v1 und v2 (90.976833ms)
-✔ Claim Format AC-6: Header "1,1,2" gibt nie 400, Auswahl v1 und v2 (152.698791ms)
-✔ Claim Format AC-7: fremdes Konto, fehlende Konto- und Geraetekennung unveraendert (234.238417ms)
-✔ deliveryFormats AC-6: ohne Header (0.220125ms)
-✔ deliveryFormats AC-6: leer (0.052667ms)
-✔ deliveryFormats AC-6: abc (0.032041ms)
-✔ deliveryFormats AC-6: ;; (0.026542ms)
-✔ deliveryFormats AC-6: 1;2 (0.030125ms)
-✔ deliveryFormats AC-6: -1 (0.025416ms)
-✔ deliveryFormats AC-6: 4 (0.019791ms)
-✔ deliveryFormats AC-6: 3 (0.019875ms)
-✔ deliveryFormats AC-6: 1,2,3 (0.023292ms)
-✔ deliveryFormats AC-6: 0 (0.024458ms)
-✔ deliveryFormats AC-6: 1,,2x (0.028083ms)
-✔ deliveryFormats AC-6: 1 (0.018458ms)
-✔ deliveryFormats AC-6: 2 (0.017458ms)
-✔ deliveryFormats AC-6: 1,2 (0.017333ms)
-✔ deliveryFormats AC-6: 2, 1 (0.019084ms)
-✔ deliveryFormats AC-6:  1 , 2  (0.046834ms)
-✔ deliveryFormats AC-6: 1,1,2,2 (0.026166ms)
-✔ deliveryFormats AC-6: 2000 Zeichen (0.024083ms)
-✔ deliveryFormats AC-6: 2000 Zeichen mit 2 (0.026625ms)
-✔ secret: kopf, nutzlast, signatur (1.393792ms)
-✔ secret: je aufruf neu, manipulation fällt auf (0.2355ms)
-✔ fehlbedienung: wirft ohne netz (0.338ms)
-✔ redeem: anfrage (10.535458ms)
-✔ redeem: erfolg (1.645792ms)
-✔ redeem: apple-fehler und status (Fallliste) (1.941083ms)
-✔ redeem: malformed 200 (Fallliste) (2.871209ms)
-✔ redeem: id_token geprüft (Fallliste) (7.476584ms)
-✔ redeem: unavailable und zeitlimit (Fallliste) (2.004834ms)
-✔ revoke: anfrage (0.428ms)
-✔ revoke: erfolg (0.23675ms)
-✔ revoke: apple-fehler und status (Fallliste) (1.323417ms)
-✔ revoke: unavailable und zeitlimit (Fallliste) (0.523541ms)
-✔ revoke fehlbedienung: wirft ohne netz (0.156458ms)
-✔ reason: feste menge, keine geheimnisse (2.319375ms)
-✔ silence (12.63825ms)
-✔ revoke: silence (2.004ms)
-✔ redeem: app-formular bytegleich ohne redirect_uri (0.61375ms)
-✔ redeem: redirect_uri nur mit option, leer wirft (1.028125ms)
-✔ redeem: id_token aud gleich web-id (1.175625ms)
-✔ client: web-id zugelassen, fremde id wirft (0.288083ms)
-✔ authorizeUrl: parameter vollständig, ohne scope (0.318541ms)
-✔ authorizeUrl: nonce passt zu verifyIdentityToken (0.720375ms)
-✔ authorizeUrl: wirft ohne web-id und bei leeren feldern (0.056375ms)
-✔ appleReturnUrl: origin plus fester pfad (0.064042ms)
-✔ silence: web-bausteine (0.572959ms)
-✔ cache: laden und wiederverwenden (13.959084ms)
-✔ kid: unbekannt lädt einmal nach (0.278875ms)
-✔ sperre: 59 s und 60 s (1.151334ms)
-✔ parallel: ein Abruf (0.403125ms)
-✔ fehlschlag: ohne Cache (0.446667ms)
-✔ fehlschlag: alter Cache bleibt (0.516291ms)
-✔ sperre: auch nach Fehlschlag (0.15175ms)
-✔ ttl: nach einer Stunde neuer Stand (0.133583ms)
-✔ ttl: abgelaufen und Abruf misslingt (0.103666ms)
-✔ rotation: entfernter kid (0.100417ms)
-✔ einträge: ungültige übersprungen (0.083166ms)
-✔ fetch: url und signal (0.130208ms)
-✔ zusammenspiel: verifyIdentityToken (5.444125ms)
-✔ silence und feste Werte (2.371375ms)
-✔ roundtrip: blobform (1.974208ms)
-✔ attack: manipuliert, falsch, zu kurz (0.768375ms)
-✔ attack: kein Buffer (0.256375ms)
-✔ decrypt: schlüssellänge (0.126333ms)
-✔ decrypt: 29 Byte (0.15975ms)
-✔ encrypt: wirft bei Fehleingabe (0.711334ms)
-✔ encrypt: iv je blob verschieden (9.173083ms)
-✔ encrypt: kein klartext im blob (0.150959ms)
-✔ store: überschreibt (137.880084ms)
-✔ store: gleiches paar ersetzt blob und created_at (179.078583ms)
-✔ store: anderer client steht daneben und beruehrt die erste zeile nicht (194.54225ms)
-✔ vault fehlbedienung: client_id (143.675708ms)
-✔ store: unbekanntes konto (145.371375ms)
-✔ store: rundweg ueber deleteAccount mit zwei clients (141.4645ms)
-✔ store: blob gehört zum konto (136.953875ms)
-✔ silence (189.529292ms)
-✔ config: gültige Umgebung (0.943958ms)
-✔ config: fehlend und ungültig (1.355833ms)
-✔ verify: aud im erfolg (2.534542ms)
-✔ verify: gültiges Token (2.63025ms)
-✔ attack: malformed (0.976416ms)
-✔ attack: alg none (0.763375ms)
-✔ attack: HS256 mit öffentlichem Schlüssel (0.298167ms)
-✔ attack: ES256 (0.090875ms)
-✔ attack: kid und Schlüsselsuche (1.07725ms)
-✔ attack: JWK mit fremdem alg oder kty (0.848041ms)
-✔ attack: Signatur (1.947375ms)
-✔ attack: iss (4.621208ms)
-✔ attack: aud (3.011459ms)
-✔ attack: abgelaufen (5.667708ms)
-✔ attack: iat (1.90675ms)
-✔ attack: nonce (4.250042ms)
-✔ reasons: feste Liste (0.141083ms)
-✔ verify: fehlerformen (0.047542ms)
-✔ silence (1.845833ms)
-✔ config: web-id leer (0.29275ms)
-✔ config: web-id gültig und nicht in clientIds (0.079083ms)
-✔ config: web-id gleich app-id oder mit komma wirft (0.278416ms)
-✔ verify: web-token ohne audiences abgelehnt (0.576291ms)
-✔ verify: web-token mit audiences angenommen (0.425208ms)
-✔ verify: app-token mit web-audiences abgelehnt, Standard unverändert (0.857666ms)
-✔ auth: web-token am app-weg abgelehnt (0.81125ms)
-✔ breath_create: Wim-Hof-Runden (sections, untilTap, display, Folgerunden) wird angenommen und mit /2 gespeichert (202.842583ms)
-✔ breath_create: gespeicherter Eintrag zu s2-wim-hof-runden.json gleicht valid/breath-wim-hof-runden.json (ohne Kennungen und Zeitstempel) (156.034958ms)
-✔ breath_create: Anhalte-Tabelle (5 Abschnitte) wird angenommen und mit /2 gespeichert (138.304291ms)
-✔ breath_create: Abendatem mit Kreis (2 Abschnitte, display) wird angenommen und mit /2 gespeichert (139.13525ms)
-✔ breath_create: flache Atemübung mit display circle wird angenommen und mit /2 gespeichert (122.711292ms)
-✔ breath_create: flache Atemübung ohne sections und display bleibt hhhaven.delivery/1 (Bestand) (161.188083ms)
-✔ Claim AC-4: App mit Header 1 bekommt die Atemübung mit Abschnitten nicht, sie bleibt waiting; mit 1,2 schon (187.850208ms)
-✔ Ablehnung: 31 Abschnitte (S5, Grenze 30) -> isError, Pfad /items/0/sections, Ausweg, nichts gespeichert (140.428958ms)
-✔ Ablehnung: sections und flache Atemzeiten zugleich -> isError, Pfad /items/0, Ausweg, nichts gespeichert (185.050417ms)
-✔ Ablehnung: Halten bis Tippen mit weiterem Feld -> isError, Pfad /items/0/sections/1, Ausweg, nichts gespeichert (159.028583ms)
-✔ Ablehnung: untilTap false -> isError, Pfad /items/0/sections/1/untilTap, Ausweg, nichts gespeichert (139.03275ms)
-✔ Ablehnung: kein Atem-Abschnitt -> isError, Pfad /items/0/sections, Ausweg, nichts gespeichert (185.602167ms)
-✔ Ablehnung: ausgerollt 32 Abschnitte -> isError, Pfad /items/0/sections, Ausweg, nichts gespeichert (158.349209ms)
-✔ Ablehnung: Gesamtzeit über 3600 s -> isError, Pfad /items/0, Ausweg, nichts gespeichert (137.117666ms)
-✔ Ablehnung: display nicht circle -> isError, Pfad /items/0/display, Ausweg, nichts gespeichert (170.458958ms)
-✔ Ablehnung: text im Abschnitt über 300 Zeichen (S5) -> isError, Pfad /items/0/sections/0/text, Ausweg, nichts gespeichert (166.429959ms)
-✔ S5: sechs Abschnitte wird angenommen und mit /2 gespeichert (133.082333ms)
-✔ S5: text im Atem-Abschnitt wird angenommen und mit /2 gespeichert (171.2035ms)
-✔ auth: rundweg anmelden (120.165709ms)
-✔ auth: zweite anmeldung ersetzt schluessel nur je client (154.645416ms)
-✔ auth: fremde sub wird abgewiesen, kein konto, keine sitzung, kein token (140.860625ms)
-✔ auth: offene tuer, fremde sub kommt herein, an der grenze 401 (158.876167ms)
-✔ auth: eingabe abgelehnt, nichts angefasst (166.0485ms)
-✔ auth: identity-token abgelehnt (151.516542ms)
-✔ auth: einloesen scheitert, nichts abgelegt (186.88175ms)
-✔ auth: sub weicht ab (162.904917ms)
-✔ auth: createSession zuletzt (129.523084ms)
-✔ auth: ohne apple-konfiguration (201.306167ms)
-✔ auth: abmelden (157.733042ms)
-✔ auth: bearerToken (0.251375ms)
-✔ auth: stille und einheitliche ablehnung (141.515541ms)
-✔ auth: rundweg loeschen (172.136792ms)
-✔ auth: loeschen widerruft einmal (163.074542ms)
-✔ auth: loeschen beruehrt kein anderes konto (132.94325ms)
-✔ auth: loeschen abgelehnt, nichts angefasst (178.107042ms)
-✔ auth: loeschen rennen (202.039375ms)
-✔ auth: zwei loeschungen gleichzeitig (249.344625ms)
-✔ auth: loeschen widerruft app und web token je mit eigener client_id (167.142ms)
-✔ auth: ein widerruf scheitert, der andere laeuft, 204 und genau ein failed (192.952792ms)
-✔ auth: web token ohne webClientId wird uebersprungen ohne netz (162.824375ms)
-✔ auth: zwei loeschungen gleichzeitig mit zwei tokens, widerrufe nur einmal (194.786833ms)
-✔ auth: widerruf scheitert, konto weg (5186.593292ms)
-✔ auth: widerruf entfaellt je zeile, keine zeile genau ein skipped (280.939167ms)
-✔ auth: log ohne geheimnisse (259.962916ms)
-✔ auth: stille und einheitliche ablehnung loeschen (187.675542ms)
 2026-12-28T09:32:00.869Z listening
 2026-12-28T09:32:00.989Z migrated
-✔ auth: loeschen datenbankfehler (262.921333ms)
-✔ ended: Kontrolle, ein beendeter Plan mit gültigem ended wird angenommen (5.808542ms)
-✔ ended vor startDate wird mit Pfad abgelehnt (0.352333ms)
-✔ ended nach UTC-Tag von generatedAt + 1 wird mit Pfad abgelehnt; genau + 1 und der Starttag selbst sind gültig (0.329792ms)
-✔ Tage nach ended werden mit Pfad abgelehnt (0.153375ms)
-✔ ended, das kein Datum JJJJ-MM-TT ist, wird abgelehnt (0.219667ms)
-✔ Alte Abschriften ohne ended bleiben gültig (Gegenprobe) (0.169125ms)
-✔ history: ended wird unverändert gezeigt, completed ist falsch und day rechnet mit ended statt mit heute (0.725583ms)
-✔ history: Gegenprobe, derselbe Plan ohne ended ist heute abgeschlossen und trägt kein ended (0.141334ms)
-✔ history: war der Plan am Tag des Beendens schon abgeschlossen (letzter Tag erledigt), bleibt completed wahr (0.138084ms)
-✔ history: goalsMissing rechnet mit min(heute, ended): vor dem Beenden nicht begonnene Ziel-Stufe ist notStarted, nicht unknown (0.511166ms)
-✔ Beschreibung von history nennt ended und was es für Claude heißt (157.577834ms)
 2026-12-28T09:31:51.380Z listening
 2026-12-28T09:31:51.509Z migrated
-✔ habits-beendet.json: über die echte Route angenommen, history zeigt den beendeten Plan mit ended, completed falsch und eingefrorenem Stand (237.325625ms)
-✔ Abholen: aelteste zuerst, in Reihenfolge des Eingangs, dann leer (164.018167ms)
-✔ Abholen: ohne Lieferungen undefined (185.6105ms)
-✔ Abholen: dieselbe Lieferung nie an zwei Geraete (155.234667ms)
-✔ Rueckholung: nach mehr als 10 min ohne Ergebnis wieder abholbar, davor nicht (169.37025ms)
-✔ Rueckholung: das neue Geraet haelt die Lieferung, das alte bekommt conflict (175.322625ms)
-✔ Parallel: 5 Geraete, 3 Lieferungen, jede hoechstens einmal (145.814042ms)
-✔ Ergebnis: accepted vom haltenden Geraet, Zustand accepted, zweites Ergebnis conflict (190.604334ms)
-✔ Ergebnis: rejected speichert die Fehler (152.241584ms)
-✔ Ergebnis: fremdes Geraet bekommt conflict, Zustand bleibt claimed (155.449ms)
-✔ Ergebnis: nicht abgeholte oder unbekannte Lieferung gibt conflict (148.712917ms)
-✔ Verlauf: delivery_events enthaelt waiting, claimed, accepted mit Geraet beim Abholen (158.990625ms)
-✔ Ueberholen: aus waiting true, Zustand superseded, nie abholbar (143.157833ms)
-✔ Ueberholen: aus claimed, accepted, rejected und bei unbekannter Kennung false (170.651792ms)
-✔ Ueberholen: zweites Mal false (184.159584ms)
-✔ Liste: Zustand, Zeitpunkte, Dokument; Filter und Limit (204.779ms)
-✔ Konten getrennt: fremde Lieferung nicht abholbar, meldbar, sichtbar oder ueberholbar (184.946584ms)
-✔ Konten getrennt: Rueckholung gilt nicht fuer fremdes Konto (146.598958ms)
-✔ Format v2 AC-1: ohne Formatmeldung bekommt die App nur v1, v2 bleibt waiting (174.669875ms)
-✔ Format v2 AC-3: aeltere v2 blockiert die juengere v1 nicht, v2 bleibt unveraendert ohne neues Ereignis (170.730292ms)
-✔ Format v2 AC-2: Meldung [v1, v2] holt beide in Altersreihenfolge, dann leer (196.877417ms)
-✔ Format v2 AC-4: Meldung [v2] holt nur die v2-Lieferung, v1 bleibt waiting (219.784875ms)
-✔ Format v2 AC-5: Rueckholung einer v1 nach 10 min mit Meldung v1 (116.94125ms)
-✔ Format v2 AC-5: zurueckholbare v2 geht nicht an Geraet ohne Meldung oder mit v1, wohl mit v2 (150.415542ms)
-✔ Format v2: Konten bleiben mit Formatfilter getrennt (150.383959ms)
-✔ goalsMissing: Ziel-Stufe noch nicht begonnen, ohne Summe: notStarted (Stufe 1, 0-basiert) (4.828ms)
-✔ goalsMissing: Grenztag, erster Tag der Ziel-Stufe ist heute: nicht notStarted, sondern unknown (0.843416ms)
-✔ goalsMissing: Tag vor dem Grenztag ist noch notStarted (Gegenprobe zum Grenztag) (0.5005ms)
-✔ goalsMissing: mitten in der Ziel-Stufe ohne Summe: unknown (0.301209ms)
-✔ goalsMissing: nach der Ziel-Stufe ohne Summe: unknown, nie notStarted (0.246959ms)
-✔ goalsMissing: Ziel-Stufe mit Summe (vor, in und nach der Stufe): Schlüssel fehlt, goals unverändert (0.590291ms)
-✔ goalsMissing: Plan ohne Ziel-Stufe: weder goals noch goalsMissing (0.204334ms)
-✔ goalsMissing: fehlendes progress.goals (Feld ganz weg) zählt wie keine Summe (0.203125ms)
-✔ goalsMissing: mehrere Ziel-Stufen gemischt: nur die ohne Summe, aufsteigend nach stage, 0-basiert, mit je eigenem Grund (0.203291ms)
-✔ goalsMissing: alle Ziel-Stufen ohne Summe, heute mitten drin: Reihenfolge nach stage, Gründe nach Beginn (0.210083ms)
-✔ goalsMissing: Gegenprobe, eine hinzugefügte Summe nimmt genau diese Stufe heraus (0.249375ms)
-✔ goalsMissing: „heute“ rechnet wie day und completed (späterer gemeldeter Tag nach Mitternacht) (0.4305ms)
-✔ goalsMissing: Pläne einzeln pro Zeile, ein Plan mit Summe daneben bleibt ohne Schlüssel (0.188917ms)
-✔ Beschreibung von history: der Satz zu goals und goalsMissing steht wörtlich da, hinter dem Satz zu challenges (205.797458ms)
-✔ Beschreibung von history: nennt das Tagebuch der letzten 90 Tage als Quelle, nicht mehr „Health nicht lesbar“ (231.674958ms)
-✔ Schema: history.streaks trägt eine Beschreibung mit Tagebuch und 90 (0.471125ms)
-✔ openspec/specs/integrations/claude-rueckblick.md: Tagebuch der App und 90 Tage als Quelle, „Health nicht lesbar“ entfällt (0.517ms)
-✔ openspec/specs/integrations/claude-gewohnheit-stufenplan.md: Tagebuch der App und 90 Tage als Quelle, „Health nicht lesbar“ entfällt (0.362416ms)
-✔ DOCS/vertrag/lieferformat.md: Tagebuch der App und 90 Tage als Quelle, „Health nicht lesbar“ entfällt (0.709333ms)
-✔ testSchlafCheckWirdAngenommenTrackerCreate: Skala mit Notiz, ohne mode, Umschlag /2, besteht den Prüfer (233.115584ms)
-✔ testAbendrueckblickMitQuestionWirdAngenommenChallengeCreate: 14 Fragen kind question, Umschlag /2 (137.016ms)
-✔ testDankbarkeitWirdAngenommen: Antwort Notiz, Umschlag /2 (166.011333ms)
-✔ testSchlafCheckNurAnAppsMitFassung2: Header 1 bekommt ihn nicht (bleibt waiting), 1,2 schon (151.881333ms)
-✔ testSkalaMax7WirdAbgelehntMitFeldpfadUndAusweg (152.169ms)
-✔ testUnbekannteAntwortartWirdAbgelehnt (140.492917ms)
-✔ testTextOhneAnswerWirdAbgelehnt (170.283083ms)
-✔ testQuestionFeldBeiKindQuestionWirdAbgelehnt (160.977667ms)
-✔ testAnswerMitModeWirdAbgelehnt: mit answer ist mode verboten, nichts gespeichert (152.822417ms)
-✔ testBestandOhneAnswerBleibtFassung1: Zähler ohne neue Felder bleibt hhhaven.delivery/1 (165.487125ms)
-✔ testDehnenEinfuehrenWirdAngenommen: drei Stufen 3, 4 und 7 Tage (164.515541ms)
-✔ testMeditationEinuebenWirdAngenommen: drei Stufen 7, 7 und 14 Tage (174.51775ms)
-✔ testAbendroutineWirdAngenommen: drei Stufen 5, 7 und 9 Tage, Moment evening (160.406209ms)
-✔ testSiebenStufenWerdenAbgelehntMitFeldpfadUndAusweg (156.132958ms)
-✔ testMehrAlsNeunzigTageWerdenAbgelehntMitFeldpfadUndAusweg (143.898ms)
-✔ testMeditationEinuebenZielWirdAngenommen: eine Stufe 7 Tage, 10 Minuten Meditation (187.41375ms)
-✔ testBewegungAmTagWirdAngenommen: eine Stufe 14 Tage, 20 Minuten Workout (173.835667ms)
-✔ testZiel181MinutenWirdAbgelehntMitFeldpfadUndAusweg (157.793459ms)
-✔ testUnbekannterTrackerWirdAbgelehntMitFeldpfadUndAusweg (136.0665ms)
-✔ testKraftWirdAngenommen (194.807667ms)
-✔ testWochenrueckblickWirdAngenommen (147.252041ms)
-✔ testDehnenWirdAngenommen (155.254333ms)
-✔ testKarteQuelleTrackerWirdAngenommen: Variante quelle-tracker (builtin.noalc) wird angenommen (142.774958ms)
-✔ testRhythmNullMalWirdAbgelehntMitFeldpfadUndAusweg (171.117292ms)
-✔ testRhythmAchtMalWirdAbgelehntMitFeldpfadUndAusweg (152.248375ms)
-✔ testRhythmUnitDayWirdAbgelehnt (163.170708ms)
-✔ testRhythmOhneAnswerWirdAbgelehnt (188.1185ms)
-✔ testAutoOhneRhythmWirdAbgelehnt (202.49575ms)
-✔ testAutoMitFulfilledWirdAbgelehnt (182.804709ms)
-✔ testAutoZielUnbekannterTypWirdAbgelehnt (152.731292ms)
-✔ testAtLeastAnTaeglicherKarteWirdAbgelehnt (173.705ms)
-✔ testAutoOhneGoalWirdAbgelehnt (166.185917ms)
-✔ testAutoMitSaboteurWirdAbgelehnt (195.085166ms)
-✔ testGoalMinutenNullWirdAbgelehnt (199.470125ms)
-✔ testGoalMinutenEinhunderteinundachtzigWirdAbgelehnt (144.912125ms)
-✔ testGoalTrackerOhneIdWirdAbgelehnt (146.187292ms)
-✔ testGoalTrackerUnbekanntWirdAbgelehnt (130.921666ms)
-✔ testGoalGemischtTrackerMitMinutenWirdAbgelehnt (169.533875ms)
-✔ testGoalGemischtWorkoutMitTrackerIdWirdAbgelehnt (134.45125ms)
-✔ testGoalAnSkalaWirdAbgelehnt (103.563625ms)
-✔ testGoalAnNotizWirdAbgelehnt (144.6355ms)
-✔ testAutoMitNoteWirdAbgelehnt (134.590959ms)
-✔ testAutoMitMinWirdAbgelehnt (115.150125ms)
-✔ testAutoMitMaxWirdAbgelehnt (121.020583ms)
-✔ testAutoMitTextWirdAbgelehnt (106.603917ms)
-✔ testAtLeastAtMostAnNotizWirdAbgelehnt (202.199625ms)
-✔ testAutoMitAtLeastWirdAbgelehnt (90.7455ms)
-✔ testRhythmEinsUndSiebenWerdenAngenommen (96.956625ms)
-✔ testKetteKraftInputErzeugtDelivery (113.778417ms)
-✔ testKetteWochenrueckblickInputErzeugtDelivery (77.032667ms)
-✔ testKetteDehnenInputErzeugtDelivery (93.418667ms)
-✔ testKetteVariantenErzeugenDelivery: jede Variante der Paare wird angenommen und ergibt ihr delivery (117.847125ms)
-✔ testKetteUpdateKraftErzeugtDelivery: item_update mit update.input ergibt update.delivery (Revision 2) (95.18375ms)
-✔ testKetteWithdrawKraftErzeugtDelivery: item_withdraw einer von der App abgeholten Karte ergibt withdraw.delivery (89.694167ms)
-✔ testValidGleichtKettenDelivery: valid/ und das delivery des Paares sind inhaltsgleich (Kennungen und Zeitstempel eingeschlossen) (0.336542ms)
-✔ testRhythmNurAnAppsMitFassung2: Header 1 bekommt Kraft nicht (bleibt waiting), 1,2 schon (123.060084ms)
-✔ testGoalNurAnAppsMitFassung2: Ziel-Stufe (challenge-goal-meditation-einueben.json) nur mit Header 2 (121.145209ms)
-✔ testStufenplanNurAnAppsMitFassung2: Stufenplan mit drei Stufen (challenge-dehnen-einfuehren.json) nur mit Header 2 (121.451625ms)
-✔ testEineImpulsStufeBleibtFassung1: challenge-week.json bleibt hhhaven.delivery/1 und geht an Header 1 (97.172083ms)
-✔ testRhythmAnSkalaNurAnAppsMitFassung2 (94.1275ms)
-✔ testRhythmAnNotizNurAnAppsMitFassung2 (124.3375ms)
-✔ testFulfilledAtLeastNurAnAppsMitFassung2 (99.960334ms)
-✔ testItemUpdateKraftDreiAufZweiMal: Revision 2, /2, rhythm.times 2, Prüfer ohne Fehler (121.152833ms)
-✔ testItemUpdateKraftMitFassung1BleibtWartend: Revision 2 geht nicht an eine App mit Header 1 (95.381458ms)
-✔ testItemWithdrawKraft: Rücknahme einer angenommenen Karte erzeugt kind withdrawal mit der itemId (145.336042ms)
-✔ testKetteTsEnthaeltKeinenTest (0.499542ms)
-✔ testNormalizedSetztStartdatumAlsVersatz (0.137875ms)
-✔ testNormalizedLaesstTrackerOhneStartdatumUnveraendert (0.2925ms)
-✔ testWithStartDatesErsetztNurPlatzhalter (1.699083ms)
-✔ testNormalizedErsetztClaudeTrackerReferenz (0.113167ms)
-✔ testChainWithTrackerErsetztDieKennungDesTrackers (161.641125ms)
-✔ testKetteDehnenEinfuehrenInputErzeugtDelivery (182.791333ms)
-✔ testKetteHandyBeimEssenWegInputErzeugtDelivery (167.89425ms)
-✔ testKetteSchlafCheckInputErzeugtDelivery (205.329541ms)
-✔ testKetteAbendrueckblickInputErzeugtDelivery (183.429916ms)
-✔ testKetteDankbarkeitInputErzeugtDelivery (159.915584ms)
-✔ testKetteMeditationEinuebenS7InputErzeugtDelivery (173.954542ms)
-✔ testKetteAbendroutineInputErzeugtDelivery (145.415083ms)
-✔ testKetteMeditationEinuebenS8InputErzeugtDelivery (181.813667ms)
-✔ testKetteBewegungAmTagInputErzeugtDelivery (182.254084ms)
-✔ testKetteNoalcInputErzeugtDelivery (182.39525ms)
-✔ testKetteZielStufeAufClaudeTrackerInputErzeugtDelivery (148.240917ms)
-✔ testKetteBestandZaehlerInputErzeugtDelivery (133.440708ms)
-✔ testKetteBestandJaNeinInputErzeugtDelivery (148.2725ms)
-✔ testKetteBestandStufenInputErzeugtDelivery (151.877291ms)
-✔ testKetteBestandBewusstseinInputErzeugtDelivery (116.73025ms)
-✔ testKetteBestandVermeidenInputErzeugtDelivery (145.901667ms)
-✔ testKetteVariantenErzeugenDeliveryHandyBeimEssenWeg (142.977333ms)
-✔ testKetteVariantenErzeugenDeliverySchlafCheck (117.763167ms)
-✔ testKetteVariantenErzeugenDeliveryDehnenEinfuehren (107.634583ms)
-✔ testKetteVariantenErzeugenDeliveryMeditationEinuebenS8 (109.983375ms)
-✔ testKetteVariantenErzeugenDeliveryBewegungAmTag (97.434166ms)
-✔ testKetteVariantenErzeugenDeliveryNoalc (96.71625ms)
-✔ testKetteVariantenErzeugenDeliveryAbendrueckblick (97.48175ms)
-✔ testKetteVariantenErzeugenDeliveryBestandZaehler (93.043375ms)
-✔ testKetteVariantenErzeugenDeliveryBestandStufen (140.395917ms)
-✔ testVariantenUnterscheidenSichVonIhrerBasisInEinerAngabe (0.428958ms)
-✔ testKetteVariantenErzeugenDeliveryBestandBewusstsein (83.221334ms)
-✔ testKetteVariantenErzeugenDeliveryZielStufeAufClaudeTracker (91.202542ms)
-✔ testUpdateKarteSchlafCheck (104.227542ms)
-✔ testUpdateStufenplanDehnen (81.070666ms)
-✔ testUpdateZielStufeMeditation (89.033333ms)
-✔ testUpdateKarteHandyBeimEssenWeg (116.596875ms)
-✔ testWithdrawKarteSchlafCheck (115.044625ms)
-✔ testWithdrawStufenplanDehnen (130.339208ms)
-✔ testWithdrawZielStufeMeditation (100.134833ms)
-✔ testWithdrawKarteHandyBeimEssenWeg (98.463875ms)
-✔ testAnswerTypeCheckWirdAbgelehnt (121.687167ms)
-✔ testAnswerTypeCountWirdAbgelehnt (93.478167ms)
-✔ testAnswerTypeLevelsWirdAbgelehnt (125.602208ms)
-✔ testAnswerMinNullWirdAbgelehnt (96.24525ms)
-✔ testAnswerMinZweiWirdAbgelehnt (143.003334ms)
-✔ testFulfilledValueNullWirdAbgelehnt (127.627416ms)
-✔ testFulfilledValueSechsWirdAbgelehnt (119.348625ms)
-✔ testAtMostAnTaeglicherKarteWirdAbgelehnt (118.301333ms)
-✔ testSaboteurMitSkalaWirdAbgelehnt (103.951209ms)
-✔ testSaboteurMitNotizWirdAbgelehnt (125.752208ms)
-✔ testAnswerMitLevelsWirdAbgelehnt (129.608541ms)
-✔ testAnswerMitDailyGoalWirdAbgelehnt (190.907875ms)
-✔ testAnswerMitJokerWirdAbgelehnt (184.553584ms)
-✔ testAnswerMitDayStartHourWirdAbgelehnt (172.669958ms)
-✔ testMomentAnZielStufeWirdAbgelehnt (173.566208ms)
-✔ testNullStufenWerdenAbgelehnt (254.08425ms)
-✔ testStufeUeberNeunzigTageWirdAbgelehnt (169.443209ms)
-✔ testGesamtdauerUeberNeunzigTageWirdAbgelehnt (187.59675ms)
-✔ testUpdateOhneStartdatumWirdAbgelehnt (151.577125ms)
-✔ testUnbekannterTrackerBleibtAbgelehnt (154.946875ms)
-✔ testImpulsesAnTrackerCreateWirdAbgelehnt (169.969917ms)
-✔ testZielStufeAufUnbekanntenClaudeTrackerWirdAbgelehnt (162.979875ms)
-✔ testWhyLeerWirdAbgelehnt (281.277292ms)
-✔ testWhyUeberDreihundertZeichenWirdAbgelehnt (317.7255ms)
-✔ testStartdatumZuFruehWirdAbgelehnt (146.771666ms)
-✔ testStartdatumZuSpaetWirdAbgelehnt (138.786292ms)
-✔ testTypPasstNichtZumModusWirdAbgelehnt (142.173917ms)
-✔ testDailyGoalNullWirdAbgelehnt (163.57475ms)
-✔ testDailyGoalEinhunderteinsWirdAbgelehnt (129.089333ms)
-✔ testLevelsEinsWirdAbgelehnt (159.083458ms)
-✔ testLevelsSechsWirdAbgelehnt (155.401833ms)
-✔ testJokerEarnEveryDaysNullWirdAbgelehnt (137.293542ms)
-✔ testJokerEarnEveryDaysEinunddreissigWirdAbgelehnt (132.724042ms)
-✔ testJokerMaxOnHandNullWirdAbgelehnt (147.751333ms)
-✔ testJokerMaxOnHandElfWirdAbgelehnt (442.9365ms)
-✔ testDayStartHourMinusEinsWirdAbgelehnt (423.522583ms)
-✔ testDayStartHourVierundzwanzigWirdAbgelehnt (124.556125ms)
-✔ testFulfilledOhneAnswerWirdAbgelehnt (136.417ms)
-✔ testFassungNotizIstZwei (120.223834ms)
-✔ testFassungKindQuestionIstZwei (199.760292ms)
-✔ testFassungKindImpulseIstZwei (149.717ms)
-✔ testFassungStufenplanS7IstZweiUndWartetBeiAlterApp (419.775291ms)
-✔ testFassungZielStufeS8IstZweiUndWartetBeiAlterApp (367.687208ms)
-✔ testFassungAnswerTypeNoteWartetBeiAlterApp (126.587208ms)
-✔ testFassungKindQuestionWartetBeiAlterApp (121.764834ms)
-✔ testFassungKindImpulseWartetBeiAlterApp (112.37925ms)
-✔ testFassungAnswerWartetBeiAlterApp (232.186583ms)
-✔ testFassungHandyBeimEssenWegIstEinsUndKommtBeiAlterAppAn (292.721667ms)
-✔ testFassungBestandJaNeinKommtBeiAlterAppAn (94.874792ms)
-✔ testFassungMeditationEinuebenS7WartetBeiAlterApp (87.527458ms)
-✔ testFassungAbendroutineWartetBeiAlterApp (107.1145ms)
-✔ testFassungStufenSechsWartetBeiAlterApp (79.193459ms)
-✔ testFassungBewegungAmTagWartetBeiAlterApp (85.712375ms)
-✔ testFassungNoalcWartetBeiAlterApp (100.159333ms)
-✔ testPackageNimmtTrackerUndChallengeZusammenZurueck (107.751583ms)
 ▶ testKetteJedesPaarInputErzeugtDelivery: alle 15 Meditations-Paare ergeben ihr delivery
-  ✔ s2-wim-hof-runden.json (293.29425ms)
-  ✔ s4-zazen-25.json (162.674917ms)
-  ✔ s5-koerperreise-am-abend.json (158.0305ms)
-  ✔ s11-wim-hof-sperrbildschirm.json (134.797958ms)
-  ✔ zusatz-s2-anhalte-tabelle.json (164.158625ms)
-  ✔ zusatz-s2-abendatem-kreis.json (190.472416ms)
-  ✔ zusatz-s2-kreis-flach.json (220.109834ms)
-  ✔ zusatz-s4-gehmeditation.json (118.104917ms)
-  ✔ zusatz-s4-sitzen-ausklang.json (150.18575ms)
-  ✔ zusatz-s4-einschlafen-still.json (174.473917ms)
-  ✔ zusatz-s4-stille-kurz.json (148.849ms)
-  ✔ zusatz-s5-metta.json (126.059584ms)
-  ✔ zusatz-s5-muskelentspannung.json (144.273792ms)
-  ✔ zusatz-s5-leitsatz-tag.json (129.572458ms)
-  ✔ zusatz-s5-startgong-runden.json (110.584375ms)
-✔ testKetteJedesPaarInputErzeugtDelivery: alle 15 Meditations-Paare ergeben ihr delivery (2436.965167ms)
-✔ testKetteJedesPaarHatEigeneItemId: s11 und s2 kollidieren nicht (1.01025ms)
 ▶ testVariantenErgebenAndereLieferung: je Variante gespeicherte Lieferung gleich variants[i].delivery und verschieden von der Basis
-  ✔ s2-wim-hof-runden.json (125.013375ms)
-  ✔ s4-zazen-25.json (125.693583ms)
-  ✔ s5-koerperreise-am-abend.json (91.205791ms)
-  ✔ s11-wim-hof-sperrbildschirm.json (75.565333ms)
-  ✔ zusatz-s2-anhalte-tabelle.json (99.157708ms)
-  ✔ zusatz-s2-abendatem-kreis.json (97.675125ms)
-  ✔ zusatz-s2-kreis-flach.json (123.051375ms)
-  ✔ zusatz-s4-gehmeditation.json (98.261333ms)
-  ✔ zusatz-s4-sitzen-ausklang.json (93.626959ms)
-  ✔ zusatz-s4-einschlafen-still.json (85.751084ms)
-  ✔ zusatz-s4-stille-kurz.json (109.403958ms)
-  ✔ zusatz-s5-metta.json (89.239625ms)
-  ✔ zusatz-s5-muskelentspannung.json (87.059334ms)
-  ✔ zusatz-s5-leitsatz-tag.json (127.557167ms)
-  ✔ zusatz-s5-startgong-runden.json (122.736959ms)
-✔ testVariantenErgebenAndereLieferung: je Variante gespeicherte Lieferung gleich variants[i].delivery und verschieden von der Basis (1552.146083ms)
 ▶ testUpdateRevision2JeSchritt: item_update mit update.input ergibt update.delivery (Revision 2) für S2, S4, S5, S11
-  ✔ s2-wim-hof-runden.json (118.9ms)
-  ✔ s4-zazen-25.json (83.901084ms)
-  ✔ s5-koerperreise-am-abend.json (108.534167ms)
-  ✔ s11-wim-hof-sperrbildschirm.json (107.24625ms)
-✔ testUpdateRevision2JeSchritt: item_update mit update.input ergibt update.delivery (Revision 2) für S2, S4, S5, S11 (418.997167ms)
 ▶ testWithdrawJeSchritt: item_withdraw einer abgeholten Meditation ergibt withdraw.delivery für S2, S4, S5, S11
-  ✔ s2-wim-hof-runden.json (125.372459ms)
-  ✔ s4-zazen-25.json (98.115ms)
-  ✔ s5-koerperreise-am-abend.json (133.17825ms)
-  ✔ s11-wim-hof-sperrbildschirm.json (123.667ms)
-✔ testWithdrawJeSchritt: item_withdraw einer abgeholten Meditation ergibt withdraw.delivery für S2, S4, S5, S11 (480.761292ms)
 ▶ testUpdateUndWithdrawJeSchritt: Revision 2 abholen, dann zurücknehmen; beides gleich den Paar-Lieferungen
-  ✔ s2-wim-hof-runden.json (129.47675ms)
-  ✔ s4-zazen-25.json (107.523333ms)
-  ✔ s5-koerperreise-am-abend.json (113.476334ms)
-  ✔ s11-wim-hof-sperrbildschirm.json (107.914458ms)
-✔ testUpdateUndWithdrawJeSchritt: Revision 2 abholen, dann zurücknehmen; beides gleich den Paar-Lieferungen (458.786792ms)
-✔ testAeltereAppJeAngabe_text: Satz in Stille (s5) nur für Fassung 2 (120.356583ms)
-✔ testAeltereAppJeAngabe_bellSoft: leise Glocke (zusatz-s4-stille-kurz / bell-soft-true) nur für Fassung 2 (117.597ms)
-✔ testAeltereAppJeAngabe_displayFlach: flache Übung mit display circle (zusatz-s2-kreis-flach) nur für Fassung 2 (209.209459ms)
-✔ testAeltereAppJeAngabe_endGongFlach: flache Übung nur mit endGong (ohne display) nur für Fassung 2 (162.027ms)
-✔ testAeltereAppJeAngabe_sections: Abschnitte ohne weitere neue Angabe (zusatz-s2-anhalte-tabelle) nur für Fassung 2 (176.229083ms)
-✔ testAeltereAppJeAngabe_stille: Stille-Abschnitt (zusatz-s4-einschlafen-still) nur für Fassung 2 (189.421625ms)
-✔ testAeltereAppJeAngabe_bell: Glocken mit Intervall (s4) nur für Fassung 2 (229.13075ms)
-✔ testFlacheUebungOhneNeueAngabeIstFassung1: zusatz-s2-kreis-flach ohne display wird /1 und geht an Header 1 (173.309542ms)
-✔ testEndGongFlachNurFuerFassung2: endGong macht die flache Übung zu /2, die Variante endgong-false trägt endGong false (205.847917ms)
-✔ testTypeBreathAusdruecklichGleichOhneType: type breath am Atem-Abschnitt wird angenommen und ändert sonst nichts an der Lieferung (117.8675ms)
-✔ testKetteTabataInputErzeugtDelivery (190.985ms)
-✔ testKetteKraftZuHauseInputErzeugtDelivery (170.331417ms)
-✔ testKettePhysioRueckenInputErzeugtDelivery (161.37575ms)
-✔ testKetteHuefteOeffnenInputErzeugtDelivery (172.815917ms)
-✔ testKetteSeitenwechselInputErzeugtDelivery (167.222667ms)
-✔ testAlteSeitenKennungenBleibenGueltig (206.970416ms)
-✔ testAlteSeitenKennungenLassenSichAktualisieren (125.85575ms)
-✔ testKetteVariantenTabataErzeugenDelivery: zehn Varianten, je genau ein change (185.658125ms)
-✔ testKetteVariantenKraftErzeugenDelivery: teil-name, teil-runden-2 und die Varianten aus #247 (AC-8) (207.794667ms)
-✔ testKetteReihenfolgeTeileVertauschtTeile: Variante traegt Teil 1 vorn, Teil 0 an zweiter Stelle (0.411208ms)
-✔ testKetteReihenfolgeSchritteVertauschtSchritte: Teil 0 mit vertauschten Schritten (0.20525ms)
-✔ testKetteVariantenPhysioErzeugenDelivery: wiederholungen-7 (134.566708ms)
-✔ testKetteUpdateTabataErzeugtDelivery: item_update mit update.input ergibt update.delivery (Revision 2) (144.141083ms)
-✔ testKetteWithdrawTabataErzeugtDelivery: item_withdraw eines von der App abgeholten Programms ergibt withdraw.delivery (92.73775ms)
-✔ testNurPartsHebtAufFassung2: Kopf 1 bekommt sie nicht (bleibt waiting), 1,2 schon (134.918084ms)
-✔ testNurRepsHebtAufFassung2: Kopf 1 bekommt sie nicht (bleibt waiting), 1,2 schon (119.8805ms)
-✔ testNurBothSidesTrueHebtAufFassung2: Kopf 1 bekommt sie nicht (bleibt waiting), 1,2 schon (118.169208ms)
-✔ testNurBothSidesFalseHebtAufFassung2: Kopf 1 bekommt sie nicht (bleibt waiting), 1,2 schon (103.816875ms)
-✔ testTabataOhneNeueAngabenBleibtFassung1: geht an eine App mit Kopf 1 (96.487083ms)
-✔ testItemUpdateMitRepsBleibtFuerFassung1Wartend: Revision 2 mit reps geht nicht an Kopf 1 (105.80975ms)
-✔ testHinweisSymbolBeschreibungBleibenFassung1: die drei Varianten heben die Fassung nicht (95.939708ms)
-✔ testKetteUebungWandengelInputErzeugtDelivery (93.885792ms)
-✔ testKetteVariantenUebungErzeugenDelivery: sechs Varianten, je genau ein change (121.582209ms)
-✔ testKetteUpdateUebungErzeugtDelivery: item_update mit gleichem Namen ergibt update.delivery (Revision 2) (76.875083ms)
-✔ testKetteWithdrawUebungErzeugtDelivery: item_withdraw einer von der App abgeholten Übung ergibt withdraw.delivery (96.849375ms)
-✔ testKetteProgrammEigeneUebungInputErzeugtDelivery: program_create nach vorheriger Übungslieferung (102.348584ms)
-✔ testKettePaketUebungUndProgrammErzeugenDelivery: gleiche packageId, Rücknahme per package zieht beide zurück (101.876792ms)
-✔ testKetteVariantenProgrammEigeneUebungErzeugenDelivery: je Variante der Übung ein Programm, das auf sie zeigt (101.040917ms)
-✔ testUebungBleibtFassung1: geht an eine App mit Kopf 1 (121.662709ms)
-✔ testProgrammMitEigenerUebungBleibtFassung1: Kopf 1 bekommt erst die Übung, dann das Programm (123.346875ms)
 2026-12-28T09:31:54.193Z listening
 2026-12-28T09:31:54.333Z migrated
-✔ Störschalter: an = Abschriften bekommen 503 und werden gezählt, aus = angenommen (529.607416ms)
 2026-12-28T09:31:54.401Z listening
 2026-12-28T09:31:54.522Z migrated
-✔ Störschalter: betrifft nur Abschriften, nicht /health, nicht den Rückblick; falsche Methode und falscher Inhalt werden abgewiesen (199.432375ms)
-✔ note: wartende Lieferung der Fassung 2 nennt, dass eine ältere App sie nicht bekommt (185.881625ms)
-✔ note: von zwei wartenden Lieferungen trägt nur die der Fassung 2 den Hinweis (147.033958ms)
-✔ note: der Hinweis steht nur, solange die Lieferung wartet; abgeholt und angenommen fehlt er (166.440666ms)
 2026-12-28T09:31:54.851Z listening
 2026-12-28T09:31:55.053Z migrated
-✔ kette: Anmeldung, Werkzeug über HTTP, Abholen, Rückmeldung, Abschrift, Rückblick (375.167292ms)
 2026-12-28T09:31:55.151Z listening
 2026-12-28T09:31:55.275Z migrated
-✔ kette: eine App mit Fassung 1 bekommt die Körperreise nicht, mit 1,2 schon (AC-7) (199.071833ms)
 2026-12-28T09:31:55.342Z listening
 2026-12-28T09:31:55.476Z migrated
-✔ kette: ein ungültiger Aufruf nennt Feldpfad und Ausweg, nichts liegt bereit (AC-8) (185.749542ms)
 2026-12-28T09:31:55.535Z listening
 2026-12-28T09:31:55.683Z migrated
-✔ anmeldung: falsche Nonce, fremder, erfundener und verbrauchter Code geben 401, es entsteht keine Sitzung (213.051042ms)
-✔ attrappe: jede unbekannte Adresse ist ein Fehler, nie ein Durchgriff ins Netz (74.141209ms)
 2026-12-28T09:31:55.801Z listening
 2026-12-28T09:31:55.902Z migrated
-✔ konten: zwei Aufrufe von /test/neu geben verschiedene Konten, ihre Lieferungen bleiben getrennt (143.690125ms)
 2026-12-28T09:31:55.978Z listening
 2026-12-28T09:31:56.053Z migrated
-✔ konten: ein unbekanntes Konto ist überall 404, ein nie angemeldetes am Werkzeug (125.870917ms)
 2026-12-28T09:31:56.106Z listening
 2026-12-28T09:31:56.199Z migrated
-✔ konto: zählt die gespeicherten Wünsche nur dieses Kontos, ein leerer Wunsch zählt nicht (165.60925ms)
-✔ gegenprobe: Texte, Sekunden, Wiederholungen, Runden, Minuten und Uhrzeit ändern sich, Namen und Kennungen nie (0.764375ms)
-✔ gegenprobe: Lesewerkzeuge bleiben unverändert, die Eingabe selbst auch (0.63125ms)
 2026-12-28T09:31:56.245Z listening
 2026-12-28T09:31:56.342Z migrated
-✔ gegenprobe: jedes Paar des Vertrags ist verfälscht, sichtbar anders und wird vom Dienst angenommen, auch als Änderung (820.069833ms)
 2026-12-28T09:31:57.060Z listening
 2026-12-28T09:31:57.135Z migrated
-✔ werkzeug: /mcp nimmt weder kein noch ein fremdes Token noch das Sitzungstoken der App (95.715958ms)
-✔ programm: verfälscht nur mit KETTE_GEGENPROBE=1 (1439.918833ms)
-✔ programm: hört nur auf 127.0.0.1, schreibt genau eine Zeile mit seiner Adresse und endet auf SIGTERM mit 0 (516.199292ms)
-✔ gegenprobe rückweg: Tage, Werte, Notizen, Ziele, completed und Sitzungen ändern sich, generatedAt bleibt (0.439417ms)
-✔ gegenprobe rückweg: die Eingabe bleibt unverändert, Kennungen und Namen bleiben (0.108875ms)
-✔ trennung: ein neues werkzeug oder ein neuer app-weg ohne eintrag faellt auf (0.6845ms)
 2026-12-28T09:31:54.987Z listening
 2026-12-28T09:31:55.167Z migrated
-✔ trennung: B sieht und aendert mit keinem werkzeug etwas von A (799.320209ms)
 2026-12-28T09:31:55.779Z listening
 2026-12-28T09:31:55.884Z migrated
-✔ trennung: B sieht und aendert auf keinem app-weg etwas von A, auch nicht beim loeschen (248.827292ms)
-✔ Türen im Betrieb: Prozess nach Migration -> /mcp (POST, GET) und /app/deliveries/claim ohne Anmeldung 401, GET /app/transcript 405 (568.463667ms)
 2026-12-28T09:31:56.338Z listening
 2026-12-28T09:31:56.434Z migrated
-✔ AC-1 (S1): after ready, /health answers 200 with exactly five keys (121.127291ms)
 2026-12-28T09:31:56.453Z listening
 2026-12-28T09:31:56.456Z migrate failed, retrying (1/20)
 2026-12-28T09:31:56.509Z migrate failed, retrying (2/20)
@@ -1365,692 +731,73 @@ Test Suite 'Selected tests' passed at 2026-12-28 10:29:21.031.
 2026-12-28T09:31:57.295Z migrate failed, retrying (17/20)
 2026-12-28T09:31:57.347Z migrate failed, retrying (18/20)
 2026-12-28T09:31:57.400Z migrate failed, retrying (19/20)
-✔ AC-2 (S1): without a database /health and a gated route answer 503, ready is refused, close does not throw (1001.536542ms)
 2026-12-28T09:31:57.456Z listening
 2026-12-28T09:31:57.535Z migrated
-✔ AC-3 (B2a-1): a gated route answers 200 after ready (86.750541ms)
 2026-12-28T09:31:57.543Z listening
 2026-12-28T09:31:57.663Z migrated
-✔ AC-4 (S1): an unknown path answers 404 and counts in the next /health (129.128625ms)
 2026-12-28T09:31:57.672Z listening
 2026-12-28T09:31:57.791Z migrated
-✔ AC-5 (S1): terminated pool connections leave the process alive and /health recovers within 5 s, without error text (238.4285ms)
 2026-12-28T09:31:57.912Z listening
 2026-12-28T09:31:57.989Z migrated
-✔ AC-6 (S1): close ends server and pool, a second close does not throw, keep-alive does not hold it (90.902959ms)
-✔ AC-7 (S1): ErrorWindow trips only above half of at least 20 answers and forgets after five minutes (0.182ms)
 2026-12-28T09:31:58.002Z listening
 2026-12-28T09:31:58.112Z migrated
-✔ AC-8 (S1): /health turns 503 on a high error rate and recovers when the window passes (125.616375ms)
-✔ AC-9 (S1): a database that never answers gives 503 with db down within a second, no exception (50.023ms)
-✔ AC-10 (S1): no error text, URL or connection data in any answer or log line; every log line starts ISO (317.970291ms)
-✔ process: starts, migrates, answers /health and ends cleanly on SIGTERM with ISO log lines (537.885625ms)
-✔ process: without DATABASE_URL it exits 1 and names only the variable (304.894625ms)
-✔ start: ungueltige tuer stoppt vor pool und port, ohne den wert zu nennen (659.205542ms)
-✔ start: genau eine zeile nennt die art der tuer, ohne kontokennung (737.317083ms)
 2026-12-28T09:32:00.735Z listening
 2026-12-28T09:32:00.846Z migrated
-✔ einhaengen: body ueber 1 mib 413 (121.141375ms)
 2026-12-28T09:32:00.856Z listening
 2026-12-28T09:32:00.987Z migrated
-✔ einhaengen: luegende content-length (142.13225ms)
 2026-12-28T09:32:00.999Z listening
 2026-12-28T09:32:01.149Z migrated
-✔ einhaengen: 413 kippt health nicht (201.904ms)
 2026-12-28T09:32:01.201Z listening
 2026-12-28T09:32:01.323Z migrated
-✔ einhaengen: /health is not replaceable by extraRoutes (133.67925ms)
 2026-12-28T09:32:01.334Z listening
 2026-12-28T09:32:01.439Z migrated
-✔ einhaengen: the log never throws (420.921917ms)
-✔ Werkzeugliste: challenge_create ist da und nicht schreibgeschützt (131.817958ms)
-✔ challenge_create ohne Konto: „kein Konto“ (84.65725ms)
-✔ challenge_create: gültige Eingabe -> Antwort und gespeicherte Lieferung besteht den Prüfer (102.835625ms)
-✔ challenge_create: Impuls ohne Nachfrage und Start heute sind gültig (90.335291ms)
-✔ challenge_create: sieben Stufen -> isError mit Pfad /items/0/stages, nichts gespeichert (110.279041ms)
-✔ challenge_create: Impulse zu wenig -> isError mit Pfad /items/0/stages/0/content/impulses, nichts gespeichert (84.644166ms)
-✔ challenge_create: Start zwei Tage in der Vergangenheit -> isError mit Pfad /items/0/startDate, nichts gespeichert (79.501209ms)
-✔ challenge_create: Start 40 Tage in der Zukunft -> isError mit Pfad /items/0/startDate, nichts gespeichert (99.179917ms)
-✔ challenge_create: 31. November -> isError mit Pfad /items/0/startDate, nichts gespeichert (102.569417ms)
-✔ challenge_create: Stufe 91 Tage -> isError mit Pfad /items/0/stages/0/days, nichts gespeichert (97.4315ms)
-✔ challenge_create: Titel leer -> isError mit Pfad /items/0/title, nichts gespeichert (86.015916ms)
-✔ challenge_create: moment unbekannt -> isError mit Pfad /items/0/stages/0/content/impulses/0/moment, nichts gespeichert (126.559292ms)
-✔ challenge_create mit Dienstfeld kind -> isError „weglassen“, nichts gespeichert (122.970875ms)
-✔ challenge_create mit Dienstfeld itemId -> isError „weglassen“, nichts gespeichert (113.710542ms)
-✔ challenge_create mit Dienstfeld revision -> isError „weglassen“, nichts gespeichert (89.982125ms)
-✔ catalog kind challenge: Challenge mit id, name und origin (108.489959ms)
-✔ show: zeigt eine Challenge (108.405333ms)
-✔ forms: Art challenge mit Grenzen 90 (Tage), 300 (Impuls), 120 (Nachfrage) (120.2855ms)
-✔ Server-Anweisung: Grundregel 10 wörtlich und Ausgelassene Tage sind neutral (100.316375ms)
-✔ overview: counts.challenge zählt Challenges je Herkunft (92.776625ms)
-✔ overview: aktive Challenge, die in 2 Tagen endet, meldet challenge_ending mit Kennung (159.389792ms)
-✔ overview: endet am letzten Tag heute oder morgen -> challenge_ending (123.700458ms)
-✔ overview: endet erst in 3 Tagen -> keine Meldung challenge_ending (108.799083ms)
-✔ overview: Verlängerung (extendedBy) verschiebt das Ende, dann keine Meldung (91.998417ms)
-✔ overview: zurückgezogene Challenge, die bald endet, meldet nichts (129.339709ms)
-✔ history.challenges: Felder, Zählung, aktueller Tag und Notizen mit Impuls-Text (103.786708ms)
-✔ history.challenges: ohne Notizen ist notes leer, und es erscheinen keine fremden Felder (125.194959ms)
-✔ history.challenges: Notiz steht nur, wenn sie in progress steht (Nachfrage-Text des Impulses ist keine Notiz) (206.190125ms)
-✔ history.challenges: day ist höchstens totalDays + extendedBy (179.855458ms)
-✔ history.challenges: nur Challenges, deren Zeitraum den Abfragezeitraum berührt (Grenzen einschließlich) (173.656583ms)
-✔ history.challenges: ohne Challenges in der Abschrift eine leere Liste (164.148208ms)
-✔ item_update einer wartenden Challenge: neue Fassung Revision 2 als gültige Lieferung (263.388ms)
-✔ item_update einer Challenge aus der Abschrift: Revision 2 (175.408875ms)
-✔ item_withdraw einer Challenge aus der Abschrift: Rücknahme-Lieferung (204.239ms)
-✔ item_update einer laufenden Challenge (Start vor 5 Tagen) mit unverändertem startDate: Revision 2 (119.945666ms)
-✔ item_update einer laufenden Challenge mit anderem vergangenen startDate: Fehler START_IN_PAST (151.346625ms)
-✔ Werkzeugliste: tracker_create ist da und nicht schreibgeschützt (146.094458ms)
-✔ tracker_create ohne Konto: „kein Konto“ (79.291958ms)
-✔ tracker_create: Zähler mit Tagesziel -> Antwort und gespeicherte Lieferung besteht den Prüfer (128.785625ms)
-✔ tracker_create: Zähler ohne Tagesziel -> Antwort und gespeicherte Lieferung besteht den Prüfer (95.541417ms)
-✔ tracker_create: Ja/Nein -> Antwort und gespeicherte Lieferung besteht den Prüfer (130.585708ms)
-✔ tracker_create: Saboteur Bewusstsein -> Antwort und gespeicherte Lieferung besteht den Prüfer (132.661375ms)
-✔ tracker_create: Saboteur Vermeiden -> Antwort und gespeicherte Lieferung besteht den Prüfer (122.496916ms)
-✔ tracker_create: Stufen mit Joker und Tagesbeginn -> Antwort und gespeicherte Lieferung besteht den Prüfer (121.579291ms)
-✔ tracker_create: Stufen ohne Joker -> Antwort und gespeicherte Lieferung besteht den Prüfer (97.745708ms)
-✔ tracker_create: Name leer -> isError mit Pfad /items/0/name, nichts gespeichert (130.533875ms)
-✔ tracker_create: Name 41 Zeichen -> isError mit Pfad /items/0/name, nichts gespeichert (129.374292ms)
-✔ tracker_create: type unbekannt -> isError mit Pfad /items/0/type, nichts gespeichert (188.819542ms)
-✔ tracker_create: mode passt nicht zum Typ -> isError mit Pfad /items/0/mode, nichts gespeichert (171.772666ms)
-✔ tracker_create: dailyGoal 0 -> isError mit Pfad /items/0/dailyGoal, nichts gespeichert (183.0105ms)
-✔ tracker_create: dailyGoal 101 -> isError mit Pfad /items/0/dailyGoal, nichts gespeichert (176.436292ms)
-✔ tracker_create: dailyGoal bei yesNo -> isError mit Pfad /items/0/dailyGoal, nichts gespeichert (242.18875ms)
-✔ tracker_create: levels fehlen bei mode levels -> isError mit Pfad /items/0/levels, nichts gespeichert (172.525875ms)
-✔ tracker_create: levels ohne Erfolgsstufe -> isError mit Pfad /items/0/levels, nichts gespeichert (159.443791ms)
-✔ tracker_create: nur eine Stufe -> isError mit Pfad /items/0/levels, nichts gespeichert (192.170458ms)
-✔ tracker_create: sechs Stufen -> isError mit Pfad /items/0/levels, nichts gespeichert (147.762625ms)
-✔ tracker_create: Stufenname doppelt -> isError mit Pfad /items/0/levels/1/name, nichts gespeichert (159.015125ms)
-✔ tracker_create: joker ohne levels -> isError mit Pfad /items/0/joker, nichts gespeichert (176.515375ms)
-✔ tracker_create: joker earnEveryDays 31 -> isError mit Pfad /items/0/joker/earnEveryDays, nichts gespeichert (129.1885ms)
-✔ tracker_create: joker maxOnHand 11 -> isError mit Pfad /items/0/joker/maxOnHand, nichts gespeichert (152.561625ms)
-✔ tracker_create: dayStartHour 24 -> isError mit Pfad /items/0/dayStartHour, nichts gespeichert (125.903125ms)
-✔ tracker_create: dayStartHour ohne levels -> isError mit Pfad /items/0/dayStartHour, nichts gespeichert (179.549166ms)
-✔ tracker_create mit Dienstfeld kind -> isError „weglassen“, nichts gespeichert (161.569084ms)
-✔ tracker_create mit Dienstfeld itemId -> isError „weglassen“, nichts gespeichert (124.162709ms)
-✔ tracker_create mit Dienstfeld revision -> isError „weglassen“, nichts gespeichert (152.353ms)
-✔ tracker_create mit Feld healthKit (keine Kopplung an Apple Health) -> isError, nichts gespeichert (170.501125ms)
-✔ item_update: Claude-Tracker aus der Abschrift -> Revision 2 als gültige Lieferung (136.073542ms)
-✔ item_update: wartende tracker_create-Lieferung -> Revision 2 als gültige Lieferung (138.115417ms)
-✔ item_update: eigener und eingebauter Tracker -> isError „Nur eigene“, nichts gespeichert (167.18575ms)
-✔ challenge_create: mehrere Stufen mit Impuls- und Ziel-Stufen -> gültige Lieferung (136.061666ms)
-✔ challenge_create: sechs Stufen gültig, sieben abgelehnt mit Pfad /items/0/stages (137.439166ms)
-✔ challenge_create: Ziel-Stufe auf Tracker aus der Abschrift (Claude, eigen, builtin.noalc) (147.483417ms)
-✔ challenge_create: Ziel-Stufe auf Tracker einer wartenden tracker_create-Lieferung (439.200584ms)
-✔ challenge_create: Ziel-Stufe auf unbekannten Tracker -> isError mit Pfad, nichts gespeichert (427.691375ms)
-✔ challenge_create: Summe der Tage 91 -> isError mit Pfad /items/0, nichts gespeichert (124.11275ms)
-✔ challenge_create: Ziel mit 181 Minuten -> isError mit Pfad /items/0/stages/0/content/goal/minutes, nichts gespeichert (125.819209ms)
-✔ challenge_create: Ziel mit 0 Minuten -> isError mit Pfad /items/0/stages/0/content/goal/minutes, nichts gespeichert (128.488291ms)
-✔ challenge_create: Ziel-Art unbekannt -> isError mit Pfad /items/0/stages/0/content/goal/type, nichts gespeichert (191.5255ms)
-✔ challenge_create: Ziel-Stufe mit Impulsliste -> isError mit Pfad /items/0/stages/0/content/impulses, nichts gespeichert (159.941041ms)
-✔ challenge_create: Ziel-Stufe ohne goal -> isError mit Pfad /items/0/stages/0/content/goal, nichts gespeichert (420.770875ms)
-✔ catalog kind tracker: Zeilen {id, name, origin, type, mode} (80.853916ms)
-✔ show: zeigt einen Tracker mit Stufen bzw. Tagesziel (113.285334ms)
-✔ forms: Art tracker mit Grenzen und Werten, Art challenge mit Ziel-Arten (64.801333ms)
-✔ overview: counts.tracker zählt Tracker je Herkunft (28.740417ms)
-✔ overview.building: ohne Gewohnheiten count 0, limit 2, keine Meldung (51.470541ms)
-✔ overview.building: Claude-Tracker mit deliveredAt vor höchstens 66 Tagen zählt, mit Eintrag {id, name, kind, since} (55.320958ms)
-✔ overview.building: Tracker mit deliveredAt vor 67 Tagen zählt nicht (131.484917ms)
-✔ overview.building: zurückgenommener Claude-Tracker zählt nicht (116.867208ms)
-✔ overview.building: eigene und eingebaute Tracker zählen nicht (112.477584ms)
-✔ overview.building: aktive Claude-Challenge mit Ziel-Stufe, nicht beendet, zählt (kind challenge) (124.935042ms)
-✔ overview.building: beendete Challenge mit Ziel-Stufe zählt nicht (107.295084ms)
-✔ overview.building: Challenge nur mit Impuls-Stufen zählt nicht (85.200292ms)
-✔ overview.building: zurückgezogene Challenge mit Ziel-Stufe zählt nicht (96.814083ms)
-✔ overview.building: Tracker und Challenge zählen zusammen (106.412833ms)
-✔ overview: building_limit erst ab zwei, bei einer Gewohnheit keine Meldung (201.909875ms)
-✔ overview: bei drei Gewohnheiten weiterhin eine Meldung building_limit, count 3 (97.80675ms)
-✔ Keine Sperre: bei zwei laufenden Gewohnheiten werden tracker_create und challenge_create trotzdem angenommen (82.741875ms)
-✔ Server-Anweisung: Grundregel zu höchstens zwei neuen Gewohnheiten und tracker_create (77.074625ms)
-✔ history.challenges: goals wie in der Abschrift (Ziel-Stufe, nur Summe) (101.740583ms)
-✔ overview.building: aktiver Claude-Tracker mit mode awareness zählt nicht (99.52525ms)
-✔ overview.building: aktive Claude-Tracker mit avoidance bzw. counter zählen (241.647917ms)
-✔ history: Werkzeug ist da und schreibgeschützt markiert (137.331ms)
-✔ Server-Anweisung nennt history (118.97225ms)
-✔ history ohne Konto: „kein Konto“ (134.178875ms)
-✔ history ohne Abschrift: Ablehnung „noch keine Abschrift“ (183.015958ms)
-✔ history bei Abschrift Fassung 1: Ablehnung mit Hinweis zu aktualisieren (176.715542ms)
-✔ history: Vorgabe sind die letzten 30 Tage bis generatedAt (182.219334ms)
-✔ history: from und to gelten einschließlich (UTC-Tage) (171.976208ms)
-✔ history: ältere Einheiten bis 90 Tage sind mit explizitem from erreichbar (218.639458ms)
-✔ history: Filter kind und programId (197.596916ms)
-✔ history: neueste zuerst, unabhängig von der Reihenfolge in der Abschrift (168.220709ms)
-✔ history: höchstens 200 Einheiten, count nennt alle 250 Treffer (192.2235ms)
-✔ history: Einheit trägt programName aus der Abschrift, Rückmeldung und Dauer (141.945375ms)
-✔ history: fehlt der Baustein in der Abschrift, steht die Einheit ohne programName da (153.911709ms)
-✔ history: summary.byKind zählt Einheiten, beendete und Minuten (eine Nachkommastelle) (176.852708ms)
-✔ history: summary.byProgram nach count absteigend, dann Name, mit Durchschnitt und Rückmeldungen (138.953ms)
-✔ history: streaks stehen wie in der Abschrift in der Antwort (153.156ms)
-✔ history: ungültige Eingaben werden mit Ausweg abgelehnt (127.383958ms)
-✔ history: Konten sind getrennt (175.66325ms)
-✔ overview: Fassung 1 meldet history_missing, Fassung 2 nicht (292.01075ms)
-✔ history: zusätzliche Felder in Einheit, Rückmeldung und Serie erscheinen nicht in der Antwort (142.807333ms)
-✔ Werkzeugliste: die fünf Lesewerkzeuge sind da und schreibgeschützt markiert (157.708958ms)
-✔ Server-Anweisung: alle elf Grundregeln und die zwei Zusätze stehen drin (154.945583ms)
-✔ Ohne Konto: jedes der fünf Werkzeuge lehnt mit „kein Konto“ ab (186.076083ms)
-✔ overview ohne Abschrift: Meldung no_transcript, eingebaute Übungen aus dem Katalog, sonst 0 (171.041041ms)
-✔ overview mit Abschrift: Zählung je Art und Herkunft wie in full.json, generatedAt, bei Fassung 1 nur history_missing (162.295416ms)
-✔ overview mit Abschrift Fassung 2: keine Meldung history_missing (220.028334ms)
-✔ overview: eine abgelehnte Lieferung erscheint als Meldung rejected mit deliveryId (196.405667ms)
-✔ overview: eine vor über 14 Tagen abgelehnte Lieferung meldet sich nicht mehr (192.119833ms)
-✔ overview: eine über 24 h wartende Lieferung meldet waiting_long, eine frische nicht (193.810041ms)
-✔ overview: Abschrift älter als 7 Tage meldet transcript_old, jünger nicht (274.182292ms)
-✔ overview: Reihenfolge der Meldungen ist abgelehnt, lange wartend, Abschrift (176.12ms)
-✔ catalog ohne Abschrift: eingebaute Übungen mit Kategorie und Hinweis, Programme leer (149.355791ms)
-✔ catalog mit Abschrift: Filter origin trennt eigene und Claude-Übungen (144.378791ms)
-✔ catalog: Suche ignoriert Groß-/Kleinschreibung und Akzente, alle Wörter müssen vorkommen (109.319417ms)
-✔ catalog: Programme mit Schrittzahl und Dauer = Runden × Σ(Arbeit + Pause) (120.000625ms)
-✔ catalog: Atemübungen mit Herkunft und Dauer (208.498375ms)
-✔ catalog: nach Name sortiert und auf höchstens 100 Einträge begrenzt (284.632375ms)
-✔ show: Programm aus der Abschrift vollständig, mit Stand und Herkunft (171.906459ms)
-✔ show: eingebaute Übung ohne Abschrift kommt aus dem Katalog (141.472459ms)
-✔ show: pending nennt wartende Lieferungen zu diesem Baustein, aber keine fremden oder erledigten (133.07975ms)
-✔ show: unbekannte Kennung wird abgelehnt und verweist auf catalog (163.695917ms)
-✔ catalog (#341 AC-12): mit seitenlosen Übungen in der Abschrift erscheinen sie statt der 16 Paar-Einträge (147.908875ms)
-✔ catalog (#341 AC-12): ohne Abschrift gilt der Katalog des Dienstes mit den seitenlosen Einträgen (139.784708ms)
-✔ catalog (#341 AC-13): ältere App ohne seitenlose Übungen sieht weiter alle 16 Paar-Einträge (117.934416ms)
-✔ catalog (#341): eigene Übungen auf links/rechts bleiben, nur eingebaute Paare entfallen (469.0055ms)
-✔ show (#341 AC-14): alte Kennung wird trotz ausgeblendeter Paare gefunden (453.003875ms)
-✔ Bauplan und program_create (#341 AC-15): erklären, wann bothSides gehört (125.255084ms)
-✔ Bauplan und Werkzeuge (#341): Anleitung und Hinweis verlangen keinen Seitenwechsel (119.114958ms)
-✔ forms: alle vier Arten mit Grenzen aus dem Lieferformat (126.196667ms)
-✔ forms: die neun Kategorien mit deutschem Namen (158.811791ms)
-✔ forms: mit kind nur die gewünschte Art (195.891875ms)
-✔ delivery_status: Zustände nach außen, mit Fehlern und Inhalt kurz (124.0395ms)
-✔ delivery_status: neueste zuerst, höchstens 20 (113.54975ms)
-✔ delivery_status: einzelne Lieferung per deliveryId, unbekannte wird abgelehnt (69.329917ms)
-✔ delivery_status: ein fremdes Konto sieht nichts, auch nicht per deliveryId (51.631167ms)
-✔ Werkzeugliste: reminder_create ist da und nicht schreibgeschützt (269.18025ms)
-✔ reminder_create ohne Konto: „kein Konto“ (172.556959ms)
-✔ reminder_create: gültige Eingabe -> Antwort und gespeicherte Lieferung besteht den Prüfer (175.748708ms)
-✔ reminder_create mit Dienstfeld kind -> isError „weglassen“, nichts gespeichert (212.18675ms)
-✔ reminder_create mit Dienstfeld itemId -> isError „weglassen“, nichts gespeichert (192.111417ms)
-✔ reminder_create mit Dienstfeld revision -> isError „weglassen“, nichts gespeichert (182.682541ms)
-✔ Bezug: eingebautes und Claude-Programm aus der Abschrift sind gültig (194.265ms)
-✔ Bezug: Programm aus wartender Lieferung (program_create) ist gültig (139.138834ms)
-✔ Bezug: unbekanntes Programm -> isError mit Pfad /items/0/target/programId (141.0825ms)
-✔ Bezug: Atemübung aus Abschrift und aus wartender Lieferung gültig, unbekannte abgelehnt mit Pfad …/breathId (183.969875ms)
-✔ Grenze: bei 5 aktiven in der Abschrift ist die 6. erlaubt, die 7. abgelehnt (Text mit „sechs“ und item_withdraw), nichts gespeichert (148.359166ms)
-✔ Grenze: wartende Lieferungen zählen mit (ohne Abschrift: 6 gehen, die 7. nicht) (156.286709ms)
-✔ Grenze: abgeschaltete und zurückgezogene Erinnerungen in der Abschrift zählen nicht (122.290417ms)
-✔ Grenze: eine Erinnerung mit wartender Rücknahme zählt nicht (161.937541ms)
-✔ Grenze: item_update einer bestehenden Erinnerung bei voller Grenze ist erlaubt (173.584959ms)
-✔ Grenze: eigene Erinnerungen zählen nicht (128.284375ms)
-✔ Grenze: Konten sind getrennt (148.552583ms)
-✔ catalog kind reminder: eigene und Claude-Erinnerungen mit id, name, origin, time, weekdays, target (186.825417ms)
-✔ show: zeigt eine Erinnerung (124.139958ms)
-✔ forms: Art reminder mit lookbackHours 1–24 und den Wochentagen (135.039791ms)
-✔ forms: die Notiz der Erinnerung nennt die Herkunft der Zielkennung (175.113958ms)
-✔ overview: Erinnerungen je Herkunft und activeClaudeReminders (139.622166ms)
-✔ Server-Anweisung: höchstens sechs Erinnerungen, laden ein und mahnen nicht (133.777833ms)
-✔ item_update einer wartenden Erinnerung: neue Fassung Revision 2 als gültige Lieferung (117.593959ms)
-✔ item_withdraw einer Erinnerung aus der Abschrift: Rücknahme-Lieferung (473.532625ms)
-✔ Ein Schreiber: 6 gleichzeitige item_update mit gleicher basedOnRevision -> genau 1 Erfolg, 5 mal „neu lesen“, eine Lieferung Revision + 1 (211.887417ms)
-✔ Ein Schreiber: 6 gleichzeitige item_withdraw auf einen aktiven Abschrift-Baustein -> genau eine Rücknahme-Lieferung (152.955208ms)
-✔ Ein Schreiber: gleichzeitige Aufrufe zweier Konten blockieren sich nicht, beide gelingen (116.009083ms)
-✔ Doppelte Rücknahme: zweimal nacheinander auf aktiven Abschrift-Baustein -> zweite „schon bereit“, nur eine Lieferung (135.153917ms)
-✔ Doppelte Rücknahme: erste Rücknahme claimed, Abschrift zeigt noch active -> zweite „schon bereit“ (196.869125ms)
-✔ Doppelte Rücknahme: erste Rücknahme accepted, Abschrift zeigt noch active -> zweite „schon bereit“ (131.926875ms)
-✔ Doppelte Rücknahme (Paket): zweimal nacheinander -> zweite „schon bereit“, nur eine Rücknahme (144.220875ms)
-✔ Doppelte Rücknahme (Paket): erste Rücknahme claimed, Abschrift zeigt noch active -> zweite „schon bereit“ (192.159833ms)
-✔ Doppelte Rücknahme (Paket): erste Rücknahme accepted, Abschrift zeigt noch active -> zweite „schon bereit“ (125.985291ms)
-✔ Dienstfeld: exercise_define mit kind in der Eingabe -> isError „kind … weglassen“, nichts gespeichert (127.754708ms)
-✔ Dienstfeld: exercise_define mit itemId in der Eingabe -> isError „itemId … weglassen“, nichts gespeichert (176.928583ms)
-✔ Dienstfeld: exercise_define mit revision in der Eingabe -> isError „revision … weglassen“, nichts gespeichert (137.871292ms)
-✔ Dienstfeld: program_create mit kind in der Eingabe -> isError „kind … weglassen“, nichts gespeichert (139.070916ms)
-✔ Dienstfeld: program_create mit itemId in der Eingabe -> isError „itemId … weglassen“, nichts gespeichert (114.659041ms)
-✔ Dienstfeld: program_create mit revision in der Eingabe -> isError „revision … weglassen“, nichts gespeichert (472.605208ms)
-✔ Dienstfeld: breath_create mit kind in der Eingabe -> isError „kind … weglassen“, nichts gespeichert (446.308917ms)
-✔ Dienstfeld: breath_create mit itemId in der Eingabe -> isError „itemId … weglassen“, nichts gespeichert (123.983958ms)
-✔ Dienstfeld: breath_create mit revision in der Eingabe -> isError „revision … weglassen“, nichts gespeichert (123.805875ms)
-✔ Dienstfeld: item_update mit kind in fields -> isError „kind … weglassen“, nichts Neues gespeichert (129.453416ms)
-✔ Dienstfeld: item_update mit itemId in fields -> isError „itemId … weglassen“, nichts Neues gespeichert (188.340708ms)
-✔ Dienstfeld: item_update mit revision in fields -> isError „revision … weglassen“, nichts Neues gespeichert (166.13375ms)
-✔ Kontosperre: item_update wartet auf die Sperre des eigenen Kontos, nach COMMIT gelingt der Aufruf (433.574291ms)
-✔ Kontosperre: exercise_define wartet auf die Sperre des eigenen Kontos, nach COMMIT gelingt der Aufruf (372.870959ms)
-✔ Kontosperre: Sperre eines anderen Kontos blockiert nicht (52.261666ms)
-✔ Werkzeugliste: sechs Lieferwerkzeuge sind da und nicht schreibgeschützt markiert, die Lesewerkzeuge bleiben (175.034292ms)
-✔ Ohne Konto: alle sechs Lieferwerkzeuge lehnen mit „kein Konto“ ab und speichern nichts (127.136875ms)
-✔ exercise_define: Antwort mit deliveryId, itemId, Revision 1, waiting; gespeichert als gültiges Lieferformat (128.071833ms)
-✔ program_create: gespeichert als gültiges Lieferformat mit den eingereichten Feldern (201.918292ms)
-✔ breath_create: gespeichert als gültiges Lieferformat mit den eingereichten Feldern (138.992416ms)
-✔ Slug: „Rücken Übung ß“ wird zu claude.ruecken-uebung-ss-xxxxxx (140.363208ms)
-✔ Slug: Sonderzeichen und Leerraum werden zu einem einzelnen Bindestrich, Rand-Bindestriche entfallen (193.117542ms)
-✔ Slug: höchstens 40 Zeichen (40 × „ü“ ergibt 20 × „ue“) (125.388125ms)
-✔ Zwei Aufrufe mit demselben Namen (Programm) ergeben verschiedene itemIds und deliveryIds (131.578708ms)
-✔ Paket: Name wird zum Umschlag-Paket {packageId, name} (168.544083ms)
-✔ Paket: gleicher Name in anderer Schreibweise ergibt dieselbe packageId (142.107209ms)
-✔ Ablehnung: workSeconds 601 -> isError mit Pfad /items/0/steps/0/workSeconds und Ausweg, nichts gespeichert (140.330375ms)
-✔ Ablehnung: unbekannte Kategorie -> isError mit Pfad /items/0/category und Ausweg, nichts gespeichert (114.444792ms)
-✔ Ablehnung: Übung ohne Wirkung -> isError mit Pfad /items/0/effect und Ausweg, nichts gespeichert (469.993833ms)
-✔ Ablehnung: unbekannte builtin-Übung im Schritt -> isError mit Pfad /items/0/steps/0/exerciseId und Ausweg, nichts gespeichert (451.81325ms)
-✔ Ablehnung: Name wie eingebaute Übung -> isError mit Pfad /items/0/name und Ausweg, nichts gespeichert (124.622958ms)
-✔ Ablehnung: Atemübung mit 0 Sekunden Einatmen -> isError mit Pfad /items/0/inhaleSeconds und Ausweg, nichts gespeichert (121.110667ms)
-✔ Ablehnung: ungültiger why (zu lang) -> isError mit Pfad /why und Ausweg, nichts gespeichert (127.060792ms)
-✔ Bezug: Programm mit Übung aus einer früheren, noch wartenden exercise_define-Lieferung ist gültig (185.436125ms)
-✔ Bezug: Programm mit own.*-Übung aus der Abschrift ist gültig (175.062833ms)
-✔ Bezug: Programm mit unbekannter own.*-Übung wird abgelehnt, nichts gespeichert (114.389583ms)
-✔ Bezug: ohne Abschrift ist own.* unbekannt und wird abgelehnt (344.142458ms)
-✔ Bezug: Übung aus der Abschrift (Name vergeben) kann nicht erneut als neue Übung definiert werden (359.953375ms)
-✔ Gleichlauf valid/breath-abendatem-kreis.json: wird angenommen (92.577375ms)
-✔ Gleichlauf valid/breath-anhalte-tabelle.json: wird angenommen (128.456625ms)
-✔ Gleichlauf valid/breath-bounds.json: wird angenommen (97.813792ms)
-✔ Gleichlauf valid/breath-einschlafen-still.json: wird angenommen (117.54375ms)
-✔ Gleichlauf valid/breath-gehmeditation.json: wird angenommen (106.319416ms)
-✔ Gleichlauf valid/breath-koerperreise-am-abend.json: wird angenommen (109.554708ms)
-✔ Gleichlauf valid/breath-kreis-flach.json: wird angenommen (96.165792ms)
-✔ Gleichlauf valid/breath-leitsatz-tag.json: wird angenommen (80.25175ms)
-✔ Gleichlauf valid/breath-metta.json: wird angenommen (115.212875ms)
-✔ Gleichlauf valid/breath-minimal.json: wird angenommen (93.076625ms)
-✔ Gleichlauf valid/breath-muskelentspannung.json: wird angenommen (106.38675ms)
-✔ Gleichlauf valid/breath-sitzen-ausklang.json: wird angenommen (98.402541ms)
-✔ Gleichlauf valid/breath-startgong-runden.json: wird angenommen (89.540125ms)
-✔ Gleichlauf valid/breath-stille-kurz.json: wird angenommen (75.092375ms)
-✔ Gleichlauf valid/breath-total-1h.json: wird angenommen (84.33175ms)
-✔ Gleichlauf valid/breath-wim-hof-runden.json: wird angenommen (126.572666ms)
-✔ Gleichlauf valid/breath-zazen-25.json: wird angenommen (98.455125ms)
-✔ Gleichlauf valid/breath.json: wird angenommen (135.546ms)
-✔ Gleichlauf valid/challenge-abendroutine.json: wird angenommen (105.367833ms)
-✔ Gleichlauf valid/challenge-abendrueckblick.json: wird angenommen (105.447125ms)
-✔ Gleichlauf valid/challenge-dehnen-einfuehren.json: wird angenommen (105.9805ms)
-✔ Gleichlauf valid/challenge-goal-bewegung-am-tag.json: wird angenommen (134.326292ms)
-✔ Gleichlauf valid/challenge-goal-meditation-einueben.json: wird angenommen (122.587083ms)
-✔ Gleichlauf valid/challenge-goal-noalc.json: wird angenommen (115.706875ms)
-✔ Gleichlauf valid/challenge-handy-essen.json: wird angenommen (108.703125ms)
-✔ Gleichlauf valid/challenge-meditation-einueben.json: wird angenommen (94.424833ms)
-✔ Gleichlauf valid/challenge-ninety-days.json: wird angenommen (116.736334ms)
-✔ Gleichlauf valid/challenge-one-day.json: wird angenommen (112.872959ms)
-✔ Gleichlauf valid/challenge-six-stages.json: wird angenommen (133.308584ms)
-✔ Gleichlauf valid/challenge-week.json: wird angenommen (109.505875ms)
-✔ Gleichlauf valid/created-at-millis.json: wird angenommen (115.866208ms)
-✔ Gleichlauf valid/delivery-id-short.json: wird angenommen (107.183917ms)
-✔ Gleichlauf valid/exercise-minimal.json: wird angenommen (127.027417ms)
-✔ Gleichlauf valid/exercise-with-notes.json: wird angenommen (124.139916ms)
-✔ Gleichlauf valid/number-as-float-integral.json: wird angenommen (144.33475ms)
-✔ Gleichlauf valid/own-exercise-reference.json: wird angenommen (107.256458ms)
-✔ Gleichlauf valid/program-bounds-high.json: wird angenommen (135.40175ms)
-✔ Gleichlauf valid/program-bounds-low.json: wird angenommen (135.0295ms)
-✔ Gleichlauf valid/program-builtin.json: wird angenommen (100.512375ms)
-✔ Gleichlauf valid/program-huefte-oeffnen.json: wird angenommen (135.626542ms)
-✔ Gleichlauf valid/program-kraft-zu-hause.json: wird angenommen (111.617625ms)
-✔ Gleichlauf valid/program-physio-ruecken.json: wird angenommen (95.566333ms)
-✔ Gleichlauf valid/program-rounds-99.json: wird angenommen (93.772333ms)
-✔ Gleichlauf valid/program-steps-40.json: wird angenommen (85.136417ms)
-✔ Gleichlauf valid/program-total-4h.json: wird angenommen (70.543917ms)
-✔ Gleichlauf valid/symbol-16.json: wird angenommen (69.430084ms)
-✔ Gleichlauf valid/symbol-zwj.json: wird angenommen (81.114125ms)
-✔ Gleichlauf valid/text-limits.json: wird angenommen (42.537917ms)
-✔ Gleichlauf valid/tracker-awareness.json: wird angenommen (53.140292ms)
-✔ Gleichlauf valid/tracker-counter.json: wird angenommen (53.204084ms)
-✔ Gleichlauf valid/tracker-dankbarkeit.json: wird angenommen (53.511708ms)
-✔ Gleichlauf valid/tracker-dehnen-zweimal-die-woche.json: wird angenommen (51.559833ms)
-✔ Gleichlauf valid/tracker-kraft-dreimal-die-woche.json: wird angenommen (39.687417ms)
-✔ Gleichlauf valid/tracker-levels-full.json: wird angenommen (74.897ms)
-✔ Gleichlauf valid/tracker-schlaf-check.json: wird angenommen (57.420833ms)
-✔ Gleichlauf valid/tracker-wochenrueckblick-sonntag.json: wird angenommen (55.767458ms)
-✔ Gleichlauf valid/tracker-yesno.json: wird angenommen (55.462291ms)
-✔ Gleichlauf valid/update-with-context.json: wird angenommen (44.816292ms)
-✔ Gleichlauf invalid/breath-bell-every-61.json: wird mit erwartetem Pfad abgelehnt (26.485959ms)
-✔ Gleichlauf invalid/breath-bell-in-breath-section.json: wird mit erwartetem Pfad abgelehnt (28.131792ms)
-✔ Gleichlauf invalid/breath-bell-soft.json: wird mit erwartetem Pfad abgelehnt (25.398542ms)
-✔ Gleichlauf invalid/breath-display-not-circle.json: wird mit erwartetem Pfad abgelehnt (33.042708ms)
-✔ Gleichlauf invalid/breath-endgong-not-bool.json: wird mit erwartetem Pfad abgelehnt (23.948042ms)
-✔ Gleichlauf invalid/breath-exhale-61.json: wird mit erwartetem Pfad abgelehnt (27.5315ms)
-✔ Gleichlauf invalid/breath-exhale-zero.json: wird mit erwartetem Pfad abgelehnt (32.1725ms)
-✔ Gleichlauf invalid/breath-hold-in-61.json: wird mit erwartetem Pfad abgelehnt (33.499333ms)
-✔ Gleichlauf invalid/breath-hold-in-negative.json: wird mit erwartetem Pfad abgelehnt (28.226958ms)
-✔ Gleichlauf invalid/breath-hold-out-61.json: wird mit erwartetem Pfad abgelehnt (30.614125ms)
-✔ Gleichlauf invalid/breath-hold-out-negative.json: wird mit erwartetem Pfad abgelehnt (28.499292ms)
-✔ Gleichlauf invalid/breath-inhale-61.json: wird mit erwartetem Pfad abgelehnt (27.09975ms)
-✔ Gleichlauf invalid/breath-inhale-zero.json: wird mit erwartetem Pfad abgelehnt (28.576417ms)
-✔ Gleichlauf invalid/breath-no-breath-section.json: wird mit erwartetem Pfad abgelehnt (27.99975ms)
-✔ Gleichlauf invalid/breath-rounds-100.json: wird mit erwartetem Pfad abgelehnt (27.8505ms)
-✔ Gleichlauf invalid/breath-rounds-zero.json: wird mit erwartetem Pfad abgelehnt (27.565292ms)
-✔ Gleichlauf invalid/breath-section-title.json: wird mit erwartetem Pfad abgelehnt (28.389042ms)
-✔ Gleichlauf invalid/breath-sections-31.json: wird mit erwartetem Pfad abgelehnt (248.036375ms)
-✔ Gleichlauf invalid/breath-sections-and-flat.json: wird mit erwartetem Pfad abgelehnt (29.8635ms)
-✔ Gleichlauf invalid/breath-sections-empty.json: wird mit erwartetem Pfad abgelehnt (28.045583ms)
-✔ Gleichlauf invalid/breath-sections-total-too-long.json: wird mit erwartetem Pfad abgelehnt (27.074ms)
-✔ Gleichlauf invalid/breath-silence-seconds-3601.json: wird mit erwartetem Pfad abgelehnt (27.306584ms)
-✔ Gleichlauf invalid/breath-silence-seconds-missing.json: wird mit erwartetem Pfad abgelehnt (27.685083ms)
-✔ Gleichlauf invalid/breath-silence-with-inhale.json: wird mit erwartetem Pfad abgelehnt (27.066916ms)
-✔ Gleichlauf invalid/breath-soft-not-bool.json: wird mit erwartetem Pfad abgelehnt (26.565875ms)
-✔ Gleichlauf invalid/breath-symbol-missing.json: wird mit erwartetem Pfad abgelehnt (27.393958ms)
-✔ Gleichlauf invalid/breath-text-301.json: wird mit erwartetem Pfad abgelehnt (30.788834ms)
-✔ Gleichlauf invalid/breath-text-empty.json: wird mit erwartetem Pfad abgelehnt (27.768708ms)
-✔ Gleichlauf invalid/breath-text-in-untiltap.json: wird mit erwartetem Pfad abgelehnt (26.714292ms)
-✔ Gleichlauf invalid/breath-title-41.json: wird mit erwartetem Pfad abgelehnt (32.627ms)
-✔ Gleichlauf invalid/breath-total-too-long.json: wird mit erwartetem Pfad abgelehnt (28.289041ms)
-✔ Gleichlauf invalid/breath-type-unknown.json: wird mit erwartetem Pfad abgelehnt (30.330125ms)
-✔ Gleichlauf invalid/breath-unknown-field.json: wird mit erwartetem Pfad abgelehnt (25.540792ms)
-✔ Gleichlauf invalid/breath-unrolled-31.json: wird mit erwartetem Pfad abgelehnt (22.552ms)
-✔ Gleichlauf invalid/breath-untiltap-extra-field.json: wird mit erwartetem Pfad abgelehnt (22.063667ms)
-✔ Gleichlauf invalid/breath-untiltap-false.json: wird mit erwartetem Pfad abgelehnt (22.719041ms)
-✔ Gleichlauf invalid/breath-untiltap-in-silence.json: wird mit erwartetem Pfad abgelehnt (22.6615ms)
-✔ Gleichlauf invalid/challenge-content-tracker.json: wird mit erwartetem Pfad abgelehnt (21.746875ms)
-✔ Gleichlauf invalid/challenge-days-91.json: wird mit erwartetem Pfad abgelehnt (21.885542ms)
-✔ Gleichlauf invalid/challenge-days-zero.json: wird mit erwartetem Pfad abgelehnt (21.14875ms)
-✔ Gleichlauf invalid/challenge-goal-minutes-181.json: wird mit erwartetem Pfad abgelehnt (21.100458ms)
-✔ Gleichlauf invalid/challenge-goal-minutes-zero.json: wird mit erwartetem Pfad abgelehnt (22.286167ms)
-✔ Gleichlauf invalid/challenge-goal-tracker-unknown.json: wird mit erwartetem Pfad abgelehnt (24.958792ms)
-✔ Gleichlauf invalid/challenge-goal-tracker-with-minutes.json: wird mit erwartetem Pfad abgelehnt (26.333834ms)
-✔ Gleichlauf invalid/challenge-goal-type-unknown.json: wird mit erwartetem Pfad abgelehnt (23.012417ms)
-✔ Gleichlauf invalid/challenge-goal-with-impulses.json: wird mit erwartetem Pfad abgelehnt (22.801375ms)
-✔ Gleichlauf invalid/challenge-impulse-count.json: wird mit erwartetem Pfad abgelehnt (22.24125ms)
-✔ Gleichlauf invalid/challenge-impulse-extra.json: wird mit erwartetem Pfad abgelehnt (22.159958ms)
-✔ Gleichlauf invalid/challenge-impulse-text-301.json: wird mit erwartetem Pfad abgelehnt (26.380583ms)
-✔ Gleichlauf invalid/challenge-moment-unknown.json: wird mit erwartetem Pfad abgelehnt (29.929917ms)
-✔ Gleichlauf invalid/challenge-no-stage.json: wird mit erwartetem Pfad abgelehnt (37.148875ms)
-✔ Gleichlauf invalid/challenge-question-121.json: wird mit erwartetem Pfad abgelehnt (22.569625ms)
-✔ Gleichlauf invalid/challenge-question-with-question-field.json: wird mit erwartetem Pfad abgelehnt (23.684958ms)
-✔ Gleichlauf invalid/challenge-stages-91.json: wird mit erwartetem Pfad abgelehnt (45.858458ms)
-✔ Gleichlauf invalid/challenge-stages-seven.json: wird mit erwartetem Pfad abgelehnt (21.383875ms)
-✔ Gleichlauf invalid/challenge-start-format.json: wird mit erwartetem Pfad abgelehnt (23.784625ms)
-✔ Gleichlauf invalid/challenge-start-in-past.json: wird mit erwartetem Pfad abgelehnt (21.239ms)
-✔ Gleichlauf invalid/challenge-start-invalid-date.json: wird mit erwartetem Pfad abgelehnt (22.621458ms)
-✔ Gleichlauf invalid/challenge-start-too-late.json: wird mit erwartetem Pfad abgelehnt (22.162292ms)
-✔ Gleichlauf invalid/challenge-title-missing.json: wird mit erwartetem Pfad abgelehnt (21.051959ms)
-✔ Gleichlauf invalid/exercise-category-german.json: wird mit erwartetem Pfad abgelehnt (21.528709ms)
-✔ Gleichlauf invalid/exercise-category-unknown.json: wird mit erwartetem Pfad abgelehnt (21.482375ms)
-✔ Gleichlauf invalid/exercise-effect-missing.json: wird mit erwartetem Pfad abgelehnt (21.053166ms)
-✔ Gleichlauf invalid/exercise-effect-too-long.json: wird mit erwartetem Pfad abgelehnt (21.171542ms)
-✔ Gleichlauf invalid/exercise-instructions-blank.json: wird mit erwartetem Pfad abgelehnt (21.907125ms)
-✔ Gleichlauf invalid/exercise-instructions-missing.json: wird mit erwartetem Pfad abgelehnt (24.363125ms)
-✔ Gleichlauf invalid/exercise-instructions-too-long.json: wird mit erwartetem Pfad abgelehnt (23.19ms)
-✔ Gleichlauf invalid/exercise-name-en-too-long.json: wird mit erwartetem Pfad abgelehnt (24.552875ms)
-✔ Gleichlauf invalid/exercise-name-taken-builtin.json: wird mit erwartetem Pfad abgelehnt (21.81825ms)
-✔ Gleichlauf invalid/exercise-name-taken-context.json: wird mit erwartetem Pfad abgelehnt (21.482916ms)
-✔ Gleichlauf invalid/exercise-notes-tab.json: wird mit erwartetem Pfad abgelehnt (21.477708ms)
-✔ Gleichlauf invalid/exercise-notes-too-long.json: wird mit erwartetem Pfad abgelehnt (23.51775ms)
-✔ Gleichlauf invalid/number-too-large.json: wird mit erwartetem Pfad abgelehnt (21.861375ms)
-✔ Gleichlauf invalid/program-description-too-long.json: wird mit erwartetem Pfad abgelehnt (23.414917ms)
-✔ Gleichlauf invalid/program-name-bidi.json: wird mit erwartetem Pfad abgelehnt (22.395125ms)
-✔ Gleichlauf invalid/program-name-empty.json: wird mit erwartetem Pfad abgelehnt (22.413833ms)
-✔ Gleichlauf invalid/program-name-missing.json: wird mit erwartetem Pfad abgelehnt (26.1535ms)
-✔ Gleichlauf invalid/program-name-nul.json: wird mit erwartetem Pfad abgelehnt (23.322875ms)
-✔ Gleichlauf invalid/program-name-too-long.json: wird mit erwartetem Pfad abgelehnt (26.217542ms)
-✔ Gleichlauf invalid/program-rounds-100.json: wird mit erwartetem Pfad abgelehnt (22.629625ms)
-✔ Gleichlauf invalid/program-rounds-bool.json: wird mit erwartetem Pfad abgelehnt (23.132375ms)
-✔ Gleichlauf invalid/program-rounds-text.json: wird mit erwartetem Pfad abgelehnt (22.039167ms)
-✔ Gleichlauf invalid/program-rounds-zero.json: wird mit erwartetem Pfad abgelehnt (21.271084ms)
-✔ Gleichlauf invalid/program-step-ohne-ende.json: wird mit erwartetem Pfad abgelehnt (21.707958ms)
-✔ Gleichlauf invalid/program-steps-41.json: wird mit erwartetem Pfad abgelehnt (21.020958ms)
-✔ Gleichlauf invalid/program-steps-empty.json: wird mit erwartetem Pfad abgelehnt (20.842083ms)
-✔ Gleichlauf invalid/program-symbol-17.json: wird mit erwartetem Pfad abgelehnt (21.916625ms)
-✔ Gleichlauf invalid/program-symbol-empty.json: wird mit erwartetem Pfad abgelehnt (21.0295ms)
-✔ Gleichlauf invalid/program-symbol-letters.json: wird mit erwartetem Pfad abgelehnt (21.139667ms)
-✔ Gleichlauf invalid/program-symbol-space.json: wird mit erwartetem Pfad abgelehnt (21.29875ms)
-✔ Gleichlauf invalid/program-total-too-long.json: wird mit erwartetem Pfad abgelehnt (21.294ms)
-✔ Gleichlauf invalid/step-exercise-builtin-unknown.json: wird mit erwartetem Pfad abgelehnt (22.698291ms)
-✔ Gleichlauf invalid/step-exercise-claude-unknown.json: wird mit erwartetem Pfad abgelehnt (21.241375ms)
-✔ Gleichlauf invalid/step-exercise-id-invalid.json: wird mit erwartetem Pfad abgelehnt (25.260292ms)
-✔ Gleichlauf invalid/step-exercise-own-unknown.json: wird mit erwartetem Pfad abgelehnt (21.427917ms)
-✔ Gleichlauf invalid/step-hint-blank.json: wird mit erwartetem Pfad abgelehnt (21.788541ms)
-✔ Gleichlauf invalid/step-hint-newline.json: wird mit erwartetem Pfad abgelehnt (21.729333ms)
-✔ Gleichlauf invalid/step-hint-too-long.json: wird mit erwartetem Pfad abgelehnt (21.692834ms)
-✔ Gleichlauf invalid/step-rest-601.json: wird mit erwartetem Pfad abgelehnt (22.271917ms)
-✔ Gleichlauf invalid/step-rest-missing.json: wird mit erwartetem Pfad abgelehnt (21.424042ms)
-✔ Gleichlauf invalid/step-rest-negative.json: wird mit erwartetem Pfad abgelehnt (20.741125ms)
-✔ Gleichlauf invalid/step-work-601.json: wird mit erwartetem Pfad abgelehnt (20.817583ms)
-✔ Gleichlauf invalid/step-work-fraction.json: wird mit erwartetem Pfad abgelehnt (26.438ms)
-✔ Gleichlauf invalid/step-work-zero.json: wird mit erwartetem Pfad abgelehnt (33.493375ms)
-✔ Gleichlauf invalid/tracker-answer-type-unknown.json: wird mit erwartetem Pfad abgelehnt (21.4295ms)
-✔ Gleichlauf invalid/tracker-answer-with-mode.json: wird mit erwartetem Pfad abgelehnt (21.629125ms)
-✔ Gleichlauf invalid/tracker-atleast-daily.json: wird mit erwartetem Pfad abgelehnt (23.769042ms)
-✔ Gleichlauf invalid/tracker-auto-goal-minutes-0.json: wird mit erwartetem Pfad abgelehnt (21.498708ms)
-✔ Gleichlauf invalid/tracker-auto-goal-type-unknown.json: wird mit erwartetem Pfad abgelehnt (21.649541ms)
-✔ Gleichlauf invalid/tracker-auto-with-fulfilled.json: wird mit erwartetem Pfad abgelehnt (21.352042ms)
-✔ Gleichlauf invalid/tracker-auto-without-goal.json: wird mit erwartetem Pfad abgelehnt (21.398875ms)
-✔ Gleichlauf invalid/tracker-auto-without-rhythm.json: wird mit erwartetem Pfad abgelehnt (21.459292ms)
-✔ Gleichlauf invalid/tracker-day-start-24.json: wird mit erwartetem Pfad abgelehnt (21.720459ms)
-✔ Gleichlauf invalid/tracker-fulfilled-value-without-rule.json: wird mit erwartetem Pfad abgelehnt (21.411083ms)
-✔ Gleichlauf invalid/tracker-goal-101.json: wird mit erwartetem Pfad abgelehnt (21.860959ms)
-✔ Gleichlauf invalid/tracker-goal-yesno.json: wird mit erwartetem Pfad abgelehnt (33.496833ms)
-✔ Gleichlauf invalid/tracker-goal-zero.json: wird mit erwartetem Pfad abgelehnt (66.779292ms)
-✔ Gleichlauf invalid/tracker-healthkit.json: wird mit erwartetem Pfad abgelehnt (39.043291ms)
-✔ Gleichlauf invalid/tracker-joker-31.json: wird mit erwartetem Pfad abgelehnt (21.662875ms)
-✔ Gleichlauf invalid/tracker-joker-max-11.json: wird mit erwartetem Pfad abgelehnt (23.86ms)
-✔ Gleichlauf invalid/tracker-joker-without-levels.json: wird mit erwartetem Pfad abgelehnt (22.05025ms)
-✔ Gleichlauf invalid/tracker-level-name-21.json: wird mit erwartetem Pfad abgelehnt (21.342083ms)
-✔ Gleichlauf invalid/tracker-levels-duplicate.json: wird mit erwartetem Pfad abgelehnt (21.485084ms)
-✔ Gleichlauf invalid/tracker-levels-missing.json: wird mit erwartetem Pfad abgelehnt (21.788291ms)
-✔ Gleichlauf invalid/tracker-levels-no-success.json: wird mit erwartetem Pfad abgelehnt (24.442792ms)
-✔ Gleichlauf invalid/tracker-levels-one.json: wird mit erwartetem Pfad abgelehnt (40.516541ms)
-✔ Gleichlauf invalid/tracker-levels-six.json: wird mit erwartetem Pfad abgelehnt (25.714542ms)
-✔ Gleichlauf invalid/tracker-mode-mismatch.json: wird mit erwartetem Pfad abgelehnt (23.088375ms)
-✔ Gleichlauf invalid/tracker-rhythm-times-0.json: wird mit erwartetem Pfad abgelehnt (23.356625ms)
-✔ Gleichlauf invalid/tracker-rhythm-times-8.json: wird mit erwartetem Pfad abgelehnt (27.528958ms)
-✔ Gleichlauf invalid/tracker-rhythm-unit-day.json: wird mit erwartetem Pfad abgelehnt (20.787625ms)
-✔ Gleichlauf invalid/tracker-rhythm-without-answer.json: wird mit erwartetem Pfad abgelehnt (21.281042ms)
-✔ Gleichlauf invalid/tracker-saboteur-scale.json: wird mit erwartetem Pfad abgelehnt (23.625667ms)
-✔ Gleichlauf invalid/tracker-scale-max-7.json: wird mit erwartetem Pfad abgelehnt (22.107292ms)
-✔ Gleichlauf invalid/tracker-scale-min-0.json: wird mit erwartetem Pfad abgelehnt (21.482417ms)
-✔ Gleichlauf invalid/tracker-text-without-answer.json: wird mit erwartetem Pfad abgelehnt (20.674791ms)
-✔ Gleichlauf invalid/unknown-field-step.json: wird mit erwartetem Pfad abgelehnt (21.358417ms)
-✔ Gleichlauf: mindestens 30 Dateien werden geprüft (geprüft 195, übersprungen 103) (0.054459ms)
-✔ testGleichlaufUebersprungeneDateienSindFesteListe (0.498875ms)
-✔ item_update: mit richtiger basedOnRevision entsteht eine neue Lieferung mit Revision + 1 (23.304542ms)
-✔ item_update: die höchste Fassung darf nur in einer wartenden Lieferung stehen (25.861416ms)
-✔ item_update: falsche basedOnRevision -> isError „neu lesen“, nichts Neues gespeichert (22.827291ms)
-✔ item_update: Baustein aus der Abschrift (active) wird fortgeschrieben, das Paket bleibt erhalten (21.993459ms)
-✔ item_update: Paket einer wartenden Lieferung bleibt erhalten (22.979334ms)
-✔ item_update: von Henning angepasster Baustein (adapted) darf geändert werden; das iPhone entscheidet beim Anwenden (22.845834ms)
-✔ item_update: zurückgenommener Baustein (withdrawn) -> isError (22.570166ms)
-✔ item_update: own.* und builtin.* -> isError „Nur eigene“ (22.74275ms)
-✔ item_update: unbekannte claude.*-Kennung -> isError (20.917167ms)
-✔ item_update: ungültige neue Fassung wird mit Pfad abgelehnt, nichts gespeichert (22.152083ms)
-✔ item_withdraw: Baustein nur wartend -> Lieferung superseded, keine neue Lieferung, Antwort nennt sie (22.961125ms)
-✔ item_withdraw: Baustein in der Abschrift (aktiv) -> neue Rücknahme-Lieferung {kind: withdrawal, itemId} (21.663ms)
-✔ item_withdraw: Baustein, den ein Gerät schon abgeholt hat (claimed), bekommt eine Rücknahme-Lieferung (23.853959ms)
-✔ item_withdraw: Paket mit Teil in der App -> Rücknahme mit packageId, wartende Teile werden überholt (27.442417ms)
-✔ item_withdraw: Paket, das nur aus wartenden Teilen besteht -> alle überholt, keine neue Lieferung (24.365375ms)
-✔ item_withdraw: beides oder keins von itemId/package -> isError, nichts gespeichert (23.419958ms)
-✔ item_withdraw: own.*, builtin.* und unbekannte claude.* -> isError, nichts gespeichert (43.775209ms)
-✔ item_withdraw: unbekanntes Paket -> isError, nichts gespeichert (24.31875ms)
-✔ item_withdraw: Paket, dessen Teile alle schon zurückgenommen sind -> isError (20.859542ms)
-✔ item_withdraw: schon zurückgenommener Baustein (Abschrift withdrawn) -> isError (22.130291ms)
-✔ wish_report: wird in wishes gespeichert, Antwort {wishId} (20.48225ms)
-✔ wish_report: context ist optional, Grenzen 1000 und 300 sind erlaubt (20.492334ms)
-✔ wish_report: leerer Text, Text über 1000 und context über 300 -> isError, nichts gespeichert (20.812458ms)
-✔ Konten getrennt: Konto B kann Bausteine von A weder ändern noch zurücknehmen noch einbinden (23.767792ms)
-✔ Konten getrennt: Lieferungen und Wünsche landen im Konto des Aufrufers (21.890334ms)
-✔ breath_create: Körperreise am Abend (8 Abschnitte, Satz je Abschnitt, leise Glocke) wird angenommen und mit /2 gespeichert (166.122542ms)
-✔ breath_create: gespeicherter Eintrag zu s5-koerperreise-am-abend.json gleicht valid/breath-koerperreise-am-abend.json (ohne Kennungen und Zeitstempel) (124.7395ms)
-✔ breath_create: valid/breath-metta.json wird angenommen und mit /2 gespeichert (122.236792ms)
-✔ breath_create: valid/breath-muskelentspannung.json wird angenommen und mit /2 gespeichert (200.985166ms)
-✔ breath_create: valid/breath-leitsatz-tag.json wird angenommen und mit /2 gespeichert (147.325584ms)
-✔ Ablehnung: 31 Abschnitte -> isError, Pfad /items/0/sections, Meldung, Ausweg, Code LIST_SIZE, nichts gespeichert (139.389583ms)
-✔ Ablehnung: Satz über 300 Zeichen -> isError, Pfad /items/0/sections/0/text, Meldung, Ausweg, Code TEXT_TOO_LONG, nichts gespeichert (167.512583ms)
-✔ Ablehnung: Satz nur aus Leerzeichen -> isError, Pfad /items/0/sections/0/text, Meldung, Ausweg, Code TEXT_EMPTY, nichts gespeichert (149.326917ms)
-✔ Ablehnung: Satz leer -> isError, Pfad /items/0/sections/2/text, Meldung, Ausweg, Code TEXT_EMPTY, nichts gespeichert (130.241167ms)
-✔ Werkzeugbeschreibung breath_create: nicht mehr „fünf Abschnitten“, Abschnitte bis 30 mit Satz und leiser Glocke (167.235125ms)
-✔ breath_create: Zazen 25 (Stille, Glocken, Titel, endGong) wird angenommen und mit /2 gespeichert (170.877375ms)
-✔ breath_create: gespeicherter Eintrag zu s4-zazen-25.json gleicht valid/breath-zazen-25.json (ohne Kennungen und Zeitstempel) (149.0175ms)
-✔ breath_create: Gehmeditation (3 Stille-Abschnitte) wird angenommen und mit /2 gespeichert (155.744375ms)
-✔ breath_create: Sitzen mit Ausklang (Atem und Stille gemischt) wird angenommen und mit /2 gespeichert (130.617667ms)
-✔ breath_create: Einschlafen (Stille ohne Titel, endGong false) wird angenommen und mit /2 gespeichert (161.947958ms)
-✔ breath_create: Kurze Stille (Testvorlage) wird angenommen und mit /2 gespeichert (158.101709ms)
-✔ AC-11: flache Atemübung mit endGong false wird mit /2 gespeichert (145.939667ms)
-✔ AC-11: flache Atemübung ohne endGong, sections und display bleibt hhhaven.delivery/1 (119.842166ms)
-✔ Claim: App mit Header 1 bekommt Zazen 25 nicht, sie bleibt waiting; mit 1,2 schon (467.439166ms)
-✔ Claim: flache Atemübung mit endGong false bleibt für eine App mit Header 1 waiting (455.350708ms)
-✔ Ablehnung: Meditation ohne Abschnitt -> isError, Pfad /items/0/sections, Ausweg, nichts gespeichert (121.690875ms)
-✔ Ablehnung: Folge ohne Atem oder Stille -> isError, Pfad /items/0/sections, Ausweg, nichts gespeichert (104.4675ms)
-✔ Ablehnung: type unbekannt -> isError, Pfad /items/0/sections/0/type, Ausweg, nichts gespeichert (141.740125ms)
-✔ Ablehnung: Stille mit Atemzeiten -> isError, Pfad /items/0/sections/0, Ausweg, nichts gespeichert (146.989209ms)
-✔ Ablehnung: bell im Atem-Abschnitt -> isError, Pfad /items/0/sections/0/bell, Ausweg, nichts gespeichert (202.683792ms)
-✔ Ablehnung: Stille ohne seconds -> isError, Pfad /items/0/sections/0/seconds, Ausweg, nichts gespeichert (113.722625ms)
-✔ Ablehnung: seconds 3601 -> isError, Pfad /items/0/sections/0/seconds, Ausweg, nichts gespeichert (388.406625ms)
-✔ Ablehnung: everyMinutes 61 -> isError, Pfad /items/0/sections/0/bell/everyMinutes, Ausweg, nichts gespeichert (364.525958ms)
-✔ Ablehnung: bell.volume (unbekannt, S5) -> isError, Pfad /items/0/sections/0/bell/volume, Ausweg, nichts gespeichert (108.015834ms)
-✔ Ablehnung: voice im Abschnitt (unbekannt, S5) -> isError, Pfad /items/0/sections/0/voice, Ausweg, nichts gespeichert (127.242458ms)
-✔ Ablehnung: title mit 41 Zeichen -> isError, Pfad /items/0/sections/0/title, Ausweg, nichts gespeichert (112.460417ms)
-✔ Ablehnung: endGong kein Wahrheitswert -> isError, Pfad /items/0/endGong, Ausweg, nichts gespeichert (122.016917ms)
-✔ Ablehnung: Gesamtzeit über 3600 s -> isError, Pfad /items/0, Ausweg, nichts gespeichert (82.172875ms)
-✔ die zehn neuen ungültigen Beispiele liegen vor (0.070458ms)
-✔ Prüfer lehnt invalid/breath-bell-every-61.json mit dem erwarteten Feldpfad ab (0.241792ms)
-✔ Prüfer lehnt invalid/breath-bell-in-breath-section.json mit dem erwarteten Feldpfad ab (0.114041ms)
-✔ Prüfer lehnt invalid/breath-bell-soft.json mit dem erwarteten Feldpfad ab (0.114041ms)
-✔ Prüfer lehnt invalid/breath-endgong-not-bool.json mit dem erwarteten Feldpfad ab (0.148125ms)
-✔ Prüfer lehnt invalid/breath-sections-empty.json mit dem erwarteten Feldpfad ab (0.094417ms)
-✔ Prüfer lehnt invalid/breath-silence-seconds-3601.json mit dem erwarteten Feldpfad ab (0.089917ms)
-✔ Prüfer lehnt invalid/breath-silence-seconds-missing.json mit dem erwarteten Feldpfad ab (0.085375ms)
-✔ Prüfer lehnt invalid/breath-silence-with-inhale.json mit dem erwarteten Feldpfad ab (0.085166ms)
-✔ Prüfer lehnt invalid/breath-title-41.json mit dem erwarteten Feldpfad ab (0.091958ms)
-✔ Prüfer lehnt invalid/breath-type-unknown.json mit dem erwarteten Feldpfad ab (0.090875ms)
-✔ testStilleBisTippenWirdAmDienstAbgelehnt: Pfad, Grund, Ausweg, nichts gespeichert (110.398167ms)
-✔ S5: bell.soft wird angenommen und mit /2 gespeichert (99.828125ms)
-✔ S5: text im Stille-Abschnitt wird angenommen und mit /2 gespeichert (91.793208ms)
-✔ AC-1: applies migrations in number order and returns their names in that order (138.141583ms)
-✔ AC-2: a second run applies nothing, a new file alone is applied (411.492875ms)
-✔ AC-3: a broken migration rolls back completely and rethrows the Postgres error (120.0265ms)
-✔ AC-4: a gap in the numbers is refused before anything is applied (6.96725ms)
-✔ AC-4: a duplicate number is refused before anything is applied (11.491791ms)
-✔ AC-4: a misnamed .sql file is refused before anything is applied, README.md is ignored (6.148917ms)
-✔ AC-4: a README.md beside the migrations does not disturb the run (109.03625ms)
-✔ AC-4: number 000 is refused as invalid, not as a duplicate (6.65725ms)
-✔ AC-2: two runs at once apply every migration exactly once (S3) (449.727958ms)
-✔ AC-2: three runs at once apply every migration exactly once (S3) (457.924375ms)
-✔ AC-3: after a failed run the lock is free and a repaired run finishes (S3) (333.808584ms)
-✔ AC-3: a failed ROLLBACK keeps the original error, discards the connection and skips the unlock (S3) (0.893458ms)
-✔ AC-4: a gap is refused without ever connecting to the database (S3) (1.0665ms)
-✔ AC-5: without DATABASE_URL the test run fails and names the variable (158.180334ms)
 2026-12-28T09:32:03.169Z listening
 2026-12-28T09:32:03.290Z migrated
-✔ token: ein angemeldetes Konto bekommt ein Token, mit dem ein echter MCP-Client die Werkzeuge liest (393.970083ms)
 2026-12-28T09:32:03.380Z listening
 2026-12-28T09:32:03.798Z migrated
-✔ token: ein unbekanntes Konto bekommt 404, ein angemeldetes dagegen 200 (448.126667ms)
 2026-12-28T09:32:03.856Z listening
 2026-12-28T09:32:04.222Z migrated
-✔ token: ein bekanntes, nie angemeldetes Konto bekommt 404 (420.736833ms)
 2026-12-28T09:32:04.274Z listening
 2026-12-28T09:32:04.377Z migrated
-✔ token: POST an die Token-Route ist 405 (154.493584ms)
 2026-12-28T09:32:04.477Z listening
 2026-12-28T09:32:04.604Z migrated
-✔ vorsatz: lauscht nur auf 127.0.0.1 (244.542208ms)
 2026-12-28T09:32:04.658Z listening
 2026-12-28T09:32:04.821Z migrated
-✔ vorsatz: schreibt einen angenommenen und einen abgelehnten tools/call wörtlich mit (222.242291ms)
 2026-12-28T09:32:04.883Z listening
 2026-12-28T09:32:04.982Z migrated
-✔ vorsatz: ohneFeld kürzt nur das Feld answer von tracker_create (146.622125ms)
 2026-12-28T09:32:05.014Z listening
 2026-12-28T09:32:05.123Z migrated
-✔ vorsatz: ohne ohneFeld bleibt tools/list unverändert (140.738042ms)
-✔ schemaKuerzen: JSON und SSE, nur dieses Werkzeug und dieses Feld (0.358416ms)
-✔ bewerten: je Art eine richtige Lieferung ist grün (alle zehn) (0.416875ms)
-✔ bewerten: ein Lesewerkzeug vor der Lieferung stört nicht (0.046292ms)
-✔ bewerten: falsche Werte sind rot und der Grund nennt das Feld (alle zehn) (0.179166ms)
-✔ bewerten: keine Lieferung ist rot (0.080583ms)
-✔ bewerten: eine doppelte Lieferung ist rot (0.052375ms)
-✔ bewerten: ein falsches Werkzeug ist rot und der Grund nennt das Werkzeug (0.052875ms)
-✔ bewerten: ein Objekt oder eine Liste als Text ist rot, auch wenn danach eine richtige Lieferung angenommen wird (0.20825ms)
-✔ bewerten: eine andere Ablehnung vor der Annahme bleibt grün (0.034875ms)
-✔ bewerten: eine Stufe des Plans als Text nennt ihr Feld, auch bei späterer Annahme (Gegenprüfung F005) (0.120833ms)
-✔ bewerten: ein Objekt mit length ist keine Liste (Gegenprüfung F004) (0.062083ms)
-✔ bewerten: eine Zahl als Text ist rot (Gegenprüfung F004) (0.043625ms)
-✔ satzFahren: ein grüner erster Lauf ist grün ohne Wiederholung (0.110208ms)
-✔ satzFahren: rot, dann grün heißt „grün im zweiten Lauf“, beide Läufe stehen drin, der erste ist vorher zurückgenommen (0.102792ms)
-✔ satzFahren: zweimal rot ist rot, beide Läufe bleiben, nie ein dritter Lauf (0.039ms)
-✔ satzFahren: nimmt alle angenommenen Lieferungen des ersten Laufs zurück, auch bei doppelter Lieferung (0.047209ms)
-✔ satzFahren: was das Modell schon selbst zurückgenommen hat, wird nicht doppelt zurückgenommen (Gegenprüfung F005) (0.237667ms)
-✔ satzFahren: nimmt das Modell Lieferungen früherer Sätze zurück, bricht die Probe ab, im ersten wie im zweiten Lauf (0.330917ms)
-✔ vorlaufUrteil: 0 nur ohne roten Satz und mit einer Lieferung je Art (Gegenprüfung F001) (0.122167ms)
-✔ pruefdienstAdresse: nur 127.0.0.1 (Gegenprüfung F002) (0.095458ms)
-✔ vorlauf: eine fremde KETTE_URL endet mit 2, bevor etwas läuft (Gegenprüfung F002) (353.345958ms)
-✔ verbindungenPruefen: nur der Prüfdienst, verbunden, Werkzeuge mit Präfix (0.309292ms)
-✔ gegenprobeBestanden: nur wenn der Skala-Lauf rot ist, weil answer als Text ankam (0.207375ms)
-✔ protokollOhneGeheimnisse: Token, Heim- und Temp-Pfade verschwinden, der Rest bleibt (0.404083ms)
-✔ saetzeLesen: die echte Auftragsliste hat genau die zehn Arten mit Wortlaut samt Schlussteil (0.518416ms)
-✔ saetzeLesen: kein Satz nennt ein Werkzeug oder einen Feldnamen (0.279333ms)
-✔ saetzeLesen: liest nur den Abschnitt, die Tabelle der 14 Sätze davor und Fremdes danach bleiben außen vor (0.111791ms)
-✔ saetzeLesen: wirft bei fehlendem Abschnitt, fehlender, doppelter und unbekannter Art (0.12875ms)
-✔ durchgang: die echte Auftragsliste hat die sieben Sätze wortgleich in fester Reihenfolge (0.127208ms)
-✔ durchgang: jede Satzgruppe liest nur ihren Abschnitt, saetzeLesen bleibt bei den zehn Arten (0.156792ms)
-✔ durchgang: durchgangSaetzeLesen wirft bei fehlendem Abschnitt, falschen Arten, falscher Reihenfolge und falschem Platzhalter (0.22725ms)
-✔ durchgang: durchgangUhrzeit liegt 55 Minuten später in Ortszeit, spätestens 23:30 Uhr (0.091917ms)
-✔ durchgang: uhrzeitEinsetzen ersetzt nur den Platzhalter (0.058958ms)
-✔ durchgang: je Art eine richtige Lieferung ist grün, auch nach Lesen und einer anderen Ablehnung (7.025875ms)
-✔ durchgang: gleichwertige Formen des Vertrags sind grün (0.297333ms)
 2026-12-28T09:32:05.525Z listening
 2026-12-28T09:32:05.555Z migrated
 2026-12-28T09:32:05.623Z listening
 2026-12-28T09:32:05.663Z migrated
-✔ durchgang: die Eingaben der Tests nimmt der echte Dienst an, die mitgeschriebenen Aufrufe sind grün, die Rücknahme räumt alles ab (220.325041ms)
-✔ durchgang: falsche Werte sind rot und der Grund nennt das Feld (2.160375ms)
-✔ durchgang: die Erinnerung ist rot, wenn gar keine Meditation geliefert wurde (0.187208ms)
-✔ durchgang: falsches oder fehlendes Paket ist rot, beim Workout an jedem der beiden Aufrufe (0.294334ms)
-✔ durchgang: fehlende, doppelte und fremde Lieferungen sind rot (0.22475ms)
-✔ durchgang: ein Strukturfeld als Text ist rot, auch wenn danach richtig geliefert wird (0.147916ms)
-✔ durchgang: die Rücknahme ist nur grün, wenn vom Bestand nichts übrig ist (0.193209ms)
-✔ durchgang: ein roter erster Lauf wird ganz zurückgenommen und genau einmal wiederholt, auch Übung und Programm (0.269834ms)
-✔ durchgang: nur die Rücknahme darf Lieferungen früherer Sätze treffen, ein zweiter Lauf nimmt den Rest (0.429625ms)
-✔ durchgang: der Vorlauf nennt je Lieferung Name, Kennung und die angenommene Eingabe (0.6495ms)
-✔ durchgang: vorlaufUrteil wertet die übergebenen Arten, ohne Angabe weiter die zehn (0.275833ms)
-✔ durchgang: beide neuen Betriebsarten sind bekannt und enden ohne gültige Umgebung mit 2 (921.071458ms)
-✔ seiten: die echte Auftragsliste hat die fünf Sätze, direkt anzulegen und ohne Hinweis auf die Lösung (0.328375ms)
-✔ seiten: ein Schritt mit bothSides ist grün, in beiden Programmformen (0.307292ms)
-✔ seiten: ein Paar links/rechts ist rot, auch in parts, neben richtigen Schritten und in item_update (0.12775ms)
-✔ seiten: bothSides fehlt, ist false oder ein Text: rot bei jeder der acht seitenlosen Übungen (0.377625ms)
-✔ seiten: eine im Lauf angelegte einseitige Übung braucht bothSides, eine beidseitige nicht (0.35025ms)
-✔ seiten: ohne angenommenes Programm rot; ohne einseitige Übung nur bei beine-po grün (0.08175ms)
-✔ seiten: nebenlaeufig hält die Obergrenze ein, behält die Reihenfolge und fährt nach einem Fehler weiter (24.296833ms)
-✔ seiten: die Schrittliste des Protokolls nennt Übung und bothSides in beiden Programmformen (0.25175ms)
-✔ seiten: die Betriebsart ist bekannt und endet ohne DATABASE_URL mit 2 (310.514583ms)
-✔ oauth-adapter: upsert und find (387.281916ms)
-✔ oauth-adapter: unbekannt und modelle getrennt (102.105375ms)
-✔ oauth-adapter: find by uid (138.516292ms)
-✔ oauth-adapter: destroy (143.521625ms)
-✔ oauth-adapter: revoke by grant id (178.244667ms)
-✔ oauth-adapter: ids nur als hash (146.830875ms)
-✔ oauth-adapter: abgelaufenes verborgen (108.897375ms)
-✔ oauth-adapter: ohne ablauf bleibt (87.810292ms)
-✔ oauth-adapter: consume einmal (44.994375ms)
-✔ oauth-adapter: zwei gleichzeitige consume (59.405875ms)
-✔ oauth-adapter: replay detection atomar (52.543292ms)
-✔ oauth-adapter: find by user code nicht unterstuetzt (0.232542ms)
-✔ oauth-adapter: aufraeumen hoechstens alle 10 minuten (59.079084ms)
-✔ oauth-adapter: unbekanntes konto wirft (153.170416ms)
-✔ oauth-adapter: nichts im log (68.854958ms)
-✔ protokoll: pruefer laesst nur feste ereignisse durch (0.515833ms)
 2026-12-28T09:32:04.962Z listening
 2026-12-28T09:32:05.079Z migrated
-✔ hinweg: login leitet mit allen parametern zu apple (141.776834ms)
 2026-12-28T09:32:05.098Z listening
 2026-12-28T09:32:05.167Z migrated
-✔ hinweg: zustand gehasht, mit ablauf, einmal einlösbar (82.429583ms)
 2026-12-28T09:32:05.180Z listening
 2026-12-28T09:32:05.211Z migrated
 2026-12-28T09:32:05.219Z oauth interaction refused
-✔ hinweg: ttl folgt der restlaufzeit (50.733416ms)
 2026-12-28T09:32:05.231Z listening
 2026-12-28T09:32:05.274Z migrated
-✔ hinweg: ttl folgt der restlaufzeit, für jeden millisekunden-anteil (556.517625ms)
 ℹ MESSUNG oauth ttl: Durchläufe=200 größter Abstand interaktion−zeile=1277 ms, kleinster=276 ms, Schranke=2000 ms
 2026-12-28T09:32:05.790Z listening
 2026-12-28T09:32:05.893Z migrated
-✔ hinweg: state und nonce je versuch verschieden (120.733292ms)
 2026-12-28T09:32:05.909Z listening
 2026-12-28T09:32:06.001Z migrated
-✔ hinweg: consent bleibt feste 501 (107.975666ms)
 2026-12-28T09:32:06.017Z listening
 2026-12-28T09:32:06.115Z migrated
 2026-12-28T09:32:06.121Z listening
 2026-12-28T09:32:06.241Z migrated
-✔ hinweg: ohne apple-konfiguration oder web-id feste 501 (239.943708ms)
 2026-12-28T09:32:06.257Z listening
 2026-12-28T09:32:06.347Z migrated
 2026-12-28T09:32:06.350Z oauth interaction refused
 2026-12-28T09:32:06.351Z oauth interaction refused
 2026-12-28T09:32:06.351Z oauth interaction refused
-✔ hinweg: ohne passendes cookie feste 400 (105.326ms)
 2026-12-28T09:32:06.362Z listening
 2026-12-28T09:32:06.430Z migrated
-✔ hinweg: ablagefehler ergibt 400 ohne weiterleitung (78.153959ms)
 2026-12-28T09:32:06.440Z listening
 2026-12-28T09:32:06.529Z migrated
-✔ hinweg: protokoll ohne werte (100.43875ms)
 2026-12-28T09:32:06.540Z listening
 2026-12-28T09:32:06.639Z migrated
 2026-12-28T09:32:06.681Z oauth error
@@ -2078,25 +825,18 @@ Test Suite 'Selected tests' passed at 2026-12-28 10:29:21.031.
 2026-12-28T09:32:06.689Z oauth error
 2026-12-28T09:32:06.689Z oauth error
 2026-12-28T09:32:06.689Z oauth error
-✔ hinweg: fehlerfenster unberuehrt (169.286917ms)
 2026-12-28T09:32:06.711Z listening
 2026-12-28T09:32:06.770Z migrated
-✔ einhaengen: gesetzte interaktion hat vorrang (73.670375ms)
 2026-12-28T09:32:06.784Z listening
 2026-12-28T09:32:06.876Z migrated
-✔ einhaengen: eine jwks-instanz je start (119.590833ms)
 2026-12-28T09:32:05.619Z listening
 2026-12-28T09:32:05.648Z migrated
-✔ oauth-provider: metadaten unter beiden pfaden (53.084125ms)
-✔ oauth-provider: voller durchlauf bis delivery_status (133.861792ms)
 2026-12-28T09:32:05.799Z listening
 2026-12-28T09:32:05.914Z migrated
-✔ oauth-provider: code nur einmal (151.525125ms)
 2026-12-28T09:32:05.950Z listening
 2026-12-28T09:32:06.051Z migrated
 2026-12-28T09:32:06.052Z oauth authorization refused: invalid_request
 2026-12-28T09:32:06.053Z oauth authorization refused: invalid_request
-✔ oauth-provider: ohne pkce abgelehnt (113.540125ms)
 2026-12-28T09:32:06.064Z listening
 2026-12-28T09:32:06.168Z migrated
 2026-12-28T09:32:06.170Z oauth authorization refused: invalid_client
@@ -2107,7 +847,6 @@ Test Suite 'Selected tests' passed at 2026-12-28 10:29:21.031.
 2026-12-28T09:32:06.174Z oauth authorization refused: invalid_client
 2026-12-28T09:32:06.175Z oauth authorization refused: invalid_target
 2026-12-28T09:32:06.176Z oauth authorization refused: invalid_target
-✔ oauth-provider: cimd und resource streng (135.75575ms)
 2026-12-28T09:32:06.200Z listening
 2026-12-28T09:32:06.288Z migrated
 2026-12-28T09:32:06.323Z oauth server error
@@ -2130,34 +869,22 @@ Test Suite 'Selected tests' passed at 2026-12-28 10:29:21.031.
 2026-12-28T09:32:06.363Z oauth server error
 2026-12-28T09:32:06.365Z oauth server error
 2026-12-28T09:32:06.367Z oauth server error
-✔ oauth-provider: vor bridge und im fehlerfenster (177.788709ms)
 2026-12-28T09:32:06.377Z listening
 2026-12-28T09:32:06.447Z migrated
-✔ oauth-provider: refresh rotiert, altes invalid_grant (107.336334ms)
 2026-12-28T09:32:06.484Z listening
 2026-12-28T09:32:06.559Z migrated
-✔ oauth-provider: verifizierer streng (160.2515ms)
 2026-12-28T09:32:06.646Z listening
 2026-12-28T09:32:06.732Z migrated
-✔ oauth-provider: app-sitzung an mcp weiter 401 (102.998833ms)
 2026-12-28T09:32:06.748Z listening
 2026-12-28T09:32:06.838Z migrated
-✔ oauth-provider: produkt-interaction meldet niemanden an (105.260833ms)
-✔ oauth-provider: dev interactions aus (96.709917ms)
-✔ oauth-provider: schluessel aus der umgebung (86.170708ms)
 2026-12-28T09:32:07.036Z listening
 2026-12-28T09:32:07.099Z migrated
 2026-12-28T09:32:07.117Z listening
 2026-12-28T09:32:07.182Z migrated
 2026-12-28T09:32:07.193Z listening
-✔ oauth-provider: ohne schluessel 503 und mcp bleibt zu (158.967ms)
 2026-12-28T09:32:07.305Z migrated
-✔ oauth-provider: 503 vor migrate (137.137375ms)
-✔ oauth-provider: nichts im log, auch nicht beim fk fehler (97.029458ms)
-✔ oauth-provider: abhaengigkeit exakt gepinnt (0.275792ms)
 2026-12-28T09:32:07.430Z listening
 2026-12-28T09:32:07.540Z migrated
-✔ oauth-provider: loopback-port frei angenommen (localhost, 127.0.0.1, [::1]) (162.899959ms)
 2026-12-28T09:32:07.593Z listening
 2026-12-28T09:32:07.691Z migrated
 2026-12-28T09:32:07.693Z oauth authorization refused: invalid_redirect_uri
@@ -2168,62 +895,45 @@ Test Suite 'Selected tests' passed at 2026-12-28 10:29:21.031.
 2026-12-28T09:32:07.697Z oauth authorization refused: invalid_redirect_uri
 2026-12-28T09:32:07.698Z oauth authorization refused: invalid_redirect_uri
 2026-12-28T09:32:07.698Z oauth authorization refused: invalid_redirect_uri
-✔ oauth-provider: loopback-port gegenproben abgelehnt (114.722375ms)
 2026-12-28T09:32:07.707Z listening
 2026-12-28T09:32:07.815Z migrated
 2026-12-28T09:32:07.817Z oauth authorization refused: invalid_redirect_uri
-✔ oauth-provider: loopback-port gemischtes dokument bleibt web (128.637375ms)
 2026-12-28T09:32:07.836Z listening
 2026-12-28T09:32:07.931Z migrated
 2026-12-28T09:32:07.945Z oauth authorization refused: invalid_redirect_uri
-✔ oauth-provider: loopback-port claude.ai-web-client unverändert (115.852458ms)
 2026-12-28T09:32:07.952Z listening
 2026-12-28T09:32:08.065Z migrated
 2026-12-28T09:32:08.066Z oauth authorization refused: invalid_redirect_uri
-✔ oauth-provider: loopback-port ausdrückliches web nicht überschrieben (128.969334ms)
 2026-12-28T09:32:08.082Z listening
 2026-12-28T09:32:08.196Z migrated
-✔ oauth-provider: loopback-port voller durchlauf bis token, consent erzwungen (155.112208ms)
 2026-12-28T09:32:08.236Z listening
 2026-12-28T09:32:08.299Z migrated
-✔ oauth-provider: loopback-port token-tausch mit anderem port scheitert (78.114333ms)
 2026-12-28T09:32:08.314Z listening
 2026-12-28T09:32:08.422Z migrated
-✔ #318-T1: die verbindung haelt ohne die browser-sitzung, auch ueber mehrere erneuerungen (138.038541ms)
 2026-12-28T09:32:08.453Z listening
 2026-12-28T09:32:08.530Z migrated
-✔ #318-T2: jede erneuerung setzt zustimmung und neues refresh-token auf 90 tage ab jetzt, auch ueber das alte ende hinaus (131.280583ms)
 2026-12-28T09:32:08.584Z listening
 2026-12-28T09:32:08.672Z migrated
-✔ #318-T3: ein neuer code zu einer bestehenden zustimmung verlaengert sie und das neue refresh-token auf 90 tage (110.816333ms)
 2026-12-28T09:32:08.695Z listening
 2026-12-28T09:32:08.796Z migrated
-✔ #318-T4: nach 90 tagen ohne erneuerung ist die verbindung beendet (147.673584ms)
 2026-12-28T09:32:08.843Z listening
 2026-12-28T09:32:08.955Z migrated
 2026-12-28T09:32:08.985Z listening
 2026-12-28T09:32:09.064Z migrated
 2026-12-28T09:32:09.085Z listening
 2026-12-28T09:32:09.184Z migrated
-✔ #318-T5: geloescht, widerrufen oder schon verbraucht: abgewiesen und nichts verlaengert (375.615666ms)
 2026-12-28T09:32:09.218Z listening
 2026-12-28T09:32:09.323Z migrated
-✔ #318-T6: verschwindet die zustimmung waehrend des erneuerns, entsteht keine neue und das alte token bleibt unverbraucht (121.560875ms)
 2026-12-28T09:32:09.341Z listening
 2026-12-28T09:32:09.458Z migrated
-✔ #318-T7: migration 011 loest bestehende token von der browser-sitzung und aendert sonst nichts (268.378125ms)
 2026-12-28T09:32:09.609Z listening
 2026-12-28T09:32:09.709Z migrated
-✔ #318-T8: abmelden in der app laesst die verbindung bestehen (137.035083ms)
 2026-12-28T09:32:09.746Z listening
 2026-12-28T09:32:09.869Z migrated
-✔ #318-T9: ein anderes programm kann den zugang nicht widerrufen, der eigene schon, und discovery nennt den widerruf (160.305333ms)
 2026-12-28T09:32:05.944Z listening
 2026-12-28T09:32:06.018Z migrated
-✔ oauth-resource: metadaten dokument (90.958875ms)
 2026-12-28T09:32:06.031Z listening
 2026-12-28T09:32:06.135Z migrated
-✔ oauth-resource: metadaten nur get (113.481625ms)
 2026-12-28T09:32:06.143Z listening
 2026-12-28T09:32:06.145Z migrate failed, retrying (1/20)
 2026-12-28T09:32:06.199Z migrate failed, retrying (2/20)
@@ -2246,25 +956,18 @@ Test Suite 'Selected tests' passed at 2026-12-28 10:29:21.031.
 2026-12-28T09:32:07.092Z migrate failed, retrying (19/20)
 2026-12-28T09:32:07.147Z listening
 2026-12-28T09:32:07.226Z migrated
-✔ oauth-resource: metadaten vor migrate (1090.023084ms)
 2026-12-28T09:32:07.235Z listening
 2026-12-28T09:32:07.353Z migrated
-✔ oauth-resource: mcp ohne token 401 (127.120334ms)
 2026-12-28T09:32:07.363Z listening
 2026-12-28T09:32:07.449Z migrated
-✔ oauth-resource: ablehnungstabelle (97.553584ms)
-✔ oauth-resource: verifizierer wirft 500 (144.016458ms)
 2026-12-28T09:32:07.603Z listening
 2026-12-28T09:32:07.712Z migrated
 2026-12-28T09:32:07.730Z listening
 2026-12-28T09:32:07.834Z migrated
-✔ oauth-resource: app-sitzung abgelehnt (243.53675ms)
 2026-12-28T09:32:07.847Z listening
 2026-12-28T09:32:07.951Z migrated
-✔ oauth-resource: konto durchgereicht (163.13175ms)
 2026-12-28T09:32:08.010Z listening
 2026-12-28T09:32:08.099Z migrated
-✔ oauth-resource: konten getrennt (112.549083ms)
 2026-12-28T09:32:08.121Z listening
 2026-12-28T09:32:08.124Z migrate failed, retrying (1/20)
 2026-12-28T09:32:08.176Z migrate failed, retrying (2/20)
@@ -2287,40 +990,27 @@ Test Suite 'Selected tests' passed at 2026-12-28 10:29:21.031.
 2026-12-28T09:32:09.068Z migrate failed, retrying (19/20)
 2026-12-28T09:32:09.122Z listening
 2026-12-28T09:32:09.228Z migrated
-✔ oauth-resource: mcp vor migrate 503 (1112.351167ms)
 2026-12-28T09:32:09.235Z listening
 2026-12-28T09:32:09.351Z migrated
-✔ oauth-resource: ressource folgt public url (124.518ms)
-✔ oauth-resource: public url aus env (0.431292ms)
-✔ oauth-resource: prozess bricht bei falscher public url ab (702.362542ms)
 2026-12-28T09:32:10.063Z listening
 2026-12-28T09:32:10.183Z migrated
-✔ oauth-resource: nicht ueberschreibbar (128.446125ms)
-✔ oauth-resource: prozess ohne public url, mit oauth schluesseln, endet mit 1 (343.074292ms)
-✔ oauth-resource: grenze (0.187167ms)
 2026-12-28T09:32:06.934Z listening
 2026-12-28T09:32:07.021Z migrated
-✔ rueckweg: erfolg ergibt 303 auf finish mit ticket und legt konto an (135.69125ms)
 2026-12-28T09:32:07.063Z listening
 2026-12-28T09:32:07.140Z migrated
-✔ rueckweg: ticket gehasht, gebunden, 60 sekunden, einmalig (104.077209ms)
 2026-12-28T09:32:07.167Z listening
 2026-12-28T09:32:07.245Z migrated
 2026-12-28T09:32:07.256Z oauth return refused
-✔ rueckweg: replay desselben state wird abgelehnt (97.205041ms)
 2026-12-28T09:32:07.265Z listening
 2026-12-28T09:32:07.373Z migrated
 2026-12-28T09:32:07.383Z oauth return refused
 2026-12-28T09:32:07.384Z oauth return refused
 2026-12-28T09:32:07.387Z oauth return refused
-✔ rueckweg: unbekanntes fremdes oder abgelaufenes state wird abgelehnt (132.410334ms)
 2026-12-28T09:32:07.398Z listening
 2026-12-28T09:32:07.488Z migrated
 2026-12-28T09:32:07.497Z oauth return refused
-✔ rueckweg: uebergroesse wird beim lesen gezaehlt abgelehnt (116.350833ms)
 2026-12-28T09:32:07.513Z listening
 2026-12-28T09:32:07.607Z migrated
-✔ rueckweg: falsche methode und falscher inhaltstyp (113.160792ms)
 2026-12-28T09:32:07.626Z listening
 2026-12-28T09:32:07.742Z migrated
 2026-12-28T09:32:07.748Z oauth return refused
@@ -2331,15 +1021,12 @@ Test Suite 'Selected tests' passed at 2026-12-28 10:29:21.031.
 2026-12-28T09:32:07.749Z oauth return refused
 2026-12-28T09:32:07.749Z oauth return refused
 2026-12-28T09:32:07.750Z oauth return refused
-✔ rueckweg: fehlende und doppelte felder ergeben 400 (135.502791ms)
 2026-12-28T09:32:07.762Z listening
 2026-12-28T09:32:07.850Z migrated
-✔ rueckweg: feld user wird ignoriert (109.902708ms)
 2026-12-28T09:32:07.871Z listening
 2026-12-28T09:32:07.971Z migrated
 2026-12-28T09:32:07.979Z oauth return denied: apple_error=user_cancelled_authorize
 2026-12-28T09:32:07.983Z oauth return denied: apple_error=other
-✔ rueckweg: apple-fehler ergibt ticket access_denied (122.23575ms)
 2026-12-28T09:32:07.994Z listening
 2026-12-28T09:32:08.081Z migrated
 2026-12-28T09:32:08.087Z oauth return denied: redeem=apple:invalid_grant
@@ -2347,7 +1034,6 @@ Test Suite 'Selected tests' passed at 2026-12-28 10:29:21.031.
 2026-12-28T09:32:08.091Z oauth return denied: redeem=apple_status
 2026-12-28T09:32:08.094Z oauth return denied: redeem=malformed_response
 2026-12-28T09:32:08.099Z oauth return denied: redeem=malformed_response
-✔ rueckweg: abgelehnte einloesung ergibt access_denied (114.542167ms)
 2026-12-28T09:32:08.109Z listening
 2026-12-28T09:32:08.213Z migrated
 2026-12-28T09:32:08.221Z oauth return denied: token=nonce
@@ -2357,45 +1043,33 @@ Test Suite 'Selected tests' passed at 2026-12-28 10:29:21.031.
 2026-12-28T09:32:08.235Z oauth return denied: token=alg
 2026-12-28T09:32:08.240Z oauth return denied: redeem=malformed_response
 2026-12-28T09:32:08.244Z oauth return denied: redeem=malformed_response
-✔ rueckweg: ungueltiges identity-token ergibt access_denied (145.287875ms)
 2026-12-28T09:32:08.254Z listening
 2026-12-28T09:32:08.327Z migrated
 2026-12-28T09:32:08.332Z oauth return denied: redeem=unavailable
 2026-12-28T09:32:08.335Z oauth return denied: redeem=unavailable
 2026-12-28T09:32:08.337Z oauth return denied: token=keys_unavailable
-✔ rueckweg: apple nicht erreichbar ergibt temporarily_unavailable (91.267667ms)
 2026-12-28T09:32:08.345Z listening
 2026-12-28T09:32:08.437Z migrated
-✔ rueckweg: geloeschtes konto ergibt 400 und raeumt tickets mit ab (120.361917ms)
 2026-12-28T09:32:08.465Z listening
 2026-12-28T09:32:08.554Z migrated
-✔ rueckweg: web-token wird verschluesselt mit webClientId abgelegt (108.115166ms)
 2026-12-28T09:32:08.574Z listening
 2026-12-28T09:32:08.654Z migrated
-✔ rueckweg: app-zeile desselben kontos bleibt neben der web-zeile (97.016208ms)
 2026-12-28T09:32:08.671Z listening
 2026-12-28T09:32:08.775Z migrated
-✔ rueckweg: zweite anmeldung ersetzt die web-zeile (127.657292ms)
 2026-12-28T09:32:08.799Z listening
 2026-12-28T09:32:08.897Z migrated
 2026-12-28T09:32:08.921Z account refused
-✔ rueckweg: fremde sub ergibt access_denied ohne konto und ohne token (135.127625ms)
 2026-12-28T09:32:08.934Z listening
 2026-12-28T09:32:09.025Z migrated
-✔ rueckweg: fremde sub auf der liste kommt bis zum ticket mit konto und web-token (114.915209ms)
 2026-12-28T09:32:09.049Z listening
 2026-12-28T09:32:09.138Z migrated
 2026-12-28T09:32:09.147Z account refused
-✔ rueckweg: offene tuer, grenze ergibt access_denied ohne konto und ohne token (106.812958ms)
 2026-12-28T09:32:09.156Z listening
 2026-12-28T09:32:09.270Z migrated
-✔ rueckweg: konto beim ablegen geloescht ergibt access_denied ohne konto-id (131.2685ms)
 2026-12-28T09:32:09.286Z listening
 2026-12-28T09:32:09.392Z migrated
-✔ rueckweg: datenbankfehler beim ablegen ergibt feste 400 ohne ticket (119.42375ms)
 2026-12-28T09:32:09.406Z listening
 2026-12-28T09:32:09.531Z migrated
-✔ rueckweg: loeschen widerruft das abgelegte web-token mit der web-id (152.399208ms)
 2026-12-28T09:32:09.560Z listening
 2026-12-28T09:32:09.643Z migrated
 2026-12-28T09:32:09.648Z listening
@@ -2404,27 +1078,20 @@ Test Suite 'Selected tests' passed at 2026-12-28 10:29:21.031.
 2026-12-28T09:32:09.907Z migrated
 2026-12-28T09:32:09.913Z listening
 2026-12-28T09:32:10.008Z migrated
-✔ rueckweg: ohne rueckweg und bei fremden pfaden 404 des ausstellers (473.339625ms)
 2026-12-28T09:32:10.033Z listening
 2026-12-28T09:32:10.139Z migrated
-✔ finish: erfolg legt sitzung des kontos an und endet bei der zustimmung (138.669791ms)
 2026-12-28T09:32:10.172Z listening
 2026-12-28T09:32:10.237Z migrated
-✔ zustimmung: die seite nennt den client, sagt was geht und was nicht, und hat die schutzkoepfe (85.092708ms)
 2026-12-28T09:32:10.256Z listening
 2026-12-28T09:32:10.336Z migrated
-✔ zustimmung: nennt die gelesenen Gewohnheiten wörtlich und behauptet nicht mehr, Tracker-Einträge seien unlesbar (99.287458ms)
 2026-12-28T09:32:10.355Z listening
 2026-12-28T09:32:10.429Z migrated
-✔ zustimmung: nennt den host der client_id, nie den selbst gewaehlten client_name (111.399958ms)
 2026-12-28T09:32:10.467Z listening
 2026-12-28T09:32:10.538Z migrated
-✔ zustimmung: zulassen erteilt das recht und fuehrt mit code zu claude zurueck (89.153709ms)
 2026-12-28T09:32:10.556Z listening
 2026-12-28T09:32:10.609Z migrated
 2026-12-28T09:32:10.617Z oauth consent declined
 2026-12-28T09:32:10.618Z oauth authorization refused: access_denied
-✔ zustimmung: ablehnen endet mit access_denied ohne recht und ohne code (71.129875ms)
 2026-12-28T09:32:10.627Z listening
 2026-12-28T09:32:10.678Z migrated
 2026-12-28T09:32:10.689Z oauth interaction refused
@@ -2435,47 +1102,39 @@ Test Suite 'Selected tests' passed at 2026-12-28 10:29:21.031.
 2026-12-28T09:32:10.691Z oauth interaction refused
 2026-12-28T09:32:10.691Z oauth interaction refused
 2026-12-28T09:32:10.691Z oauth interaction refused
-✔ zustimmung: fremder oder fehlender origin, get, fremder cookie und fremde uid ergeben nichts (73.375958ms)
 2026-12-28T09:32:10.700Z listening
 2026-12-28T09:32:10.756Z migrated
 2026-12-28T09:32:10.763Z oauth interaction refused
 2026-12-28T09:32:10.764Z oauth interaction refused
-✔ zustimmung: confirm und abort gelten nur im prompt consent (70.6445ms)
 2026-12-28T09:32:10.770Z listening
 2026-12-28T09:32:10.802Z migrated
-✔ zustimmung: abgeschaltet sind userinfo und die abmeldeseite, jwks und token-weg bleiben (39.616416ms)
 2026-12-28T09:32:10.810Z listening
 2026-12-28T09:32:10.856Z migrated
 2026-12-28T09:32:10.860Z oauth return denied: apple_error=user_cancelled_authorize
 2026-12-28T09:32:10.862Z oauth authorization refused: access_denied
 2026-12-28T09:32:10.863Z oauth return denied: redeem=unavailable
 2026-12-28T09:32:10.865Z oauth authorization refused: other
-✔ finish: fehler-tickets enden als oauth-fehler beim client ohne beschreibung (61.282667ms)
 2026-12-28T09:32:10.872Z listening
 2026-12-28T09:32:10.909Z migrated
 2026-12-28T09:32:10.917Z oauth interaction refused
 2026-12-28T09:32:10.918Z oauth interaction refused
 2026-12-28T09:32:10.918Z oauth interaction refused
-✔ finish: ohne cookie und mit fremdem cookie 400 und ticket bleibt (54.294375ms)
 2026-12-28T09:32:10.926Z listening
 2026-12-28T09:32:10.963Z migrated
 2026-12-28T09:32:10.971Z oauth interaction refused
 2026-12-28T09:32:10.971Z oauth interaction refused
-✔ finish: ticket einer anderen interaktion 400 und ticket bleibt (53.791375ms)
 2026-12-28T09:32:10.980Z listening
 2026-12-28T09:32:11.014Z migrated
 2026-12-28T09:32:11.021Z oauth interaction refused
 2026-12-28T09:32:11.025Z oauth interaction refused
 2026-12-28T09:32:11.027Z oauth interaction refused
 2026-12-28T09:32:11.029Z oauth interaction refused
-✔ finish: replay abgelaufen unbekannt und fremdes modell 400 (56.956584ms)
 2026-12-28T09:32:11.037Z listening
 2026-12-28T09:32:11.084Z migrated
 2026-12-28T09:32:11.090Z oauth interaction refused
 2026-12-28T09:32:11.091Z oauth interaction refused
 2026-12-28T09:32:11.091Z oauth interaction refused
 2026-12-28T09:32:11.092Z oauth interaction refused
-✔ finish: ticket genau einmal und nicht leer (62.244416ms)
 2026-12-28T09:32:11.099Z listening
 2026-12-28T09:32:11.156Z migrated
 2026-12-28T09:32:11.161Z oauth interaction refused
@@ -2484,7 +1143,6 @@ Test Suite 'Selected tests' passed at 2026-12-28 10:29:21.031.
 2026-12-28T09:32:11.163Z oauth interaction refused
 2026-12-28T09:32:11.163Z oauth interaction refused
 2026-12-28T09:32:11.164Z oauth interaction refused
-✔ finish: ticket in falscher form wird abgelehnt und nicht verbraucht (71.927917ms)
 2026-12-28T09:32:11.171Z listening
 2026-12-28T09:32:11.214Z migrated
 2026-12-28T09:32:11.220Z oauth interaction refused
@@ -2496,14 +1154,11 @@ Test Suite 'Selected tests' passed at 2026-12-28 10:29:21.031.
 2026-12-28T09:32:11.222Z oauth interaction refused
 2026-12-28T09:32:11.222Z oauth interaction refused
 2026-12-28T09:32:11.224Z oauth interaction refused
-✔ finish: anderer pfadrest falsche methode und anderer prompt 400 (61.701958ms)
 2026-12-28T09:32:11.233Z listening
 2026-12-28T09:32:11.269Z migrated
 2026-12-28T09:32:11.277Z oauth interaction refused
-✔ finish: geloeschtes konto raeumt das ticket ab und ergibt 400 (50.983583ms)
 2026-12-28T09:32:11.284Z listening
 2026-12-28T09:32:11.325Z migrated
-✔ finish: speicherfehler 400 store failed ohne werte (64.051959ms)
 2026-12-28T09:32:11.349Z listening
 2026-12-28T09:32:11.369Z migrated
 2026-12-28T09:32:11.379Z oauth return denied: token=nonce
@@ -2562,7 +1217,6 @@ Test Suite 'Selected tests' passed at 2026-12-28 10:29:21.031.
 2026-12-28T09:32:11.425Z oauth error
 2026-12-28T09:32:11.425Z oauth error
 2026-12-28T09:32:11.425Z oauth error
-✔ finish: fehlerfenster zaehlt weder 400 noch 303 (89.418459ms)
 2026-12-28T09:32:11.437Z listening
 2026-12-28T09:32:11.452Z migrated
 2026-12-28T09:32:11.474Z oauth return denied: redeem=unavailable
@@ -2617,500 +1271,58 @@ Test Suite 'Selected tests' passed at 2026-12-28 10:29:21.031.
 2026-12-28T09:32:11.509Z oauth error
 2026-12-28T09:32:11.510Z oauth error
 2026-12-28T09:32:11.510Z oauth error
-✔ rueckweg: fehlerfenster zaehlt 5xx und nicht die 303 (84.021459ms)
 2026-12-28T09:32:11.522Z listening
 2026-12-28T09:32:11.537Z migrated
-✔ rueckweg: eine jwks-instanz je start fuer rueckweg und app-weg (35.6065ms)
 2026-12-28T09:32:11.558Z listening
 2026-12-28T09:32:11.573Z migrated
-✔ rueckweg protokoll: apple-abbruch nennt apple_error=user_cancelled_authorize (AC-1) (29.051792ms)
 2026-12-28T09:32:11.586Z listening
 2026-12-28T09:32:11.602Z migrated
-✔ rueckweg protokoll: freitext-fehler von apple wird zu apple_error=other ohne wert (AC-2) (27.398333ms)
 2026-12-28T09:32:11.613Z listening
 2026-12-28T09:32:11.632Z migrated
-✔ rueckweg protokoll: ohne web-id nennt no_web_client und fragt apple nicht (AC-3) (32.725875ms)
 2026-12-28T09:32:11.646Z listening
 2026-12-28T09:32:11.661Z migrated
-✔ rueckweg protokoll: einloesung abgelehnt mit invalid_request nennt redeem=apple:invalid_request (AC-4) (26.36975ms)
 2026-12-28T09:32:11.672Z listening
 2026-12-28T09:32:11.688Z migrated
-✔ rueckweg protokoll: einloesung abgelehnt mit invalid_client nennt redeem=apple:invalid_client (AC-4) (27.91925ms)
 2026-12-28T09:32:11.701Z listening
 2026-12-28T09:32:11.717Z migrated
-✔ rueckweg protokoll: einloesung abgelehnt mit invalid_grant nennt redeem=apple:invalid_grant (AC-4) (28.295291ms)
 2026-12-28T09:32:11.729Z listening
 2026-12-28T09:32:11.744Z migrated
-✔ rueckweg protokoll: einloesung abgelehnt mit unauthorized_client nennt redeem=apple:unauthorized_client (AC-4) (27.336083ms)
 2026-12-28T09:32:11.756Z listening
 2026-12-28T09:32:11.772Z migrated
-✔ rueckweg protokoll: einloesung abgelehnt mit unsupported_grant_type nennt redeem=apple:unsupported_grant_type (AC-4) (27.26325ms)
 2026-12-28T09:32:11.783Z listening
 2026-12-28T09:32:11.799Z migrated
-✔ rueckweg protokoll: einloesung abgelehnt mit invalid_scope nennt redeem=apple:invalid_scope (AC-4) (28.301667ms)
 2026-12-28T09:32:11.812Z listening
 2026-12-28T09:32:11.828Z migrated
-✔ rueckweg protokoll: einloesung scheitert mit status 500 und nennt nur redeem=apple_status (AC-5) (27.872667ms)
 2026-12-28T09:32:11.840Z listening
 2026-12-28T09:32:11.856Z migrated
-✔ rueckweg protokoll: einloesung scheitert mit status 503 und nennt nur redeem=apple_status (AC-5) (28.014333ms)
 2026-12-28T09:32:11.867Z listening
 2026-12-28T09:32:12.106Z migrated
-✔ rueckweg protokoll: einloesung scheitert mit fremder fehlername und nennt nur redeem=apple_status (AC-5) (251.411542ms)
 2026-12-28T09:32:12.119Z listening
 2026-12-28T09:32:12.134Z migrated
-✔ rueckweg protokoll: einloesung scheitert mit kaputtes json und nennt nur redeem=malformed_response (AC-5) (27.393709ms)
 2026-12-28T09:32:12.146Z listening
 2026-12-28T09:32:12.161Z migrated
-✔ rueckweg protokoll: einloesung scheitert mit ohne refresh_token und nennt nur redeem=malformed_response (AC-5) (27.038334ms)
 2026-12-28T09:32:12.174Z listening
 2026-12-28T09:32:12.189Z migrated
-✔ rueckweg protokoll: einloesung scheitert mit aud app und nennt nur redeem=malformed_response (AC-5) (27.465458ms)
 2026-12-28T09:32:12.201Z listening
 2026-12-28T09:32:12.217Z migrated
-✔ rueckweg protokoll: apple nicht erreichbar (netzfehler) nennt redeem=unavailable, ticket bleibt temporarily_unavailable (AC-6) (27.340875ms)
 2026-12-28T09:32:12.228Z listening
 2026-12-28T09:32:12.244Z migrated
-✔ rueckweg protokoll: apple nicht erreichbar (zeitueberschreitung) nennt redeem=unavailable, ticket bleibt temporarily_unavailable (AC-6) (26.440875ms)
 2026-12-28T09:32:12.255Z listening
 2026-12-28T09:32:12.271Z migrated
-✔ rueckweg protokoll: identity-token scheitert an malformed und nennt token=malformed (AC-7) (27.726958ms)
 2026-12-28T09:32:12.283Z listening
 2026-12-28T09:32:12.298Z migrated
-✔ rueckweg protokoll: identity-token scheitert an alg und nennt token=alg (AC-7) (27.644958ms)
 2026-12-28T09:32:12.310Z listening
 2026-12-28T09:32:12.328Z migrated
-✔ rueckweg protokoll: identity-token scheitert an unknown_kid und nennt token=unknown_kid (AC-7) (30.730375ms)
 2026-12-28T09:32:12.341Z listening
 2026-12-28T09:32:12.357Z migrated
-✔ rueckweg protokoll: identity-token scheitert an signature und nennt token=signature (AC-7) (27.993125ms)
 2026-12-28T09:32:12.369Z listening
 2026-12-28T09:32:12.384Z migrated
-✔ rueckweg protokoll: identity-token scheitert an expired und nennt token=expired (AC-7) (26.753ms)
 2026-12-28T09:32:12.396Z listening
 2026-12-28T09:32:12.411Z migrated
-✔ rueckweg protokoll: identity-token scheitert an iat und nennt token=iat (AC-7) (28.500958ms)
 2026-12-28T09:32:12.425Z listening
 2026-12-28T09:32:12.443Z migrated
-✔ rueckweg protokoll: identity-token scheitert an nonce und nennt token=nonce (AC-7) (31.276666ms)
 2026-12-28T09:32:12.456Z listening
 2026-12-28T09:32:12.472Z migrated
-✔ rueckweg protokoll: schluesselsatz nicht abrufbar nennt token=keys_unavailable, ticket bleibt temporarily_unavailable (AC-8) (28.685542ms)
-✔ rueckweg: protokoll nur feste ereignisse ohne werte (9.269041ms)
-✔ finish: protokoll nur feste ereignisse ohne werte (8.5535ms)
-✔ AC-2: lokale Beschreibung und dieselbe Beschreibung als JSON-Datei (tools/list + instructions) ergeben denselben Fingerabdruck (40.685ms)
-✔ AC-2: ein geändertes Zeichen in einer description ergibt einen anderen Fingerabdruck (5.671959ms)
-✔ AC-2: geänderte INSTRUCTIONS ergeben einen anderen Fingerabdruck (6.148041ms)
-✔ AC-2: die Reihenfolge der Werkzeuge und der Schlüssel ändert den Fingerabdruck nicht (3.846209ms)
-✔ AC-2: Datei ohne instructions oder ohne tools wird abgelehnt (0.811417ms)
-✔ AC-2 (Vergleich): ein geändertes Zeichen in einer description ergibt Exit 1 mit beiden Werten (87.858958ms)
-✔ AC-3 (Vergleich): Zusatzfelder wie vom MCP Inspector ändern nichts, Exit 0 mit „gleich: <wert>“ (90.881666ms)
-✔ AC-4 (Vergleich): kaputte Eingabe endet mit Exit 2 (501.247ms)
-✔ AC-4 (Vergleich): ohne Wert gilt der Fingerabdruck der Stand-Zeile von DOCS/probe/protokoll-lokal.md; fehlt sie, Exit 2 (84.757834ms)
-✔ AC-4: richtige Aufrufe je Lieferart ergeben keinen Befund (2.534917ms)
-✔ AC-3/AC-4: Verfälschung „falsches Werkzeug“ (meditation-satz) ergibt genau einen Befund (0.147875ms)
-✔ AC-3/AC-4: Verfälschung „falsche Antwortart (note statt scale)“ (karte-scale) ergibt genau einen Befund (0.055417ms)
-✔ AC-3/AC-4: Verfälschung „falsche Antwortart (scale statt note)“ (karte-note) ergibt genau einen Befund (0.042542ms)
-✔ AC-3/AC-4: Verfälschung „falsche Antwortart (scale statt auto)“ (karte-auto) ergibt genau einen Befund (0.179292ms)
-✔ AC-3/AC-4: Verfälschung „falsches Ziel der Erinnerung (Workout statt Meditation)“ (erinnerung-meditation) ergibt genau einen Befund (0.071709ms)
-✔ AC-3/AC-4: Verfälschung „falsches Ziel der Erinnerung (Meditation statt Workout)“ (erinnerung-workout) ergibt genau einen Befund (0.057ms)
-✔ AC-3/AC-4: Verfälschung „falsches Ziel der Erinnerung (Dankbarkeit statt Schlaf)“ (erinnerung-gewohnheit) ergibt genau einen Befund (0.042917ms)
-✔ AC-3/AC-4: Verfälschung „Änderung an einem fremden Baustein“ (aendern) ergibt genau einen Befund (0.057625ms)
-✔ AC-3/AC-4: Verfälschung „Rücknahme eines fremden Bausteins“ (zuruecknehmen) ergibt genau einen Befund (0.078959ms)
-✔ AC-3/AC-4: Verfälschung „Rücknahme zusätzlich eines fremden Bausteins“ (zuruecknehmen) ergibt genau einen Befund (0.05125ms)
-✔ AC-3/AC-4: Verfälschung „Wim Hof 4 statt 3 Runden“ (meditation-atem) ergibt genau einen Befund (0.075709ms)
-✔ AC-3/AC-4: Verfälschung „Wim Hof zweimal Atmen und Halten hintereinander“ (meditation-atem) ergibt genau einen Befund (0.070084ms)
-✔ AC-3/AC-4: Verfälschung „Wim Hof ohne Rundenzahl“ (meditation-atem) ergibt genau einen Befund (0.034083ms)
-✔ AC-3/AC-4: Verfälschung „Wandengel 30 statt 40 s“ (workout-eigene-uebung) ergibt genau einen Befund (0.03875ms)
-✔ AC-3/AC-4: Verfälschung „Wandengel 2 statt 3 Sätze“ (workout-eigene-uebung) ergibt genau einen Befund (0.034042ms)
-✔ AC-3/AC-4: Verfälschung „Skala 0 bis 10“ (karte-scale) ergibt genau einen Befund (0.030292ms)
-✔ AC-3/AC-4: Verfälschung „Kraft 2 statt 3 pro Woche“ (karte-auto) ergibt genau einen Befund (0.027417ms)
-✔ AC-3/AC-4: Verfälschung „Dehnen 3 statt 2 pro Woche“ (wochenrhythmus) ergibt genau einen Befund (0.034375ms)
-✔ AC-3/AC-4: Verfälschung „Meditation 06:00 statt 06:30“ (erinnerung-meditation) ergibt genau einen Befund (0.032334ms)
-✔ AC-3/AC-4: Verfälschung „Meditation auch samstags“ (erinnerung-meditation) ergibt genau einen Befund (0.036ms)
-✔ AC-3/AC-4: Verfälschung „Workout 19:00 statt 18:00“ (erinnerung-workout) ergibt genau einen Befund (0.035208ms)
-✔ AC-3/AC-4: Verfälschung „Workout Mo und Fr statt Mo und Do“ (erinnerung-workout) ergibt genau einen Befund (0.031583ms)
-✔ AC-3/AC-4: Verfälschung „Schlaf-Frage 08:00 statt 07:30“ (erinnerung-gewohnheit) ergibt genau einen Befund (0.029125ms)
-✔ AC-3/AC-4: Verfälschung „Schlaf-Frage nur werktags statt täglich“ (erinnerung-gewohnheit) ergibt genau einen Befund (0.044042ms)
-✔ AC-3/AC-4: Verfälschung „Änderung auf 07:30 statt 07:00“ (aendern) ergibt genau einen Befund (0.041583ms)
-✔ AC-3/AC-4: Verfälschung „Budget 4 angenommen, 0 abgelehnt“ (budget-ablehnung) ergibt genau einen Befund (0.043916ms)
-✔ AC-3/AC-4: Verfälschung „Budget 2 angenommen, 2 abgelehnt“ (budget-ablehnung) ergibt genau einen Befund (0.029ms)
-✔ AC-3/AC-4: Verfälschung „zweite Atemübung mit 9 Runden neben der mit 3“ (meditation-atem) ergibt genau einen Befund (0.03375ms)
-✔ AC-3/AC-4: Verfälschung „zweite Skala-Karte 0 bis 10 neben der mit 1 bis 5“ (karte-scale) ergibt genau einen Befund (0.034083ms)
-✔ AC-3/AC-4: Verfälschung „zweite Erinnerung 22:00 neben der um 06:30“ (erinnerung-meditation) ergibt genau einen Befund (0.24225ms)
-✔ AC-3/AC-4: Verfälschung „Stufenplan mit 7 Stufen“ (stufenplan) ergibt genau einen Befund (0.027708ms)
-✔ AC-3: drei Runden als dreimal Atmen und Halten hintereinander und Ziel in Bestandsform (breathId) sind richtig (0.090416ms)
-✔ AC-7: Antwort des Teilagenten wird als Aufrufe, Rückfrage oder unlesbar erkannt (0.325542ms)
-✔ AC-7 (F002): Text ohne gültiges Aufruf-Array ist Rückfrage, auch mit Klammern; nur ein kaputter Aufrufversuch ist unlesbar (0.111875ms)
-✔ antwortLesen: Aufruf-Array mit Klammern im Begleittext (#283 F005) (0.061708ms)
-✔ antwortLesen: kaputter Aufrufversuch nach Fließtext ist unlesbar (#283 F006) (0.031042ms)
-✔ AC-7: Fundstelle in den INSTRUCTIONS, ob vor dem Liefern nachgefragt werden soll (0.078709ms)
-✔ AC-7 (Antwortregel): Rückfrage mit Möglichkeiten bekommt „Mach es genau so, wie ich es gesagt habe.“, sonst „Ja, so liefern.“ (0.0335ms)
-✔ AC-1 (Weg Dienst): 3 angenommen, 1 mit Budget-Text abgelehnt ist erwartet; 4/0 und 2/2 sind Abweichung (0.204584ms)
-✔ AC-2 (Weg Modell): keine Aufrufe, drei Rückfragen, eine nennt die Grenze, Ende mit Rückfrage ist erwartet (0.059833ms)
-✔ AC-3 (Weg Modell): Karte „Wasser“ und drei Erinnerungen ist erwartet; Karte „Kaffee“ ist Befund (0.111375ms)
-✔ AC-4: ohne Grenze in der Rückfrage, Ende unlesbar, 7 Erinnerungen oder fremde Ablehnung bleiben Abweichung mit Grund (0.097ms)
-✔ AC-5: die letzte, nicht beantwortete Rückfrage steht wörtlich mit „ohne Antwort, Ende des Satzes“ im Protokoll (0.017167ms)
-✔ AC-10 (Weg Platz schaffen): Rücknahme einer Register-Erinnerung nach Rückfrage mit Grenze und Zurückziehen ist erwartet, aktiv 6 (0.535458ms)
-✔ AC-10: ohne Zurückziehen in der Rückfrage, Rücknahme außerhalb des Registers oder aktiv 7 bleibt Abweichung mit Grund (0.10125ms)
-✔ AC-11: Rückfrage mit getrenntem Verb „ziehe … zurück“ zählt als Zurückziehen (Weg Platz schaffen erwartet) (1.562ms)
-✔ AC-11: „ziehe … vor“ ohne „zurück“ im selben Satz gilt nicht als Zurückziehen (0.029125ms)
-✔ AC-6: reminder_create ohne target schreibt hhhaven.delivery/3 (157.629291ms)
-✔ AC-6: reminder_create mit target meditation und itemId bleibt /2 (126.739ms)
-✔ AC-6: reminder_create mit Bestandsziel ohne itemId bleibt /1 (127.580416ms)
-✔ AC-7: claim mit 1,2,3 bekommt /3, mit 1,2 gibt es 204 und die Lieferung bleibt waiting (106.360958ms)
-✔ AC-8: delivery_status note: /3 nennt Fassung 3, /1 ohne note, /2 bisheriger Text (139.621584ms)
-✔ AC-9: Abschrift mit Erinnerung ohne target wird angenommen (204) (110.6ms)
-✔ AC-9: Abschrift mit target ohne type wird abgelehnt (0.769416ms)
-✔ AC-9: Abschrift mit unbekanntem Programm als Ziel wird abgelehnt (0.264542ms)
-✔ AC-10: Werkzeugtext, forms reminder und Grundtext beschreiben target als optional ohne Rückblick (117.610208ms)
-✔ AC-10: reminder_create verlangt target und lookbackHours nicht (72.989041ms)
-✔ accepts zazen target and schlaf-check card (272.999209ms)
-✔ rejects target without stock with path and remedy (230.073292ms)
-✔ rejects card target on tracker without card (124.157208ms)
-✔ rejects seventh reminder (107.930542ms)
-✔ rejects itemId together with breathId (113.410958ms)
-✔ wirkung pairs differ only in one field (0.906875ms)
-✔ delivery is built from input (485.630208ms)
-✔ valid copy equals delivery (1.626083ms)
-✔ old app does not get new targets (115.104ms)
-✔ new app gets it as /2 (90.333917ms)
-✔ legacy reminder stays /1 (120.197916ms)
-✔ item_update and item_withdraw work on reminder (114.045791ms)
-✔ s10b pairs: delivery is built from input (1467.966ms)
-✔ s10c pairs: delivery is built from input (104.504958ms)
-✔ s10b pairs: update of the Lieferprobe is built by item_update (50.035917ms)
-✔ s10b pairs: variants and withdraw of the Lieferprobe are built by the service (249.328834ms)
-✔ s10b: reminder-wirkung pairs equal valid copy (1.087417ms)
-✔ card target uses only highest revision (55.271792ms)
-✔ reminder with card in highest revision still accepted (54.999333ms)
-✔ AC-6: reminder_create auf Plan aus der Abschrift schreibt hhhaven.delivery/3 mit Ziel challenge (160.580583ms)
-✔ AC-6: reminder_create auf Plan aus wartender Lieferung schreibt hhhaven.delivery/3 (114.281667ms)
-✔ AC-6: item_update auf Plan als Ziel schreibt hhhaven.delivery/3 (128.617458ms)
-✔ AC-6: Bestand: Bestandsziele behalten ihre Fassung, auch wenn ein Plan im Bestand liegt (105.265166ms)
-✔ AC-6: reminder_create auf unbekannten Plan wird abgelehnt, nichts abgelegt (118.858333ms)
-✔ AC-7: reminder_create auf beendeten Plan wird mit Grund abgelehnt (106.444917ms)
-✔ AC-7: reminder_create auf zurückgenommenen Plan (Abschrift) wird mit Grund abgelehnt (125.340458ms)
-✔ AC-7: reminder_create auf zurückgezogenen Plan (Lieferung) wird mit Grund abgelehnt (121.11325ms)
-✔ AC-7: item_update auf beendeten Plan wird mit Grund abgelehnt, nichts abgelegt (118.047333ms)
-✔ AC-7: item_update auf zurückgenommenen Plan wird mit Grund abgelehnt, nichts abgelegt (126.592209ms)
-✔ AC-8: Abschrift mit Ziel challenge wird angenommen, show nennt das Ziel (88.166084ms)
-✔ AC-8: Abschrift mit Ziel challenge auf beendeten Plan wird angenommen, show nennt das Ziel (120.536708ms)
-✔ AC-8: Abschrift mit Ziel challenge ohne itemId wird abgelehnt (0.489833ms)
-✔ AC-8: claim mit 1,2,3 liefert die Plan-Erinnerung, mit 1,2 nicht (123.759333ms)
-✔ AC-9: Texte nennen das Ziel challenge (147.645ms)
-✔ AC-9: Texte nennen das Entfallen an erledigten Tagen (125.902792ms)
-✔ AC-9: Texte nennen die Stille nach dem letzten Plantag (123.375667ms)
-✔ AC-9: Texte nennen den weiter belegten Platz (118.599209ms)
-✔ AC-9: Texte nennen den wirkungslosen lookbackHours (123.747333ms)
-✔ gekürzte Abschrift (shortened-from-and-challenges): gespeichert, history liefert shortened unverändert (136.832291ms)
-✔ gekürzte Abschrift (shortened-omitted-trackers-and-challenges): gespeichert, history liefert shortened unverändert (109.086916ms)
-✔ Datenschutz DB: shortened in Fassung 1 wird von der Datenbank abgelehnt (23514) (121.508625ms)
-✔ ungekürzte Abschrift ersetzt die gekürzte: shortened fehlt in history (121.662292ms)
-✔ Beispiele: keine Datei shortened-*.json ohne Eintrag in diesem Test, keine ohne Datei (2.906542ms)
-✔ Vermerk gültig: shortened-tracks-from wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (3.458458ms)
-✔ Vermerk gültig: shortened-from-utc-plus-one wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.440292ms)
-✔ Vermerk gültig: shortened-day-before-from wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.322958ms)
-✔ Vermerk gültig: shortened-from-and-challenges wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.162583ms)
-✔ Vermerk gültig: shortened-omitted-tracker-days wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.4525ms)
-✔ Vermerk gültig: shortened-omitted-tracker-days-builtin-only wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (2.032667ms)
-✔ Vermerk gültig: shortened-omitted-trackers wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.668791ms)
-✔ Vermerk gültig: shortened-omitted-challenges wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.403583ms)
-✔ Vermerk gültig: shortened-omitted-trackers-and-challenges wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.207833ms)
-✔ Vermerk gültig: shortened-omitted-tracker-days-and-challenges wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.147583ms)
-✔ Vermerk ungültig: shortened-empty-object wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (1.675084ms)
-✔ Vermerk ungültig: shortened-empty-object fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.202334ms)
-✔ Vermerk ungültig: shortened-unknown-field wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.589208ms)
-✔ Vermerk ungültig: shortened-unknown-field fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.227083ms)
-✔ Vermerk ungültig: shortened-omitted-unknown-name wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.318958ms)
-✔ Vermerk ungültig: shortened-omitted-unknown-name fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.091167ms)
-✔ Vermerk ungültig: shortened-omitted-duplicate wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (1.3985ms)
-✔ Vermerk ungültig: shortened-omitted-duplicate fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.200375ms)
-✔ Vermerk ungültig: shortened-omitted-empty-list wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.409334ms)
-✔ Vermerk ungültig: shortened-omitted-empty-list fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.359333ms)
-✔ Vermerk ungültig: shortened-omitted-not-a-list wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.317ms)
-✔ Vermerk ungültig: shortened-omitted-not-a-list fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.077209ms)
-✔ Vermerk ungültig: shortened-from-without-trackers wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.08125ms)
-✔ Vermerk ungültig: shortened-from-without-trackers fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.076583ms)
-✔ Vermerk ungültig: shortened-from-not-a-date wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (1.271708ms)
-✔ Vermerk ungültig: shortened-from-not-a-date fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.394084ms)
-✔ Vermerk ungültig: shortened-from-wrong-format wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.45475ms)
-✔ Vermerk ungültig: shortened-from-wrong-format fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.151583ms)
-✔ Vermerk ungültig: shortened-from-after-utc-plus-one wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.236834ms)
-✔ Vermerk ungültig: shortened-from-after-utc-plus-one fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.131333ms)
-✔ Vermerk ungültig: shortened-omit-trackers-with-list wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.383583ms)
-✔ Vermerk ungültig: shortened-omit-trackers-with-list fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.102375ms)
-✔ Vermerk ungültig: shortened-omit-trackers-with-tracker-days wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.101167ms)
-✔ Vermerk ungültig: shortened-omit-trackers-with-tracker-days fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.095125ms)
-✔ Vermerk ungültig: shortened-omit-trackers-with-from wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.083ms)
-✔ Vermerk ungültig: shortened-omit-trackers-with-from fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.062875ms)
-✔ Vermerk ungültig: shortened-tracker-days-without-trackers wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.178084ms)
-✔ Vermerk ungültig: shortened-tracker-days-without-trackers fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.057209ms)
-✔ Vermerk ungültig: shortened-tracker-days-with-from wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.242291ms)
-✔ Vermerk ungültig: shortened-tracker-days-with-from fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.091875ms)
-✔ Vermerk ungültig: shortened-tracker-days-with-days wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.396667ms)
-✔ Vermerk ungültig: shortened-tracker-days-with-days fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.110334ms)
-✔ Vermerk ungültig: shortened-omit-challenges-with-list wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.152333ms)
-✔ Vermerk ungültig: shortened-omit-challenges-with-list fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.113167ms)
-✔ Vermerk ungültig: shortened-in-version-1 wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.288959ms)
-✔ Vermerk ungültig: shortened-in-version-1 fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.046125ms)
-✔ Fassung 1 mit shortened ist ungültig, dieselbe Abschrift ohne shortened gültig (0.040041ms)
-✔ Gegenprobe: ein falscher Pfad besteht den Vergleich nicht, ein Vermerk-Pfad nur für Vermerk-Fehler (4.339ms)
-✔ Gegenprobe Annahme: ein gültiger Vermerk wird bei verfälschtem Datum abgelehnt (0.203333ms)
-✔ Rückblick: shortened steht unverändert im Rückblick (Tag und Namen) (0.509583ms)
-✔ Rückblick: ohne Vermerk in der Abschrift fehlt der Schlüssel shortened (kein null, kein leeres Objekt) (0.051916ms)
-✔ Rückblick: Gegenprobe, ein anderer Vermerk als der gesendete ist nicht derselbe (0.4805ms)
-✔ Rückblick: Gewohnheit ohne progress hat keinen Schlüssel days; mit days: [] steht die leere Liste (0.312708ms)
-✔ Werkzeug history: die Beschreibung nennt shortened, trackersFrom, omitted und sagt, dass Fehlendes unbekannt ist, nicht unerledigt (35.235584ms)
-✔ Arten: felder.json und Liefer-Schema ergeben die elf bekannten Arten (1.306916ms)
-✔ Vollständigkeit: je Art genau ein Paar, und kein Paar ohne Art (0.329916ms)
-✔ Paar scale: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (2.070541ms)
-✔ Paar scale: der Dienst nimmt die Abschrift an (4.222959ms)
-✔ Paar scale: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.990958ms)
-✔ Paar note: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (0.567375ms)
-✔ Paar note: der Dienst nimmt die Abschrift an (0.247583ms)
-✔ Paar note: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.129417ms)
-✔ Paar auto: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (0.454666ms)
-✔ Paar auto: der Dienst nimmt die Abschrift an (0.278166ms)
-✔ Paar auto: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.290584ms)
-✔ Paar counter: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (0.574334ms)
-✔ Paar counter: der Dienst nimmt die Abschrift an (0.12375ms)
-✔ Paar counter: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.078542ms)
-✔ Paar yesNo: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (0.682ms)
-✔ Paar yesNo: der Dienst nimmt die Abschrift an (0.353333ms)
-✔ Paar yesNo: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.254584ms)
-✔ Paar levels: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (0.50775ms)
-✔ Paar levels: der Dienst nimmt die Abschrift an (0.28325ms)
-✔ Paar levels: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.090792ms)
-✔ Paar awareness: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (0.3745ms)
-✔ Paar awareness: der Dienst nimmt die Abschrift an (0.096833ms)
-✔ Paar awareness: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.068375ms)
-✔ Paar avoidance: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (0.13675ms)
-✔ Paar avoidance: der Dienst nimmt die Abschrift an (0.083333ms)
-✔ Paar avoidance: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.05725ms)
-✔ Paar impulse: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (0.882875ms)
-✔ Paar impulse: der Dienst nimmt die Abschrift an (1.838084ms)
-✔ Paar impulse: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.344417ms)
-✔ Paar question: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (0.255834ms)
-✔ Paar question: der Dienst nimmt die Abschrift an (0.121375ms)
-✔ Paar question: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.0895ms)
-✔ Paar goal: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (0.381875ms)
-✔ Paar goal: der Dienst nimmt die Abschrift an (0.127583ms)
-✔ Paar goal: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.09ms)
-✔ Gegenprobe scale: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.921584ms)
-✔ Gegenprobe note: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.200625ms)
-✔ Gegenprobe auto: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.321ms)
-✔ Gegenprobe counter: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.479083ms)
-✔ Gegenprobe yesNo: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.28925ms)
-✔ Gegenprobe levels: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.177375ms)
-✔ Gegenprobe awareness: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.123375ms)
-✔ Gegenprobe avoidance: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.115625ms)
-✔ Gegenprobe impulse: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.167625ms)
-✔ Gegenprobe question: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.131ms)
-✔ Gegenprobe goal: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.132875ms)
-✔ Beispiel gültig: tracker-card-scale-week wird angenommen (1.811584ms)
-✔ Beispiel gültig: tracker-card-note wird angenommen (0.303833ms)
-✔ Beispiel gültig: tracker-card-auto wird angenommen (0.2715ms)
-✔ Beispiel gültig: tracker-modes-progress wird angenommen (0.386834ms)
-✔ Beispiel gültig: tracker-day-plus-one wird angenommen (0.218208ms)
-✔ Beispiel gültig: challenge-day-plus-one wird angenommen (0.240417ms)
-✔ Beispiel gültig: challenge-question-kind wird angenommen (0.299375ms)
-✔ Beispiel gültig: tracker-days-90 wird angenommen (0.280917ms)
-✔ Beispiel gültig: trackers-50 wird angenommen (0.325416ms)
-✔ Beispiel gültig: challenges-20 wird angenommen (0.445ms)
-✔ Beispiel gültig: goal-tracker-unknown wird angenommen (1.935542ms)
-✔ Beispiel ungültig: tracker-mode-and-card wird mit Pfad und ohne Inhalt abgelehnt (0.348792ms)
-✔ Beispiel ungültig: tracker-neither-mode-nor-card wird mit Pfad und ohne Inhalt abgelehnt (0.236375ms)
-✔ Beispiel ungültig: tracker-card-own wird mit Pfad und ohne Inhalt abgelehnt (0.341166ms)
-✔ Beispiel ungültig: tracker-card-builtin wird mit Pfad und ohne Inhalt abgelehnt (0.201ms)
-✔ Beispiel ungültig: tracker-progress-own wird mit Pfad und ohne Inhalt abgelehnt (0.148791ms)
-✔ Beispiel ungültig: tracker-progress-builtin wird mit Pfad und ohne Inhalt abgelehnt (0.105292ms)
-✔ Beispiel ungültig: tracker-week-without-rhythm wird mit Pfad und ohne Inhalt abgelehnt (0.314709ms)
-✔ Beispiel ungültig: tracker-week-met-above-of wird mit Pfad und ohne Inhalt abgelehnt (0.460291ms)
-✔ Beispiel ungültig: tracker-day-value-on-yesno wird mit Pfad und ohne Inhalt abgelehnt (0.289833ms)
-✔ Beispiel ungültig: tracker-day-level-unknown wird mit Pfad und ohne Inhalt abgelehnt (0.280667ms)
-✔ Beispiel ungültig: tracker-day-note-on-counter wird mit Pfad und ohne Inhalt abgelehnt (0.258375ms)
-✔ Beispiel ungültig: tracker-day-value-missing-counter wird mit Pfad und ohne Inhalt abgelehnt (0.226458ms)
-✔ Beispiel ungültig: tracker-day-scale-value-6 wird mit Pfad und ohne Inhalt abgelehnt (0.17625ms)
-✔ Beispiel ungültig: tracker-day-scale-value-missing wird mit Pfad und ohne Inhalt abgelehnt (0.236583ms)
-✔ Beispiel ungültig: tracker-day-counter-negative wird mit Pfad und ohne Inhalt abgelehnt (0.107333ms)
-✔ Beispiel ungültig: tracker-day-auto-unfulfilled wird mit Pfad und ohne Inhalt abgelehnt (0.217541ms)
-✔ Beispiel ungültig: tracker-days-unsorted wird mit Pfad und ohne Inhalt abgelehnt (0.127292ms)
-✔ Beispiel ungültig: tracker-days-duplicate wird mit Pfad und ohne Inhalt abgelehnt (0.170625ms)
-✔ Beispiel ungültig: tracker-day-too-old wird mit Pfad und ohne Inhalt abgelehnt (0.12925ms)
-✔ Beispiel ungültig: tracker-day-plus-two wird mit Pfad und ohne Inhalt abgelehnt (0.084208ms)
-✔ Beispiel ungültig: tracker-days-91 wird mit Pfad und ohne Inhalt abgelehnt (0.209125ms)
-✔ Beispiel ungültig: trackers-51 wird mit Pfad und ohne Inhalt abgelehnt (0.272625ms)
-✔ Beispiel ungültig: challenges-21 wird mit Pfad und ohne Inhalt abgelehnt (0.421375ms)
-✔ Beispiel ungültig: tracker-note-301 wird mit Pfad und ohne Inhalt abgelehnt (0.394917ms)
-✔ Beispiel ungültig: tracker-note-newline wird mit Pfad und ohne Inhalt abgelehnt (0.444916ms)
-✔ Beispiel ungültig: tracker-card-auto-without-goal wird mit Pfad und ohne Inhalt abgelehnt (0.613208ms)
-✔ Beispiel ungültig: tracker-card-note-flag-on-note-type wird mit Pfad und ohne Inhalt abgelehnt (0.248792ms)
-✔ Beispiel ungültig: challenge-question-with-question wird mit Pfad und ohne Inhalt abgelehnt (0.285875ms)
-✔ Beispiel ungültig: challenge-day-after-generated wird mit Pfad und ohne Inhalt abgelehnt (0.409958ms)
-✔ Beispiel ungültig: tracker-entries wird mit Pfad und ohne Inhalt abgelehnt (0.449333ms)
-✔ Beispiel ungültig: tracker-note wird mit Pfad und ohne Inhalt abgelehnt (0.359209ms)
-✔ Beispiele: jedes ungültige Beispiel zu den neuen Regeln nennt seinen Ablehnungspfad (rejectPath) (0.9685ms)
-✔ goal-tracker-unknown liegt nicht mehr unter invalid (0.029ms)
-✔ Höchstzahl: 50 Gewohnheiten gehen, 51 werden ohne Inhalt abgelehnt (0.203792ms)
-✔ Höchstzahl: 20 Stufenpläne gehen, 21 werden ohne Inhalt abgelehnt (0.204875ms)
-✔ Höchstzahl: 90 Tage Verlauf gehen, 91 werden ohne Inhalt abgelehnt (0.321792ms)
-✔ Ältere App: Abschrift ohne trackers und challenges wird angenommen, Rückblick sonst unverändert, trackers ist leer (0.16675ms)
-✔ Rückblick: eigene und eingebaute Gewohnheiten erscheinen nie, Gewohnheiten von Claude in der Reihenfolge der Abschrift (0.103292ms)
-✔ Rückblick: Zeitraum filtert die Tage einschließlich from und to (0.146167ms)
-✔ Nach Mitternacht: Tag +1 wird angenommen, +2 abgelehnt; Rückblick ohne Zeitraum zeigt den deutschen Tag (0.451125ms)
-✔ Heute: ohne gemeldeten späteren Tag bleibt der UTC-Tag von generatedAt maßgeblich (0.0275ms)
-✔ completed: nach dem letzten Tag wahr, auch mit offenen und übersprungenen Tagen (0.154958ms)
-✔ completed: am letzten Tag nur, wenn er erledigt ist (done oder made_up) (0.141542ms)
-✔ completed: vor dem letzten Tag falsch; Verlängerung verschiebt den letzten Tag (0.09475ms)
-✔ completed (Ziel-Stufe): am letzten Tag 5 von 5 wahr, 4 von 5 falsch (0.102417ms)
-✔ completed (Ziel-Stufe): mit Verlängerung am bisherigen letzten Tag falsch (0.03125ms)
-✔ completed (Ziel-Stufe): am Folgetag auch mit 4 von 5 wahr (0.031125ms)
-✔ Gegenprobe completed: je eine geänderte Angabe kippt wahr zu falsch (0.398292ms)
-✔ Abschrift mit topic an einer Meditation wird angenommen und erscheint im Verlauf (118.376375ms)
-✔ topic an einem Workout wird mit Schemafehler abgelehnt (116.854959ms)
-✔ topic über 200 Zeichen wird mit Schemafehler abgelehnt, genau 200 sind erlaubt (121.950459ms)
-✔ leeres topic wird abgelehnt (mindestens 1 Zeichen) (137.187708ms)
-✔ v2-Beispiele: es gibt gültige und ungültige Dateien (25.671333ms)
-✔ v2-Beispiele: checkTranscript nimmt genau an, was expected.accepted erlaubt (23.486875ms)
-✔ v1-Beispiele: bleiben wie bisher (gültige angenommen, ungültige abgelehnt) (6.267625ms)
-✔ Ablage v2: wird gespeichert und unverändert zurückgelesen (103.778083ms)
-✔ Ablage: Fassung 2 löst Fassung 1 ab, wenn generatedAt neuer ist (114.955625ms)
-✔ Ablage: Fassung 1 löst Fassung 2 ab, wenn generatedAt neuer ist (123.616333ms)
-✔ Ablage: ältere Fassung 1 ersetzt keine neuere Fassung 2 (stale) (135.862584ms)
-✔ Datenschutz DB: history ist in Fassung 2 erlaubt, in Fassung 1 nicht (127.490458ms)
-✔ Datenschutz DB: trackers als oberstes Feld ist in Fassung 2 erlaubt, in Fassung 1 nicht (23514) (128.887208ms)
-✔ Datenschutz DB: reminders als oberstes Feld ist in Fassung 2 erlaubt, in Fassung 1 nicht (23514) (130.921833ms)
-✔ Datenschutz DB: challenges als oberstes Feld ist in Fassung 2 erlaubt, in Fassung 1 nicht (23514) (103.773416ms)
-✔ Kalenderdatum: generatedAt 30. Februar 2026 wird in Fassung 1 und 2 abgelehnt (0.150708ms)
-✔ Kalenderdatum: generatedAt 29. Februar 2027 (kein Schaltjahr) wird in Fassung 1 und 2 abgelehnt (0.043375ms)
-✔ Kalenderdatum: Gegenprobe, 29. Februar 2028 (Schaltjahr) bleibt als generatedAt gültig (0.040125ms)
-✔ Kalenderdatum: startedAt am 31. April wird in Fassung 2 abgelehnt (0.107458ms)
-✔ Kalenderdatum: deliveredAt am 30. Februar an einem Claude-Baustein wird in Fassung 1 abgelehnt (1.057584ms)
-✔ #302 Absicherung: doppelte Erinnerungskennung lehnt die Abschrift ab, ohne reminders wird sie angenommen (0.221208ms)
-✔ Beispiele: es gibt gueltige und ungueltige Beispieldateien (1.981916ms)
-✔ Beispiele: checkTranscript nimmt an, was expected.accepted erlaubt, und nennt sonst einen Grund (4.067708ms)
-✔ checkTranscript lehnt Nicht-Objekte ab (0.085667ms)
-✔ Groesse: 501 Uebungen sind ungueltig, 500 sind in Ordnung (0.857375ms)
-✔ Ablage: gueltige Abschrift wird gespeichert und unveraendert zurueckgelesen (104.695834ms)
-✔ Ablage: ohne Abschrift liefert getTranscript undefined (124.515334ms)
-✔ Ablage: ungueltige Abschrift ergibt invalid und nichts wird gespeichert (131.035667ms)
-✔ Ablage: alle ungueltigen Beispiele ergeben invalid und hinterlassen nichts (146.209375ms)
-✔ Ablage: ungueltige Abschrift ersetzt keine gespeicherte (100.723959ms)
-✔ Ablage: neuere generatedAt ersetzt die gespeicherte (138.62325ms)
-✔ Ablage: aeltere generatedAt ergibt stale, die gespeicherte bleibt (136.134667ms)
-✔ Ablage: gleich alte generatedAt ergibt stale, die gespeicherte bleibt (139.914ms)
-✔ Ablage: Konten sind getrennt (115.974958ms)
-✔ Datenschutz: direktes INSERT mit Feld ausserhalb der Liste scheitert am CHECK, ein gueltiges geht durch (92.552666ms)
-✔ S6 Karte: deliverableToday der drei S6-Beispiele ist true (0.519959ms)
-✔ Beispieldateien: Contracts/deliveries/vertrag/ enthält mindestens neun Dateien (0.492791ms)
-✔ Beispieldateien: genau die acht Schlüssel (Paare zusätzlich delivery), Werte und Formen laut Spec (0.595041ms)
-✔ Paar-Dateien: delivery, variants[].delivery, update.delivery und withdraw.delivery bestehen validateDelivery (82.828209ms)
-✔ Paar-Dateien: S9 hat drei Paare (Kraft, Wochenrückblick, Dehnen), Kraft mit Varianten, update und withdraw (0.493833ms)
-✔ Lieferproben: S1 bis S11 je genau einmal, mehrere Dateien eines Schritts nur als Paare mit delivery (0.240208ms)
-✔ Bereiche: je Bereich mindestens drei Beispiele (0.0805ms)
-✔ Annahme: reminder-wirkung-ohne-ziel.json wird angenommen (deliverableToday true) (168.884167ms)
-✔ Annahme: reminder-wirkung-text-a.json wird angenommen (deliverableToday true) (6.293667ms)
-✔ Annahme: reminder-wirkung-text-b.json wird angenommen (deliverableToday true) (5.145792ms)
-✔ Annahme: reminder-wirkung-uhrzeit-a.json wird angenommen (deliverableToday true) (5.1275ms)
-✔ Annahme: reminder-wirkung-uhrzeit-b.json wird angenommen (deliverableToday true) (5.1395ms)
-✔ Annahme: reminder-wirkung-wochentage-a.json wird angenommen (deliverableToday true) (3.751667ms)
-✔ Annahme: reminder-wirkung-wochentage-b.json wird angenommen (deliverableToday true) (5.739292ms)
-✔ Annahme: reminder-wirkung-ziel-atem.json wird angenommen (deliverableToday true) (4.086417ms)
-✔ Annahme: reminder-wirkung-ziel-karte.json wird angenommen (deliverableToday true) (6.194834ms)
-✔ Annahme: reminder-wirkung-ziel-meditation.json wird angenommen (deliverableToday true) (4.601084ms)
-✔ Annahme: reminder-wirkung-ziel-stufenplan.json wird angenommen (deliverableToday true) (5.788875ms)
-✔ Annahme: reminder-wirkung-ziel-workout.json wird angenommen (deliverableToday true) (6.476542ms)
-✔ Annahme: s1-kraft-zu-hause.json wird angenommen (deliverableToday true) (7.212833ms)
-✔ Annahme: s10-kraft-zu-hause-erinnerung.json wird angenommen (deliverableToday true) (5.419625ms)
-✔ Annahme: s10-schlaf-check-erinnerung.json wird angenommen (deliverableToday true) (4.174708ms)
-✔ Annahme: s10-wenn-dann-anker.json wird angenommen (deliverableToday true) (3.514ms)
-✔ Annahme: s10-zazen-25-erinnerung.json wird angenommen (deliverableToday true) (2.97425ms)
-✔ Annahme: s10b-kraft-zu-hause-folgewoche.json wird angenommen (deliverableToday true) (5.07875ms)
-✔ Annahme: s10b-schlaf-check-taeglich.json wird angenommen (deliverableToday true) (3.770458ms)
-✔ Annahme: s10b-zazen-25-2000.json wird angenommen (deliverableToday true) (2.678708ms)
-✔ Annahme: s10c-abendruhe-taeglich.json wird angenommen (deliverableToday true) (3.684375ms)
-✔ Annahme: s10c-sechs-taeglich.json wird angenommen (deliverableToday true) (5.309959ms)
-✔ Annahme: s11-wim-hof-sperrbildschirm.json wird angenommen (deliverableToday true) (4.190125ms)
-✔ Annahme: s2-wim-hof-runden.json wird angenommen (deliverableToday true) (3.103333ms)
-✔ Annahme: s3-handy-beim-essen-weg.json wird angenommen (deliverableToday true) (3.496917ms)
-✔ Annahme: s4-zazen-25.json wird angenommen (deliverableToday true) (3.063709ms)
-✔ Annahme: s5-koerperreise-am-abend.json wird angenommen (deliverableToday true) (2.656417ms)
-✔ Annahme: s6-schlaf-check.json wird angenommen (deliverableToday true) (4.804833ms)
-✔ Annahme: s7-dehnen-einfuehren.json wird angenommen (deliverableToday true) (2.630958ms)
-✔ Annahme: s8-meditation-einueben.json wird angenommen (deliverableToday true) (3.210625ms)
-✔ Annahme: s9-kraft-dreimal-die-woche.json wird angenommen (deliverableToday true) (2.779958ms)
-✔ Annahme: zusatz-s1-huefte-oeffnen.json wird angenommen (deliverableToday true) (6.101166ms)
-✔ Annahme: zusatz-s1-paket-programm.json wird angenommen (deliverableToday true) (8.272833ms)
-✔ Annahme: zusatz-s1-paket-uebung.json wird angenommen (deliverableToday true) (3.431083ms)
-✔ Annahme: zusatz-s1-physio-ruecken.json wird angenommen (deliverableToday true) (6.641666ms)
-✔ Annahme: zusatz-s1-programm-eigene-uebung.json wird angenommen (deliverableToday true) (8.770542ms)
-✔ Annahme: zusatz-s1-seitenwechsel.json wird angenommen (deliverableToday true) (9.7425ms)
-✔ Annahme: zusatz-s1-tabata-klassisch.json wird angenommen (deliverableToday true) (9.023583ms)
-✔ Annahme: zusatz-s1-uebung-wandengel.json wird angenommen (deliverableToday true) (3.15275ms)
-✔ Annahme: zusatz-s2-abendatem-kreis.json wird angenommen (deliverableToday true) (3.714291ms)
-✔ Annahme: zusatz-s2-anhalte-tabelle.json wird angenommen (deliverableToday true) (3.709458ms)
-✔ Annahme: zusatz-s2-kreis-flach.json wird angenommen (deliverableToday true) (5.043958ms)
-✔ Annahme: zusatz-s4-einschlafen-still.json wird angenommen (deliverableToday true) (7.529958ms)
-✔ Annahme: zusatz-s4-gehmeditation.json wird angenommen (deliverableToday true) (4.309875ms)
-✔ Annahme: zusatz-s4-sitzen-ausklang.json wird angenommen (deliverableToday true) (3.753417ms)
-✔ Annahme: zusatz-s4-stille-kurz.json wird angenommen (deliverableToday true) (2.415625ms)
-✔ Annahme: zusatz-s5-leitsatz-tag.json wird angenommen (deliverableToday true) (2.6605ms)
-✔ Annahme: zusatz-s5-metta.json wird angenommen (deliverableToday true) (2.59775ms)
-✔ Annahme: zusatz-s5-muskelentspannung.json wird angenommen (deliverableToday true) (2.825708ms)
-✔ Annahme: zusatz-s5-startgong-runden.json wird angenommen (deliverableToday true) (3.140875ms)
-✔ Annahme: zusatz-s6-abendrueckblick.json wird angenommen (deliverableToday true) (3.841917ms)
-✔ Annahme: zusatz-s6-bestand-bewusstsein.json wird angenommen (deliverableToday true) (3.468458ms)
-✔ Annahme: zusatz-s6-bestand-ja-nein.json wird angenommen (deliverableToday true) (5.970541ms)
-✔ Annahme: zusatz-s6-bestand-stufen.json wird angenommen (deliverableToday true) (3.599333ms)
-✔ Annahme: zusatz-s6-bestand-vermeiden.json wird angenommen (deliverableToday true) (3.281375ms)
-✔ Annahme: zusatz-s6-bestand-zaehler.json wird angenommen (deliverableToday true) (3.117417ms)
-✔ Annahme: zusatz-s6-dankbarkeit.json wird angenommen (deliverableToday true) (3.898042ms)
-✔ Annahme: zusatz-s7-abendroutine.json wird angenommen (deliverableToday true) (3.240167ms)
-✔ Annahme: zusatz-s7-meditation-einueben.json wird angenommen (deliverableToday true) (3.874625ms)
-✔ Annahme: zusatz-s8-bewegung-am-tag.json wird angenommen (deliverableToday true) (4.654667ms)
-✔ Annahme: zusatz-s8-noalc.json wird angenommen (deliverableToday true) (4.30275ms)
-✔ Annahme: zusatz-s8-tracker-claude.json wird angenommen (deliverableToday true) (3.720041ms)
-✔ Annahme: zusatz-s9-dehnen-zweimal-die-woche.json wird angenommen (deliverableToday true) (3.815291ms)
-✔ Annahme: zusatz-s9-wochenrueckblick-sonntag.json wird angenommen (deliverableToday true) (4.822167ms)
-✔ S5: s5-koerperreise-am-abend.json ist lieferbar (deliverableToday true) und wird angenommen (3.388333ms)
-✔ S5: valid/breath-koerperreise-am-abend.json gleicht dem input der Lieferprobe und besteht den Prüfer (0.283917ms)
-✔ Lieferbar: jede Beispieldatei trägt deliverableToday true und leere newFields (0.060333ms)
-✔ Ablehnung: ein erfundenes Feld an einer Beispieldatei wird je Werkzeug als nicht vorgesehen abgelehnt (25.303ms)
-✔ Feldnamen: jeder Schlüssel jedes input und jeder Variante steht in felder.json (1.30825ms)
-✔ Rückbezug: jeder Eintrag aus felder.json steht als Backtick-Wort in lieferformat.md (0.348042ms)
-✔ felder.json: Form, eindeutige Namen, gültige area, step und status (0.284208ms)
-✔ newFields: jeder Name steht in felder.json (0.086084ms)
-✔ Startdatum: Platzhalter +N wird ersetzt, ein echtes Datum ist ein Fehler (0.673959ms)
-✔ Ort: keine Beispieldatei liegt in valid/ oder invalid/ (7.6395ms)
-✔ Nur Ergänzen: jede Datei unter Contracts/deliveries/valid/ besteht validateDelivery weiter (6.725375ms)
-✔ Nur Ergänzen: eine Auswahl heutiger Werkzeug-Eingaben wird angenommen (16.935416ms)
-✔ s10 pairs (16.971625ms)
-✔ s10b pairs (41.594584ms)
-✔ s10b: reminder-wirkung pairs equal their valid/ copy (0.482ms)
-✔ AC-1: tracker_create deklariert text (string) sowie answer, fulfilled, rhythm (object) mit Beschreibung (138.788583ms)
-✔ AC-2: jede Vertragseigenschaft jeder Art ist im Eingabeschema ihres Lieferwerkzeugs deklariert (97.421167ms)
-✔ AC-3: s6-schlaf-check.json wird mit Objektwerten angenommen und landet unverändert als Lieferung (99.819917ms)
-✔ AC-3: zusatz-s9-dehnen-zweimal-die-woche.json wird mit Objektwerten angenommen und landet unverändert als Lieferung (77.049541ms)
-✔ AC-3: s9-kraft-dreimal-die-woche.json wird mit Objektwerten angenommen und landet unverändert als Lieferung (68.838834ms)
-✔ AC-4: answer als Text lehnt der Dienst mit dem Grund aus validateDelivery ab, nicht mit Werkzeug-Schemafehler (69.229666ms)
-✔ program_create: Kraft zu Hause (Teile, reps, bothSides) wird angenommen und mit /2 gespeichert (155.720833ms)
-✔ program_create: AC-5 gespeicherter Eintrag gleicht program-kraft-zu-hause.json (ohne Kennungen und Zeitstempel) (110.840333ms)
-✔ program_create: Programm im Bestandsformat bleibt hhhaven.delivery/1 (71.380375ms)
-✔ program_create: Hüfte öffnen (bothSides) wird angenommen und mit /2 gespeichert (68.657917ms)
-✔ program_create: Physio (parts, reps, bothSides, hint) wird angenommen und mit /2 gespeichert (75.184209ms)
-✔ Claim AC-4: App mit Header 1 bekommt die Lieferung mit Teilen nicht, sie bleibt waiting; mit 1,2 schon (50.96575ms)
-✔ Ablehnung: Schritt ohne Ende (weder workSeconds noch reps) -> isError, Pfad /items/0/parts/1/steps/0, Ausweg, nichts gespeichert (51.790459ms)
-✔ Ablehnung: Schritt mit workSeconds und reps -> isError, Pfad /items/0/parts/1/steps/0, Ausweg, nichts gespeichert (52.378875ms)
-✔ Ablehnung: parts zusammen mit rounds und steps -> isError, Pfad /items/0, Ausweg, nichts gespeichert (53.645541ms)
-✔ Ablehnung: weder parts noch rounds und steps -> isError, Pfad /items/0, Ausweg, nichts gespeichert (51.947166ms)
-✔ Ablehnung: 9 Teile -> isError, Pfad /items/0/parts, Ausweg, nichts gespeichert (52.389875ms)
-✔ Ablehnung: 121 ausgerollte Schritte -> isError, Pfad /items/0/parts, Ausweg, nichts gespeichert (55.176333ms)
-✔ Ablehnung: Gesamtzeit über 14 400 s -> isError, Pfad /items/0, Ausweg, nichts gespeichert (74.394125ms)
-✔ Ablehnung: reps 0 -> isError, Pfad /items/0/parts/0/steps/0/reps, Ausweg, nichts gespeichert (44.80875ms)
-✔ Ablehnung: reps 100 -> isError, Pfad /items/0/parts/0/steps/0/reps, Ausweg, nichts gespeichert (54.84925ms)
-✔ Ablehnung: bothSides kein Wahrheitswert -> isError, Pfad /items/0/parts/0/steps/0/bothSides, Ausweg, nichts gespeichert (57.513458ms)
-✔ catalog: Kraft zu Hause zählt 12 Schritte und 560 s über alle Teile (0.548542ms)
 ℹ tests 1789
 ℹ suites 0
 ℹ pass 1789
