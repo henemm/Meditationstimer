@@ -170,23 +170,16 @@ final class BackgroundMeditationUITests: XCTestCase {
         }
         meditationTab.tap()
 
-        // Atem-Vorgabe "Box Breathing": Titel der Zeile suchen (ggf. nach unten scrollen),
-        // dann den "Start"-Knopf (play.fill) tippen, der in derselben Zeile liegt.
-        let title = app.staticTexts["Box Breathing"].firstMatch
+        // Atem-Vorgabe "Box Breathing": Start-Knopf über seine Kennung (nie über sichtbaren Text),
+        // ggf. nach unten scrollen.
+        let startButton = app.buttons["atem.row.Box Breathing.start"].firstMatch
         var tries = 0
-        while !(title.exists && title.isHittable) && tries < 6 {
+        while !(startButton.exists && startButton.isHittable) && tries < 6 {
             app.scrollViews.firstMatch.swipeUp()
             tries += 1
         }
-        guard title.exists && title.isHittable else {
-            XCTFail("Kein Atem-Preset gefunden: Zeile 'Box Breathing' nicht sichtbar")
-            return false
-        }
-        let rowY = title.frame.midY
-        let starts = app.buttons.matching(NSPredicate(format: "label == 'Start'")).allElementsBoundByIndex
-            .filter { $0.isHittable && abs($0.frame.midY - rowY) < 60 }
-        guard let startButton = starts.first else {
-            XCTFail("Start-Knopf der Zeile 'Box Breathing' nicht gefunden")
+        guard startButton.exists && startButton.isHittable else {
+            XCTFail("Kein Atem-Preset gefunden: Kennung 'atem.row.Box Breathing.start' nicht sichtbar")
             return false
         }
         startButton.tap()
@@ -394,10 +387,9 @@ final class BackgroundMeditationUITests: XCTestCase {
 
     /// Verhalten: Atemübung läuft nach Hintergrund → Vordergrund weiter
     func test_breathingExercise_backgroundForeground_sessionStillRunning() throws {
-        let sessionStarted = startBreathingExercise()
-        guard sessionStarted else {
-            throw XCTSkip("Atemübung konnte nicht gestartet werden")
-        }
+        // startBreathingExercise() meldet das Scheitern selbst per XCTFail; hier nur aussteigen
+        // (nicht zusätzlich überspringen: der Test wäre sonst rot und übersprungen zugleich, #32).
+        guard startBreathingExercise() else { return }
 
         backgroundForegroundCycle()
 
