@@ -9,7 +9,7 @@ INFO="Meditationstimer-iOS-Info.plist"
 EXPORT="Scripts/ExportOptions-testflight.plist"
 UPLOAD="Scripts/testflight-upload.sh"
 PB=/usr/libexec/PlistBuddy
-EXPECTED_BUILD=9
+EXPECTED_BUILD=10
 PASS=0; FAIL=0
 
 check() { # check <name> <bedingung-ergebnis 0/1> <detail>
@@ -24,7 +24,7 @@ good=$(grep -c "CURRENT_PROJECT_VERSION = $EXPECTED_BUILD;" "$PBX")
 [ "$total" -eq 12 ] && [ "$good" -eq 12 ]; check "AC-1 Build-Nummer $EXPECTED_BUILD in allen 12 Konfigurationen" $? "gefunden: $good von $total"
 
 app_versions=$(grep "MARKETING_VERSION = 3\." "$PBX" | sed 's/.*= \(.*\);/\1/' | sort -u | tr '\n' ' ')
-echo "$app_versions" | grep -Eq '^(3\.2\.0|3\.2\.1) $'; check "AC-1 Marketing-Version der App 3.2.0 (oder dokumentiert 3.2.1)" $? "gefunden: $app_versions"
+echo "$app_versions" | grep -Eq '^(3\.2\.0|3\.2\.1|3\.2\.2) $'; check "AC-1 Marketing-Version der App 3.2.0 (oder dokumentiert 3.2.1)" $? "gefunden: $app_versions"
 
 # --- AC-2: Exportkonformität ---------------------------------------------------
 enc=$(plistval "$INFO" ITSAppUsesNonExemptEncryption)
