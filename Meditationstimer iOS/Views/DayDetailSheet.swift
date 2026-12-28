@@ -18,6 +18,7 @@ struct DayDetailSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var sessions: [ActivitySession] = []
+    @State private var diary: [SessionDiaryEntry] = []   // #191: Thema der Meditation
     @State private var noAlcLevel: TrackerLevel? = nil
     @State private var isLoading = false
     @State private var errorMessage: String?
@@ -116,7 +117,7 @@ struct DayDetailSheet: View {
                                 .padding()
                         } else {
                             ForEach(sessions) { session in
-                                SessionRow(session: session)
+                                SessionRow(session: session, topic: topic(for: session))
                             }
                         }
                     }
@@ -189,8 +190,15 @@ struct DayDetailSheet: View {
         }
     }
 
+    /// #191: Thema aus dem Tagebuch, zugeordnet ueber den Start (Health-Start = Tagebuch-Start, hoechstens 2 s Abweichung).
+    private func topic(for session: ActivitySession) -> String? {
+        guard case .mindfulness = session.type else { return nil }
+        return diary.first { $0.kind == .meditation && abs($0.startedAt.timeIntervalSince(session.startDate)) <= 2 }?.note
+    }
+
     private func loadSessions() {
         isLoading = true
+        diary = SessionDiary().entries()
         errorMessage = nil
         Task {
             do {
@@ -334,6 +342,7 @@ struct DayDetailSheet: View {
 // MARK: - SessionRow
 struct SessionRow: View {
     let session: ActivitySession
+    var topic: String? = nil   // #191: Thema einer Meditation als zweite Zeile
 
     var body: some View {
         HStack(spacing: 12) {
@@ -376,6 +385,12 @@ struct SessionRow: View {
                         }
                     }
                 }
+                if let topic {
+                    Text(topic)
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                        .accessibilityIdentifier("dayDetail.meditationTopic")
+                }
             }
 
             Spacer()
@@ -383,6 +398,13 @@ struct SessionRow: View {
         .padding()
         .background(Color(.systemGray6))
         .cornerRadius(8)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier(rowIdentifier)
+    }
+
+    private var rowIdentifier: String {
+        if case .mindfulness = session.type { return "dayDetail.sessionRow.meditation" }
+        return ""
     }
 
     private var iconName: String {

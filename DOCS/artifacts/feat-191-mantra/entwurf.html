@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satz und Thema zur Meditation</title>
+<meta name="claude:search" content="Entwurfsseite für eine Meditations-App: heutige Bildschirme neben zwei Varianten, wie ein selbst geschriebener Satz oder ein Mantra während der ganzen Meditation sichtbar bleibt und wie man danach ein Thema festhält. Telefonansichten in hellen App-Farben mit blauem Ring, kurze und lange Sätze im Vergleich.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--page:light-dark(#ECECF1,#121216);--ink:light-dark(#1B1B22,#ECECF2);--muted:light-dark(#5D5D6B,#A0A0AE);--rule:light-dark(#D4D4DD,#2C2C34);
+--sys:light-dark(#FFFFFF,#000);--card:light-dark(#F7F7F9,#1C1C1E);--fill:light-dark(#E5E5EA,#2C2C2E);--text:light-dark(#000,#FFF);--sec:light-dark(#8A8A8E,#98989F);
+--track:light-dark(#E6E6EA,#2A2A2E);--blue:light-dark(#007AFF,#0A84FF);--red:light-dark(#FF3B30,#FF453A);--orange:light-dark(#FF9500,#FF9F0A);--sheet:light-dark(#F2F2F7,#1C1C1E);
+--display:"Space Grotesk",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--ios:-apple-system,"SF Pro Text",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:32px 16px 64px;display:grid;gap:40px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.1}
+h1{font-size:clamp(30px,4vw,44px)}h2{font-size:1.4rem}h3{font-size:1.05rem}
+p{margin:0;max-width:72ch}
+header{display:grid;gap:14px}
+.lead{color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:10px}
+.facts span{background:var(--sys);border:1px solid var(--rule);border-radius:999px;padding:4px 12px;font-size:14px}
+section{display:grid;gap:16px;border-top:1px solid var(--rule);padding-top:24px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;align-items:start}
+.col{display:grid;gap:8px;align-content:start;justify-items:center}
+.lab{font-size:14px;color:var(--muted);justify-self:stretch;text-align:center}
+.lab b{color:var(--ink)}
+.tag{display:inline-block;font-family:var(--display);font-weight:600;font-size:13px;border-radius:6px;padding:1px 8px;background:var(--ink);color:var(--page)}
+.tag.rec{background:var(--blue);color:#fff}
+.note{font-size:14px;color:var(--muted)}
+.shot{width:100%;max-width:250px;border-radius:26px;border:1px solid var(--rule);display:block}
+.phone{background:var(--sys);color:var(--text);font-family:var(--ios);border-radius:26px;border:1px solid var(--rule);aspect-ratio:360/783;width:100%;max-width:250px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;position:relative}
+.phone.top{justify-content:flex-start;padding-top:30px}
+.ring{position:relative;width:170px;height:170px;flex:none}
+.ring.s{width:140px;height:140px}
+.ring svg{width:100%;height:100%;display:block}
+.ring i{position:absolute;inset:0;display:grid;place-items:center;font-size:40px;font-style:normal}
+.end{background:var(--red);color:#fff;border-radius:999px;padding:8px 22px;font-weight:500;font-size:15px}
+.ttl{font-weight:600;font-size:16px;letter-spacing:.03em;text-transform:uppercase}
+.phase{font-size:12px;color:var(--sec);letter-spacing:.02em}
+.say{text-align:center;color:var(--sec);font-style:italic;max-width:220px}
+.say.k{font-size:26px;line-height:1.15;font-weight:500;color:var(--text);font-style:normal}
+.say.m{font-size:17px;line-height:1.3}
+.say.l{font-size:13px;line-height:1.35}
+.under{text-align:center;color:var(--text);max-width:220px}
+.under.k{font-size:24px;font-weight:500}
+.under.m{font-size:16px;line-height:1.3}
+.under.l{font-size:12.5px;line-height:1.35}
+.new{outline:2px dashed var(--orange);outline-offset:4px;border-radius:12px}
+.cardui{background:var(--card);border-radius:18px;padding:12px;width:100%;display:grid;gap:8px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.hdr{font-weight:600;font-size:15px;color:var(--sec);align-self:flex-start}
+.prow{display:grid;grid-template-columns:1fr 1fr;align-items:center;font-size:26px;text-align:center}
+.prow small{display:block;font-size:10px;color:var(--sec)}
+.wheel{display:grid;justify-items:center;font-size:11px;color:var(--sec);line-height:1.4}
+.wheel b{font-weight:400;font-size:15px;color:var(--text);background:var(--fill);border-radius:9px;width:100%;text-align:center}
+.menu{display:flex;justify-content:space-between;font-size:13px}.menu em{font-style:normal;color:var(--sec)}
+.field{font-size:12.5px;line-height:1.35;color:var(--sec);font-style:italic;padding:4px 2px}
+.field.hint{font-style:normal;color:var(--blue)}
+.play{width:48px;height:48px;border-radius:50%;background:var(--blue);display:grid;place-items:center;justify-self:center}
+.play::after{content:"";border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.28)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--sheet);border-radius:22px 22px 0 0;padding:10px 14px 20px;display:grid;gap:10px;justify-items:center}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--rule)}
+.sheet .q{font-weight:600;font-size:15px;text-align:center}
+.sheet .sub{font-size:12px;color:var(--sec);text-align:center}
+.tf{width:100%;background:var(--sys);border:1px solid var(--rule);border-radius:9px;padding:7px 9px;font-size:13px;color:var(--sec)}
+.tf.on{color:var(--text)}
+.tf.on::after{content:"";display:inline-block;width:2px;height:14px;background:var(--blue);vertical-align:-2px;margin-left:1px}
+.save{width:100%;background:var(--blue);color:#fff;border-radius:11px;padding:9px;text-align:center;font-weight:500;font-size:14px}
+.skip{font-size:13px;color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chips span{background:var(--fill);border-radius:999px;padding:4px 10px;font-size:12px}
+.chips span.sel{background:var(--orange);color:#fff}
+.day{width:100%;display:grid;gap:8px;text-align:left}
+.day .h{font-weight:600;font-size:14px;color:#9450BA}
+.srow{background:var(--fill);border-radius:8px;padding:9px 10px;display:grid;grid-template-columns:24px 1fr;gap:8px;font-size:13px}
+.srow small{display:block;font-size:11px;color:var(--sec)}
+.srow em{display:block;font-size:11.5px;color:var(--sec)}
+.texts{display:grid;gap:6px;margin:0;padding-left:20px}
+.decide{background:var(--sys);border:1px solid var(--rule);border-radius:16px;padding:18px;display:grid;gap:10px}
+.mini{font-size:13px;color:var(--muted);text-align:center;max-width:250px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Satz oder Mantra während der Meditation, Thema danach</h1>
+  <p class="lead">Issue #191 im Epic #387. Heute gibt es den Satz schon (seit #168), aber er steht nur in der ersten Phase, höchstens drei Zeilen, und im Ausklang verschwindet er. Ein Thema nach der Meditation gibt es gar nicht. Links jeweils die App heute (Bilder aus dem Simulator), daneben der Entwurf. Neues ist orange gestrichelt umrandet.</p>
+  <div class="facts"><span>Satz bleibt die ganze Meditation stehen</span><span>ein Wort bis etwa sechs Zeilen (300 Zeichen)</span><span>Thema danach, frei überspringbar</span><span>gilt für die offene Meditation</span></div>
+</header>
+
+<section>
+  <h2>1 · Vor dem Start: Satz eingeben</h2>
+  <p class="lead">Ort und Bedienung bleiben wie heute: Antippen, schreiben, „Fertig“. Neu sind der Hinweistext und die Länge: Das Feld wächst bis sechs Zeilen mit, statt nach drei Zeilen zu scrollen. Gleich für beide Varianten.</p>
+  <div class="row">
+    <div class="col"><div class="lab"><b>Heute</b> · Satz eingetragen</div><img class="shot" src="img/heute-1.png" alt="Karte Offene Meditation heute mit dem Satz Spüre den Atem"></div>
+    <div class="col"><div class="lab"><b>Entwurf</b> · noch leer</div>
+      <div class="phone top">
+        <div class="hdr">Offene Meditation</div>
+        <div class="cardui">
+          <div class="prow"><div>🧘<small>Dauer</small></div><div class="wheel">9<b>10</b>11</div></div>
+          <div class="prow"><div>🪷<small>Ausklang</small></div><div class="wheel">4<b>5</b>6</div></div>
+          <div class="menu"><span>🔔 Glocke</span><em>Aus</em></div>
+          <div class="field hint new">✎ Satz oder Mantra hinzufügen</div>
+          <div class="play"></div>
+        </div>
+      </div></div>
+    <div class="col"><div class="lab"><b>Entwurf</b> · langer Satz</div>
+      <div class="phone top">
+        <div class="hdr">Offene Meditation</div>
+        <div class="cardui">
+          <div class="prow"><div>🧘<small>Dauer</small></div><div class="wheel">9<b>10</b>11</div></div>
+          <div class="prow"><div>🪷<small>Ausklang</small></div><div class="wheel">4<b>5</b>6</div></div>
+          <div class="menu"><span>🔔 Glocke</span><em>Aus</em></div>
+          <div class="field new">Ich lasse den Tag hinter mir. Was heute schwer war, darf jetzt ruhen. Ich bin hier, mit diesem Atem, in diesem Moment, und mehr muss gerade nicht sein.</div>
+          <div class="play"></div>
+        </div>
+      </div></div>
+  </div>
+</section>
+
+<section>
+  <h2>2 · Während der Meditation: der Satz bleibt</h2>
+  <p class="lead">Heute steht der Satz klein und kursiv über dem Ring und wird im Ausklang durch das Wort „AUSKLANG“ ersetzt.</p>
+  <div class="row">
+    <div class="col"><div class="lab"><b>Heute</b> · Meditation</div><img class="shot" src="img/heute-2.png" alt="Laufende Meditation heute, kleiner Satz über dem Ring"></div>
+    <div class="col"><div class="lab"><b>Heute</b> · Ausklang</div><img class="shot" src="img/heute-3.png" alt="Ausklang heute, Satz ist weg, statt dessen AUSKLANG"></div>
+  </div>
+
+  <h3><span class="tag rec">A</span> Empfehlung: Satz über dem Ring, Größe passt sich der Länge an</h3>
+  <p class="note">Der Satz steht dort, wo er heute schon steht, aber in beiden Phasen. Ein Wort oder ein kurzes Mantra steht groß und ruhig, ein mittlerer Satz in normaler Größe, ein langer klein bis sechs Zeilen; nichts wird abgeschnitten. Im Ausklang kommt darunter klein „Ausklang“, damit man die Phase weiter erkennt.</p>
+  <div class="row">
+    <div class="col"><div class="lab">kurz · „Om“</div>
+      <div class="phone"><div class="say k new">Om</div>
+        <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--track)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="70" transform="rotate(-90 50 50)"/></svg><i>🧘</i></div>
+        <div class="end">Beenden</div></div></div>
+    <div class="col"><div class="lab">lang · 160 Zeichen</div>
+      <div class="phone"><div class="say l new">Ich lasse den Tag hinter mir. Was heute schwer war, darf jetzt ruhen. Ich bin hier, mit diesem Atem, in diesem Moment, und mehr muss gerade nicht sein.</div>
+        <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--track)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="120" transform="rotate(-90 50 50)"/></svg><i>🧘</i></div>
+        <div class="end">Beenden</div></div></div>
+    <div class="col"><div class="lab">Ausklang · mittlerer Satz</div>
+      <div class="phone"><div class="new" style="display:grid;gap:6px;justify-items:center"><div class="say m">Ich bin hier. Ich atme.</div><div class="phase">Ausklang</div></div>
+        <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--track)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="40" transform="rotate(-90 50 50)"/></svg><i>🪷</i></div>
+        <div class="end">Beenden</div></div></div>
+  </div>
+
+  <h3><span class="tag">B</span> Alternative: Satz unter dem Ring, Phase als Titel oben</h3>
+  <p class="note">So wie die Sätze in den Meditationen, die Claude liefert (Satz je Abschnitt): oben bleibt „MEDITATION“ bzw. „AUSKLANG“, der Satz steht aufrecht unter dem Ring. Bei langem Satz wird der Ring kleiner, damit „Beenden“ sichtbar bleibt. Einheitlicher mit gelieferten Meditationen, aber der eigene Satz rückt nach unten.</p>
+  <div class="row">
+    <div class="col"><div class="lab">kurz · „Om“</div>
+      <div class="phone"><div class="ttl">Meditation</div>
+        <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--track)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="70" transform="rotate(-90 50 50)"/></svg><i>🧘</i></div>
+        <div class="under k new">Om</div><div class="end">Beenden</div></div></div>
+    <div class="col"><div class="lab">lang · 160 Zeichen</div>
+      <div class="phone"><div class="ttl">Meditation</div>
+        <div class="ring s"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--track)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="120" transform="rotate(-90 50 50)"/></svg><i>🧘</i></div>
+        <div class="under l new">Ich lasse den Tag hinter mir. Was heute schwer war, darf jetzt ruhen. Ich bin hier, mit diesem Atem, in diesem Moment, und mehr muss gerade nicht sein.</div><div class="end">Beenden</div></div></div>
+    <div class="col"><div class="lab">Ausklang · mittlerer Satz</div>
+      <div class="phone"><div class="ttl">Ausklang</div>
+        <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--track)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="40" transform="rotate(-90 50 50)"/></svg><i>🪷</i></div>
+        <div class="under m new">Ich bin hier. Ich atme.</div><div class="end">Beenden</div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>3 · Nach der Meditation: ein Thema festhalten</h2>
+  <p class="lead">Heute endet die Meditation mit dem Gong und die Karte erscheint wieder, ohne Frage. Neu: Nach dem Gong (auch nach „Beenden“, wenn mehr als ein paar Sekunden gelaufen sind) kommt ein kleines Blatt. Wer nichts schreiben will, tippt „Überspringen“ oder wischt es weg; nichts wird verlangt. So wie die Rückmeldung nach einem Workout.</p>
+  <div class="row">
+    <div class="col"><div class="lab"><b>Heute</b> · nach dem Ende</div><img class="shot" src="img/heute-4.png" alt="Nach dem Ende heute wieder die Karte, keine Frage"></div>
+    <div class="col"><div class="lab"><span class="tag rec">A</span> Empfehlung: freies Feld</div>
+      <div class="phone"><div class="dim"></div>
+        <div class="sheet new"><div class="grab"></div><div class="q">Welches Thema hatte diese Meditation?</div>
+          <div class="tf on">Dankbarkeit</div>
+          <div class="save">Speichern</div><div class="skip">Überspringen</div></div></div>
+      <div class="mini">Leeres Feld zeigt „Ein Wort oder ein Satz (optional)“.</div></div>
+    <div class="col"><div class="lab"><span class="tag">B</span> Alternative: frühere Themen zum Antippen</div>
+      <div class="phone"><div class="dim"></div>
+        <div class="sheet new"><div class="grab"></div><div class="q">Welches Thema hatte diese Meditation?</div>
+          <div class="chips"><span class="sel">Dankbarkeit</span><span>Loslassen</span><span>Körper</span><span>Arbeit</span></div>
+          <div class="tf">Ein Wort oder ein Satz (optional)</div>
+          <div class="save">Speichern</div><div class="skip">Überspringen</div></div></div>
+      <div class="mini">Die letzten vier verschiedenen Themen; Antippen übernimmt, Tippen ins Feld schreibt ein neues.</div></div>
+  </div>
+
+  <h3>Wo das Thema danach steht (beide Varianten)</h3>
+  <p class="note">Im Kalender in der Tagesansicht unter der jeweiligen Meditation, und im Rückblick, den Claude liest, so wie heute die Notiz nach einem Workout.</p>
+  <div class="row">
+    <div class="col"><div class="lab">Tagesansicht im Kalender</div>
+      <div class="phone top"><div class="day"><div class="h">Einzelne Sessions</div>
+        <div class="srow"><span style="color:var(--blue)">🍃</span><div>Meditation<small>07:10 • 15 Min</small><em class="new">„Dankbarkeit“</em></div></div>
+        <div class="srow"><span style="color:#AF52DE">🔥</span><div>Workout<small>18:30 • 25 Min</small></div></div></div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Was zu entscheiden ist</h2>
+  <div class="decide">
+    <p><b>Satz während der Meditation:</b> <span class="tag rec">A</span> über dem Ring mit mitwachsender Größe (Empfehlung: der eigene Satz bleibt das Erste, was man sieht, und ein einzelnes Mantra wirkt groß) oder <span class="tag">B</span> unter dem Ring wie bei gelieferten Meditationen.</p>
+    <p><b>Thema danach:</b> <span class="tag rec">A</span> freies Feld (Empfehlung: am einfachsten, nichts zu verwalten) oder <span class="tag">B</span> zusätzlich frühere Themen zum Antippen.</p>
+    <p class="note">Neue Texte in der App: „Satz oder Mantra hinzufügen“ (ersetzt „Einstiegstext hinzufügen“), „Ausklang“ als kleine Zeile (nur A), „Welches Thema hatte diese Meditation?“, „Ein Wort oder ein Satz (optional)“, „Speichern“, „Überspringen“; englisch entsprechend. Nicht dabei: Atemübungen und gelieferte Meditationen (die haben eigene Sätze je Abschnitt), gesprochene Sätze.</p>
+  </div>
+</section>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18C6F0"/><stop offset="1" stop-color="#0A7BE6"/></linearGradient></defs></svg>
+</body>
+</html>

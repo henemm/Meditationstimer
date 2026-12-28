@@ -50,7 +50,7 @@ final class IntroTextUITests: XCTestCase {
     }
 
     private func isHint(_ text: String) -> Bool {
-        text.contains("Einstiegstext hinzufügen") || text.contains("Add intro text")
+        text.contains(UITestCatalog.text("Add a phrase or mantra"))
     }
 
     private func waitForIntro(_ matches: @escaping (String) -> Bool, timeout: TimeInterval = 5) -> Bool {
@@ -80,7 +80,7 @@ final class IntroTextUITests: XCTestCase {
     }
 
     private func deleteAllText() {
-        app.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 160))
+        app.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 310))
     }
 
     /// Stellt den leeren Zustand per Oberflaeche her (ohne -introText-Argument).
@@ -188,16 +188,18 @@ final class IntroTextUITests: XCTestCase {
 
     // MARK: - AC-9
 
-    /// Verhalten: Im Ausklang steht "Ausklang", nicht der Satz.
+    /// Verhalten (#191 AC-2): Im Ausklang bleibt der Satz stehen, darunter steht die Zeile "Ausklang".
     func testClosingPhaseShowsClosingTitle() throws {
         launch(["-introText", sentence, "-phase1Minutes", "1", "-phase2Minutes", "1"])
         startMeditation()
         let run = element("meditation.runIntro")
         XCTAssertTrue(run.waitForExistence(timeout: 5), "meditation.runIntro fehlt in der Phase Dauer")
-        let exp = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: run)
-        XCTAssertEqual(XCTWaiter().wait(for: [exp], timeout: 90), .completed, "Phase wechselt nicht in den Ausklang")
-        XCTAssertTrue(app.staticTexts["Ausklang"].firstMatch.waitForExistence(timeout: 5), "Titel 'Ausklang' fehlt")
-        XCTAssertFalse(element("meditation.runIntro").exists, "Satz darf im Ausklang nicht stehen")
+        let phase = element("meditation.runPhase")
+        XCTAssertTrue(phase.waitForExistence(timeout: 90), "Zeile meditation.runPhase fehlt im Ausklang")
+        XCTAssertTrue("\(phase.label) \(phase.value as? String ?? "")".contains(UITestCatalog.text("Closing")),
+                      "Zeile 'Ausklang' fehlt: '\(phase.label)'")
+        XCTAssertTrue(run.exists, "Satz muss im Ausklang stehen bleiben")
+        XCTAssertTrue("\(run.label) \(run.value as? String ?? "")".contains(sentence), "Satz fehlt im Ausklang: '\(run.label)'")
     }
 
     // MARK: - AC-10

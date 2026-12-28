@@ -412,7 +412,7 @@ final class TranscriptBuilderTests: XCTestCase {
             XCTAssertFalse(containsNull(r), "kein Wert darf null sein")
             let history = try XCTUnwrap(r["history"] as? Json)
             XCTAssertEqual(Set(history.keys), ["sessions", "streaks"])
-            let allowed: Set<String> = ["startedAt", "kind", "programId", "durationSeconds", "completed", "feedback"]
+            let allowed: Set<String> = ["startedAt", "kind", "programId", "durationSeconds", "completed", "feedback", "topic"]
             for one in try sessions(data) {
                 XCTAssertTrue(Set(one.keys).isSubset(of: allowed), "unerlaubte Schlüssel: \(Set(one.keys).subtracting(allowed))")
                 for forbidden in ["id", "rating", "note"] { XCTAssertNil(one[forbidden], "\(forbidden) steht auf Ebene der Einheit") }
@@ -1355,6 +1355,87 @@ final class TranscriptBuilderTests: XCTestCase {
         XCTAssertTrue(a == b, "Abschrift mit holdSeconds weicht ab")
         XCTAssertFalse(text(b).contains("holdSeconds"), "Haltefeld holdSeconds darf nicht in der Abschrift stehen")
         XCTAssertEqual(try sessions(b).count, 1)
+    }
+}
+
+// MARK: - #191 AC-8: Thema der Meditation in der Abschrift
+
+extension TranscriptBuilderTests {
+    private typealias J = [String: Any]
+
+    private func t191Utc(_ s: String) -> Date {
+        let f = ISO8601DateFormatter()
+        f.timeZone = TimeZone(identifier: "UTC")!
+        f.formatOptions = [.withInternetDateTime]
+        return f.date(from: s)!
+    }
+
+    private func t191Build(_ diary: [SessionDiaryEntry], sets: [WorkoutSet] = [],
+                           presets: [AtemView.Preset] = []) -> Data {
+        TranscriptBuilder.build(sets: sets, presets: presets, claudeExercises: [], log: [], diary: diary,
+                                streaks: zeroStreaks, now: t191Utc("2026-11-24T08:30:00Z"))
+    }
+
+    private func t191Sessions(_ data: Data) throws -> [J] {
+        let root = try XCTUnwrap(try JSONSerialization.jsonObject(with: data) as? J)
+        let history = try XCTUnwrap(root["history"] as? J)
+        return try XCTUnwrap(history["sessions"] as? [J])
+    }
+
+    private func t191Entry(_ kind: SessionDiaryEntry.Kind, _ start: String, program: String? = nil,
+                           rating: SessionDiaryEntry.Rating? = nil, note: String? = nil) -> SessionDiaryEntry {
+        SessionDiaryEntry(id: UUID(), startedAt: t191Utc(start), kind: kind, programId: program, durationSeconds: 600,
+                          completed: true, rating: rating, note: note)
+    }
+
+    private func t191Find(_ list: [J], _ start: String) throws -> J {
+        try XCTUnwrap(list.first { $0["startedAt"] as? String == start }, "Sitzung \(start) fehlt")
+    }
+
+    /// Verhalten: Nur die Meditation mit Notiz traegt `topic`; Meditation ohne Notiz, Workout und Atemuebung nicht.
+    func testTopicNurBeiMeditationMitNotiz() throws {
+        let diary = [
+            t191Entry(.meditation, "2026-11-23T07:00:00Z", note: "Dankbarkeit"),
+            t191Entry(.meditation, "2026-11-23T08:00:00Z"),
+            t191Entry(.workout, "2026-11-23T09:00:00Z", program: ownId(2), rating: .right, note: "Gut"),
+            t191Entry(.breath, "2026-11-23T10:00:00Z", program: ownId(1), note: "Atemnotiz"),
+        ]
+        let list = try t191Sessions(t191Build(diary, sets: [program("Training", id: uuid(2))],
+                                              presets: [breath("Atem", id: uuid(1))]))
+        XCTAssertEqual(list.count, 4)
+        XCTAssertEqual(try t191Find(list, "2026-11-23T07:00:00Z")["topic"] as? String, "Dankbarkeit")
+        XCTAssertNil(try t191Find(list, "2026-11-23T08:00:00Z")["topic"])
+        let workout = try t191Find(list, "2026-11-23T09:00:00Z")
+        XCTAssertNil(workout["topic"])
+        XCTAssertEqual((workout["feedback"] as? J)?["note"] as? String, "Gut")
+        XCTAssertNil(try t191Find(list, "2026-11-23T10:00:00Z")["topic"])
+    }
+
+    /// Verhalten: Das Thema der Abschrift ist hoechstens 200 Zeichen lang und ohne Steuerzeichen; nur Leerraum ergibt kein `topic`.
+    func testTopicBereinigtUndBegrenzt() throws {
+        let diary = [
+            t191Entry(.meditation, "2026-11-23T07:00:00Z", note: String(repeating: "x", count: 300)),
+            t191Entry(.meditation, "2026-11-23T08:00:00Z", note: "   "),
+        ]
+        let list = try t191Sessions(t191Build(diary))
+        XCTAssertEqual((try t191Find(list, "2026-11-23T07:00:00Z")["topic"] as? String)?.count, 200)
+        XCTAssertNil(try t191Find(list, "2026-11-23T08:00:00Z")["topic"])
+    }
+
+    /// Verhalten: Die Abschrift mit `topic` besteht die Schluesselpruefung gegen transcript-v2.schema.json
+    /// (das Schema selbst muss `topic` an Sitzungen kennen, nur fuer kind=meditation, 1 bis 200 Zeichen).
+    func testTopicStehtImSchemaFuerSitzungen() throws {
+        let url = URL(fileURLWithPath: "\(#filePath)").deletingLastPathComponent()
+            .appendingPathComponent("../Contracts/transcript/transcript-v2.schema.json").standardized
+        let schema = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? J)
+        let defs = try XCTUnwrap(schema["$defs"] as? J)
+        let session = try XCTUnwrap(defs["session"] as? J, "$defs.session fehlt")
+        let props = try XCTUnwrap(session["properties"] as? J)
+        let topic = try XCTUnwrap(props["topic"] as? J, "Schema kennt `topic` an Sitzungen nicht")
+        XCTAssertEqual(topic["minLength"] as? Int, 1)
+        XCTAssertEqual(topic["maxLength"] as? Int, 200)
+        let text = String(decoding: try JSONSerialization.data(withJSONObject: session), as: UTF8.self)
+        XCTAssertTrue(text.contains("topic"), "Schema schliesst `topic` nicht fuer Workout/Atem aus")
     }
 }
 

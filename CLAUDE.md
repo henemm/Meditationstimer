@@ -242,7 +242,8 @@ die Werkzeuge selbst auf, je Satz ein Lauf (Sätze in `DOCS/probe/auftragsliste.
 in den Abschnitt „Vorbedingungen“ von `DOCS/probe/geraetelauf.md` (#241); mit `PROBE_BAU_RECHNER` und `PROBE_BAU_QUELLE`
 (beide) gelten Konto und Archiv als vom Bau-Rechner bestätigt, lokal wird dann nichts gebaut.
 `Scripts/release-test-lauf.sh <Release-Shelltest>` führt einen Test aus `Tests/release/` aus und hängt eine
-Zeile `Executed N tests, with M failures` an, damit das Qualitätstor die Ausgabe erkennt (#241).
+Zeile `Executed N tests, with M failures` an, damit das Qualitätstor die Ausgabe erkennt (#241). N zählt Zeilen,
+die mit `OK `/`FAIL ` beginnen (auch klein `ok `/`fail `, #191), M die FAIL-Zeilen; Exit ≠ 0 des Tests ergibt mindestens M = 1.
 `Tests/release/alle.sh` fährt alle `Tests/release/test-*.sh` einzeln und ist rot, sobald eines rot ist (#229 AC-52).
 
 ---

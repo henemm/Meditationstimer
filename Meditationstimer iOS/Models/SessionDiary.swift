@@ -89,6 +89,15 @@ struct SessionDiary {
         save(list)
     }
 
+    /// #191: Thema einer Meditation als Notiz (gleiche Bereinigung wie beim Workout, leer entfernt sie);
+    /// nur fuer Meditationen, unbekannte `id` bleibt wirkungslos.
+    func setTopic(id: UUID, topic: String?) {
+        var list = entries()
+        guard let i = list.firstIndex(where: { $0.id == id }), list[i].kind == .meditation else { return }
+        list[i].note = Self.cleanNote(topic)
+        save(list)
+    }
+
     /// Speichern im Anstrengungs-Blatt: ohne Bewertung wird keine Rueckmeldung gespeichert.
     static func saveFeedback(id: UUID?, rating: SessionDiaryEntry.Rating?, note: String) {
         guard let id, let rating else { return }

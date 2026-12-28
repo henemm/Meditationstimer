@@ -766,7 +766,7 @@ const DAY_S = 24 * 3600;
 const DAYS = 90;
 const refreshWith = (url: string, token: string) => tokenCall(url, { grant_type: "refresh_token", refresh_token: token, client_id: CID });
 const age = (pool: pg.Pool, days: number) => pool.query(
-  `UPDATE oauth_records SET expires_at = expires_at - make_interval(days => $1::int), payload = payload
+  `UPDATE oauth_records SET expires_at = expires_at - make_interval(hours => $1::int * 24), payload = payload
      || CASE WHEN payload ? 'exp' THEN jsonb_build_object('exp', (payload->>'exp')::bigint - $1::int * ${DAY_S}) ELSE '{}'::jsonb END
      || CASE WHEN payload ? 'iat' THEN jsonb_build_object('iat', (payload->>'iat')::bigint - $1::int * ${DAY_S}) ELSE '{}'::jsonb END`, [days]);
 const grantEndsIn = (pool: pg.Pool, days: number) => {

@@ -1,0 +1,90 @@
+✖ Abschrift mit topic an einer Meditation wird angenommen und erscheint im Verlauf (54.35725ms)
+✖ topic an einem Workout wird mit Schemafehler abgelehnt (46.312666ms)
+✖ topic über 200 Zeichen wird mit Schemafehler abgelehnt, genau 200 sind erlaubt (29.424667ms)
+✖ leeres topic wird abgelehnt (mindestens 1 Zeichen) (29.294042ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 498.543667
+
+✖ failing tests:
+
+test at test/topic-191.test.ts:37:1
+✖ Abschrift mit topic an einer Meditation wird angenommen und erscheint im Verlauf (54.35725ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'invalid'
+  - 'stored'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-191-mantra/server/test/topic-191.test.ts:40:10)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'stored',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/topic-191.test.ts:48:1
+✖ topic an einem Workout wird mit Schemafehler abgelehnt (46.312666ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'invalid'
+  - 'stored'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-191-mantra/server/test/topic-191.test.ts:51:10)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'stored',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/topic-191.test.ts:55:1
+✖ topic über 200 Zeichen wird mit Schemafehler abgelehnt, genau 200 sind erlaubt (29.424667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'invalid'
+  - 'stored'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-191-mantra/server/test/topic-191.test.ts:57:10)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'stored',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/topic-191.test.ts:61:1
+✖ leeres topic wird abgelehnt (mindestens 1 Zeichen) (29.294042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'invalid'
+  - 'stored'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-191-mantra/server/test/topic-191.test.ts:63:10)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'stored',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
