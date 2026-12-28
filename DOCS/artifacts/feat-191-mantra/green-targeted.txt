@@ -1385,9 +1385,8 @@ Checks: 8 passed
 │ ok   Gegenprobe Vermerk ohne Grund: tracker.dailyGoal: Vermerk braucht einen Grund von mindestens 20 Zeichen
 │ ALLE PRÜFUNGEN BESTANDEN
 
-Zusammenfassung (Tests/release/test-wirkungstabelle.sh, Exit 0): 0 OK, 0 FAIL
-Executed 0 tests, with 0 failures
-Befund: keine Ergebniszeile (OK/FAIL) gefunden, nichts geprüft.
+Zusammenfassung (Tests/release/test-wirkungstabelle.sh, Exit 0): 8 OK, 0 FAIL
+Executed 8 tests, with 0 failures
 
 ===== green-sprache =====
 ok   Ausnahme vorhanden: ClaudeSpeichernUITests.swift testAC11_GelieferteAtemuebungErscheintImSichtbarenMeditationTab
