@@ -239,6 +239,8 @@ enum TranscriptBuilder {
         if e.kind == .workout, let rating = e.rating {
             item["feedback"] = compact(["rating": rating.rawValue, "note": clean(e.note, 200)])
         }
+        // #191: Thema der Meditation (Notiz ohne Bewertung; Notiz mit Bewertung ist Altlast und bleibt draussen)
+        if e.kind == .meditation, e.rating == nil { item["topic"] = clean(e.note, 200) }
         return item
     }
 

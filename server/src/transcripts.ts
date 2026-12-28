@@ -9,6 +9,7 @@ import type pg from "pg";
 export type HistorySession = {
   startedAt: string; kind: "meditation" | "workout" | "breath"; programId?: string; durationSeconds: number; completed: boolean;
   feedback?: { rating: "too_easy" | "right" | "too_hard"; note?: string };
+  topic?: string; // #191: Thema einer Meditation (Schema erlaubt es nur bei kind=meditation)
 };
 export type Stage = { days: number; content: { type: "impulses" | "goal"; goal?: { type: string; trackerId?: string } } };
 export type ChallengeEntry = {

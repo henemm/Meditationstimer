@@ -42,6 +42,7 @@ struct MeditationTab: View {
     @FocusState private var introFocused: Bool
     @State private var introSelection: TextSelection? = nil
     @State private var introSnapshot: String? = nil
+    @State private var topicSessionId: UUID? = nil   // #191: Tagebuch-Sitzung, deren Thema das Blatt erfragt
     @State private var sessionStart = Date()
     @State private var showOffenInfo = false
 
@@ -183,6 +184,12 @@ struct MeditationTab: View {
                 .fullScreenCover(isPresented: $showSettings) {
                     SettingsSheet()
                 }
+                .sheet(isPresented: Binding(get: { topicSessionId != nil }, set: { if !$0 { topicSessionId = nil } })) {
+                    TopicSheet { topic in
+                        if let id = topicSessionId, let topic { SessionDiary().setTopic(id: id, topic: topic) }
+                        topicSessionId = nil
+                    }
+                }
                 .sheet(isPresented: $showOffenInfo) {
                     InfoSheet(
                         title: "Open Meditation",
@@ -278,7 +285,7 @@ struct MeditationTab: View {
                 .animation(.smooth(duration: 0.3), value: engine.state)
                 .zIndex(2)
             } else if case .phase2 = engine.state {
-                RunCard(title: NSLocalizedString("Closing", comment: "Phase 2 session title"), endDate: engine.endDate ?? Date(), totalSeconds: phase2Minutes * 60, phase: 2) {
+                RunCard(title: NSLocalizedString("Closing", comment: "Phase 2 session title"), intro: introSnapshot, endDate: engine.endDate ?? Date(), totalSeconds: phase2Minutes * 60, phase: 2) {
                     Task { await endSession(manual: true) }
                 }
                 .padding(.horizontal, 20)
@@ -390,18 +397,19 @@ struct MeditationTab: View {
     }
 
     // MARK: - Einstiegstext (#168)
-    private var introHint: String { "✎ " + NSLocalizedString("Add intro text", comment: "Intro text hint") }
+    private var introHint: String { "✎ " + NSLocalizedString("Add a phrase or mantra", comment: "Intro text hint") }
+    private var introName: String { NSLocalizedString("Phrase or mantra", comment: "Intro text field label") }
 
     private var introField: some View {
         TextField(text: $introText, selection: $introSelection,
                   prompt: Text(introHint).foregroundStyle(.tint), axis: .vertical) {
-            Text(NSLocalizedString("Intro text", comment: "Intro text field label"))
+            Text(introName)
         }
-        .lineLimit(1...3)
+        .lineLimit(1...6)
         .font(.callout.italic())
         .foregroundStyle(.secondary)
         .focused($introFocused)
-        .accessibilityLabel(introText.isEmpty ? introHint : NSLocalizedString("Intro text", comment: "Intro text field label"))
+        .accessibilityLabel(introText.isEmpty ? introHint : introName)
         .accessibilityIdentifier("meditation.introText")
         .onChange(of: introText) { _, new in
             let clamped = IntroText.clamped(new)
@@ -535,8 +543,8 @@ struct MeditationTab: View {
         if let phase1End = engine.phase1EndDate {
             let ran = sessionStart.distance(to: min(Date(), phase1End))
             if ran > 5 {
-                SessionDiary().record(kind: .meditation, programId: nil, startedAt: sessionStart,
-                                      durationSeconds: Int(ran.rounded()), completed: !manual)
+                topicSessionId = SessionDiary().record(kind: .meditation, programId: nil, startedAt: sessionStart,
+                                                       durationSeconds: Int(ran.rounded()), completed: !manual)
             }
         }
         // Log to HealthKit
@@ -632,7 +640,7 @@ struct MeditationTab: View {
 // MARK: - RunCard (from OffenView)
 private struct RunCard: View {
     let title: String
-    var intro: String? = nil   // #168: Einstiegstext ersetzt in Phase 1 den Titel
+    var intro: String? = nil   // #168/#191: Satz ersetzt in Phase 1 und Ausklang den Titel
     let endDate: Date
     let totalSeconds: Int
     let phase: Int
@@ -643,16 +651,31 @@ private struct RunCard: View {
     @State private var currentTime = Date()
     @State private var timer: Timer?
 
+    /// #191: Schrift nach Laenge des Satzes (IntroText.size).
+    static func font(for text: String) -> Font {
+        switch IntroText.size(for: text) {
+        case .large: return .title
+        case .medium: return .title3
+        case .small: return .body
+        }
+    }
+
     var body: some View {
         VStack(spacing: 16) {
             if let intro {
                 Text(intro)
-                    .font(.body.italic())
+                    .font(Self.font(for: intro).italic())
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
-                    .lineLimit(3)
-                    .minimumScaleFactor(0.7)
+                    .lineLimit(6)
+                    .minimumScaleFactor(0.5)
                     .accessibilityIdentifier("meditation.runIntro")
+                if phase == 2 {
+                    Text(NSLocalizedString("Closing", comment: "Phase 2 label"))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("meditation.runPhase")
+                }
             } else {
                 Text(title)
                     .font(.title3.weight(.semibold))
@@ -699,6 +722,41 @@ private struct RunCard: View {
             timer?.invalidate()
             timer = nil
         }
+    }
+}
+
+// MARK: - Thema danach (#191)
+private struct TopicSheet: View {
+    /// Gespeichertes Thema oder nil (Ueberspringen, Wegwischen).
+    var onFinish: (String?) -> Void
+    @State private var topic = ""
+
+    var body: some View {
+        NavigationStack {
+            VStack(alignment: .leading, spacing: 16) {
+                Text(NSLocalizedString("What was this meditation about?", comment: "Meditation topic question"))
+                    .font(.headline)
+                TextField(NSLocalizedString("A word or a sentence (optional)", comment: "Meditation topic field"), text: $topic)
+                    .textFieldStyle(.roundedBorder)
+                    .onChange(of: topic) { _, value in if value.count > 200 { topic = String(value.prefix(200)) } }
+                    .accessibilityIdentifier("meditation.topic.field")
+                Spacer()
+            }
+            .padding()
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("meditation.topic.sheet")
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(NSLocalizedString("Skip", comment: "Skip button")) { onFinish(nil) }
+                        .accessibilityIdentifier("meditation.topic.skip")
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(NSLocalizedString("Save", comment: "Save button")) { onFinish(topic) }
+                        .accessibilityIdentifier("meditation.topic.save")
+                }
+            }
+        }
+        .presentationDetents([.medium])
     }
 }
 

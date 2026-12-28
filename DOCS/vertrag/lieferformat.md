@@ -185,6 +185,8 @@ Rückweg (#267): Das Lieferformat ändert sich nicht. Was aus einer Lieferung vo
 | `impulses` (Impuls oder Frage) | Tagesstatus und Notiz; der Rückblick nennt dazu den Impuls oder die Frage |
 | `goal` einer Stufe | nur die Summe „x von y Tagen“ |
 
+Thema einer Meditation (#191): Eine Meditations-Sitzung der Abschrift (`kind` `meditation`) kann das optionale Feld `topic` tragen (1 bis 200 Zeichen, einzeilig, gleiches Zeichenmuster wie `feedback.note`); Henning tippt es nach der offenen Meditation ein. An Workout und Atemübung lehnt das Schema `topic` ab. `history` gibt `topic` unverändert in der Sitzung weiter. Beispiele: `Contracts/transcript/v2/valid/meditation-topic.json`, `Contracts/transcript/v2/invalid/topic-on-workout.json`, `Contracts/transcript/v2/invalid/topic-201.json`.
+
 Fehlt der Abschrift etwas (zu groß oder nach einer Ablehnung nachgesendet), trägt sie den Vermerk `shortened`, und `history` zeigt ihn unverändert: `trackersFrom` = ab diesem Tag sind die Antworten der Gewohnheiten vollständig, `omitted` = was ganz fehlt (`trackerDays`, `trackers`, `challenges`). Tage davor und genannte Listen sind unbekannt, nicht unerledigt; ebenso ist der Stand einer Gewohnheit unbekannt, wenn `days` in ihrer Zeile fehlt. Regeln: `openspec/specs/integrations/claude-rueckblick.md` Abschnitt 3a.
 
 Eigene und eingebaute Gewohnheiten gehen nur als Baustein mit, nie mit Einträgen. Regeln im Einzelnen: `openspec/specs/integrations/claude-gewohnheit-stufenplan.md` Abschnitt 3.
