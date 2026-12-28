@@ -44,3 +44,8 @@ scope_guard:
 qa_gate:
   test_command: "xcodebuild test -project Meditationstimer.xcodeproj -scheme 'Lean Health Timer' -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2' -parallel-testing-enabled NO -only-testing:LeanHealthTimerTests"
   run_timeout: 1800
+
+# Phasen-Ablauf aus (agent-os-openspec Epic #1709, #1710/#1714). Schutz, Kontext-Leeren,
+# Wartet-auf-dich und Leitstand laufen weiter. Zurücknehmen: enabled auf true setzen.
+framework:
+  enabled: false
