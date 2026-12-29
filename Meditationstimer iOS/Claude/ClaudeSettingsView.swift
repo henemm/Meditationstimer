@@ -177,7 +177,7 @@ private struct ClaudeSharingSection: View {
     var body: some View {
         Section {
             recipient(NSLocalizedString("With our service", comment: "Claude consent: recipient"),
-                      NSLocalizedString("Your exercises, programs, habits and reminders, your sessions, answers and notes from the last 90 days, and your streaks. The app sends them for as long as you are signed in.", comment: "Claude consent: shared data"))
+                      NSLocalizedString("Your exercises, programs, habits and reminders, the sentence for your meditation, your sessions, answers and notes from the last 90 days, and your streaks. The app sends them for as long as you are signed in.", comment: "Claude consent: shared data"))
             recipient(NSLocalizedString("With Claude, the AI service from Anthropic", comment: "Claude consent: recipient"),
                       NSLocalizedString("The same data, when you connect Claude and ask it for something.", comment: "Claude consent: shared data"))
             Text(NSLocalizedString("This data may reveal something about your health.", comment: "Claude consent: health data"))

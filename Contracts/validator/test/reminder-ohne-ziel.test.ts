@@ -78,19 +78,19 @@ test('AC-5: Format hhhaven.delivery/3 wird angenommen', () => {
   assert.ok(!keys([ohneZiel()], 'hhhaven.delivery/3').some((k) => k.startsWith('FORMAT_UNKNOWN')));
 });
 
-/** Verhalten: Fassung 4 ist unbekannt, der Text nennt alle drei bekannten Fassungen. */
-test('AC-5: Format /4 meldet FORMAT_UNKNOWN mit Text zu /1, /2 und /3', () => {
-  const errs = run([ohneZiel()], 'hhhaven.delivery/4').errors.filter((e) => e.code === 'FORMAT_UNKNOWN');
+/** Verhalten: Fassung 5 ist unbekannt, der Text nennt alle bekannten Fassungen (#396: /4 ist bekannt). */
+test('AC-5: Format /5 meldet FORMAT_UNKNOWN mit Text zu /1 bis /4', () => {
+  const errs = run([ohneZiel()], 'hhhaven.delivery/5').errors.filter((e) => e.code === 'FORMAT_UNKNOWN');
   assert.equal(errs.length, 1);
   const text = `${errs[0]!.message} ${errs[0]!.hint}`;
-  for (const n of ['/1', '/2', '/3']) assert.ok(text.includes(n), `Text nennt ${n} nicht: ${text}`);
+  for (const n of ['/1', '/2', '/3', '/4']) assert.ok(text.includes(n), `Text nennt ${n} nicht: ${text}`);
 });
 
-/** Verhalten: Schema-Gleichlauf, das Lieferschema nimmt die Erinnerung ohne Ziel an und lehnt /4 ab. */
-test('AC-5: Lieferschema nimmt Erinnerung ohne target in /3 an, /4 nicht', () => {
+/** Verhalten: Schema-Gleichlauf, das Lieferschema nimmt die Erinnerung ohne Ziel an und lehnt /5 ab. */
+test('AC-5: Lieferschema nimmt Erinnerung ohne target in /3 an, /5 nicht', () => {
   const ok = delivery([ohneZiel()], { format: 'hhhaven.delivery/3' });
   assert.equal(deliverySchema(ok), true, JSON.stringify(deliverySchema.errors));
-  assert.equal(deliverySchema(delivery([ohneZiel()], { format: 'hhhaven.delivery/4' })), false);
+  assert.equal(deliverySchema(delivery([ohneZiel()], { format: 'hhhaven.delivery/5' })), false);
   assert.equal(deliverySchema(delivery([reminder({ target: {} })], { format: 'hhhaven.delivery/3' })), false, 'target ohne type');
 });
 

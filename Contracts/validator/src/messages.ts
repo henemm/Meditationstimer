@@ -51,7 +51,7 @@ const challengeTargetUnknown = (path: string, id: string): DeliveryError =>
 
 export const M = {
   formatUnknown: (path: string) =>
-    e('FORMAT_UNKNOWN', path, 'Das Format ist weder „hhhaven.delivery/1“ noch „hhhaven.delivery/2“ noch „hhhaven.delivery/3“.', 'format muss „hhhaven.delivery/1“, „hhhaven.delivery/2“ oder „hhhaven.delivery/3“ lauten.'),
+    e('FORMAT_UNKNOWN', path, 'Das Format ist weder „hhhaven.delivery/1“ noch „hhhaven.delivery/2“ noch „hhhaven.delivery/3“ noch „hhhaven.delivery/4“.', 'format muss „hhhaven.delivery/1“, „hhhaven.delivery/2“, „hhhaven.delivery/3“ oder „hhhaven.delivery/4“ lauten.'),
   missing: (path: string) =>
     e('FIELD_MISSING', path, `${label(path)} fehlt, ist aber Pflicht.`, `${label(path)} ergänzen.`),
   unknown: (path: string) =>
@@ -71,6 +71,9 @@ export const M = {
   range: (path: string, value: number, min: number, max: number) =>
     e('OUT_OF_RANGE', path, `${label(path)} ist ${Number.isFinite(value) ? value : 'unendlich'} und liegt ${value < min ? 'unter' : 'über'} dem erlaubten Bereich ${min} bis ${max}.`,
       `${label(path)} muss zwischen ${min} und ${max} liegen.`),
+  meditationTextCount: (path: string, len: number) =>
+    e('LIST_SIZE', path, `Die Lieferung enthält ${len} Sätze für die Meditation; erlaubt ist einer.`,
+      'Nur einen Eintrag meditationText je Lieferung senden.'),
   listSize: (path: string, len: number, min: number, max: number) =>
     e('LIST_SIZE', path, `${label(path)} hat ${len} Einträge; erlaubt sind ${min} bis ${max}.`,
       `Die Liste auf ${min} bis ${max} Einträge bringen${len > max ? '; Überzähliges in eine weitere Lieferung auslagern' : ''}.`),

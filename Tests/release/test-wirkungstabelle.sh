@@ -20,8 +20,9 @@ import glob, json, os, re, sys
 
 TABLE, FIELDS, PAIRS = "DOCS/vertrag/wirkungstabelle.md", "DOCS/vertrag/felder.json", "Contracts/deliveries/vertrag"
 KIND = {"program_create": "program", "breath_create": "breath", "challenge_create": "challenge",
-        "tracker_create": "tracker", "reminder_create": "reminder", "exercise_define": "exercise"}
-AREA = {"workout": {"program", "exercise"}, "meditation": {"breath"}, "habits": {"challenge", "tracker"},
+        "tracker_create": "tracker", "reminder_create": "reminder", "exercise_define": "exercise",
+        "meditation_text_set": "meditationText"}  # #396
+AREA = {"workout": {"program", "exercise"}, "meditation": {"breath", "meditationText"}, "habits": {"challenge", "tracker"},
         "common": {"alle", *KIND.values()}}
 # AC-47 des Issues #229, namentlich. Nicht dabei: was AC-32 verlangt (levels[].name, levels[].effect, joker.maxOnHand).
 AC47 = {
@@ -131,7 +132,7 @@ def rows_of(text):
     rows = []
     for line in text.splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if line.startswith("|") and re.fullmatch(r"`[a-z]+\.[^`]+`", cells[0]):
+        if line.startswith("|") and re.fullmatch(r"`[a-z][a-zA-Z]*\.[^`]+`", cells[0]):
             rows.append(cells)
     return rows
 

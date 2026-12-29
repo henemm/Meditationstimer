@@ -36,6 +36,13 @@ Stand: `belegt` oder `Vermerk: <Grund>` (#229 Runde 7; `offen` ist nicht mehr zu
 | `breath.sections[].bell.everyMinutes` | Zahl und Lage der Zwischenglocken | `testGlockenmarkenFolgenEveryMinutes`, `testEveryMinutesBellOffsets` | belegt |
 | `breath.sections[].bell.soft` | leise statt normale Glocke | `testLeiseGlockeImKlangprotokoll`, `testKlangEntscheidungSoft`, `KetteMeditationKlangUITests/testStartgongErsteGlockeUndFolgerunden` | belegt |
 
+## Meditation: Satz der freien Meditation (`meditation_text_set`, #396)
+
+| Angabe | Wirkung | Test | Stand |
+|---|---|---|---|
+| `meditationText.text` | Satz im Meditations-Tab und beim Start über dem Ring; Variante `text-anders` zeigt den anderen Satz; Rücknahme stellt den Satz von vorher wieder her | `testGelieferterSatzStehtUeberDemRing`, `testVarianteZeigtAnderenSatz`, `testRuecknahmeStelltEigenenSatzWiederHer`, `testSatzErsetztEigenenUndMerktIhn` | belegt |
+| `meditationText.why` | Pflichtangabe der Lieferung, ohne Anzeige (kein Hinweis auf die Herkunft) | `testLeserTrimmtUndLiestSatz` | Vermerk: Pflichtangabe der Lieferung ohne Anzeige in der App; belegt ist das Lesen der Lieferung samt Umschlag |
+
 ## Workout: Programm (`program_create`)
 
 | Angabe | Wirkung | Test | Stand |

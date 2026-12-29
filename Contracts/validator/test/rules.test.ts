@@ -109,13 +109,13 @@ test('format fehlt: andere Fehler werden trotzdem gemeldet', () => {
 });
 
 test('format unbekannt: andere Fehler werden trotzdem gemeldet', () => {
-  const input = delivery([breath({ rounds: 100 })], { format: 'hhhaven.delivery/4' });
+  const input = delivery([breath({ rounds: 100 })], { format: 'hhhaven.delivery/5' });
   assert.deepEqual(run(input), ['FORMAT_UNKNOWN @ /format', 'OUT_OF_RANGE @ /items/0/rounds']);
 });
 
-/** Verhalten: AC-9, /4 ist unbekannt; Meldung und Ausweg nennen alle Fassungen. */
-test('format /4: genau ein FORMAT_UNKNOWN, Text nennt /1, /2 und /3', () => {
-  const r = validateDelivery(delivery([exercise()], { format: 'hhhaven.delivery/4' }));
+/** Verhalten: AC-9, /5 ist unbekannt (#396); Meldung und Ausweg nennen alle Fassungen. */
+test('format /5: genau ein FORMAT_UNKNOWN, Text nennt /1 bis /4', () => {
+  const r = validateDelivery(delivery([exercise()], { format: 'hhhaven.delivery/5' }));
   assert.equal(r.valid, false);
   assert.equal(r.errors.length, 1);
   const [e] = r.errors;
@@ -125,6 +125,7 @@ test('format /4: genau ein FORMAT_UNKNOWN, Text nennt /1, /2 und /3', () => {
     assert.ok(text.includes('hhhaven.delivery/1'), text);
     assert.ok(text.includes('hhhaven.delivery/2'), text);
     assert.ok(text.includes('hhhaven.delivery/3'), text);
+    assert.ok(text.includes('hhhaven.delivery/4'), text);
   }
 });
 
@@ -924,4 +925,15 @@ test('keepStartDate gleich startDate bei +31 Tagen: weiter OUT_OF_RANGE', () => 
     run(delivery([challenge({ startDate: '2026-12-14' })]), keepCtx('2026-12-14')),
     only('OUT_OF_RANGE', `${CH}/startDate`),
   );
+});
+
+/** Verhalten (#396): Satz für die freie Meditation in Fassung /4; Grenzen 1 bis 300, eine Zeile, höchstens einer je Lieferung. */
+test('meditationText: gültig, Grenzen und höchstens einer', () => {
+  const satz = (text: string, itemId = 'claude.satz-a') => ({ kind: 'meditationText', itemId, revision: 1, text });
+  const ok = validateDelivery(delivery([satz('a'.repeat(300))], { format: 'hhhaven.delivery/4' }));
+  assert.equal(ok.valid, true, JSON.stringify(ok.errors));
+  assert.deepEqual(run(delivery([satz('Zeile\nzwei')], { format: 'hhhaven.delivery/4' })), ['TEXT_FORBIDDEN_CHAR @ /items/0/text']);
+  assert.deepEqual(run(delivery([satz('Eins.'), satz('Zwei.', 'claude.satz-b')], { format: 'hhhaven.delivery/4' })), ['LIST_SIZE @ /items']);
+  assert.deepEqual(run(delivery([{ kind: 'meditationText', itemId: 'claude.satz-a', text: 'Ohne Revision.' }], { format: 'hhhaven.delivery/4' })),
+    ['FIELD_MISSING @ /items/0/revision']);
 });

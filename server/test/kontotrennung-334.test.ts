@@ -364,6 +364,10 @@ const TOOLS: Record<string, Plan> = {
     own: (b) => [{ args: trackerOf(b.word, { mode: "yesNo" }) }],
     foreign: (x) => [{ args: trackerOf("Beta", { answer: { type: "auto", goal: { type: "tracker", trackerId: x.tracker } }, rhythm: { unit: "week", times: 2 } }) }],
   },
+  meditation_text_set: {   // #396
+    own: (b) => [{ args: { text: `${b.word} Satz`, why: "Grund." } }],
+    foreign: (x) => [{ args: { text: "Beta Satz", why: "Grund.", itemId: x.exercise } }, { args: { text: "Beta Satz", why: "Grund.", ...foreignOwner(x) } }],
+  },
   item_update: {
     own: (b) => [{ args: { itemId: b.exercise, basedOnRevision: 1, why: "Grund.", fields: exerciseOf(b.word) } }],
     foreign: (x) => [...KINDS.map((kind) => x[kind]), x.delivered].map((itemId) => ({ args: { itemId, basedOnRevision: 1, why: "Grund.", fields: exerciseOf("Beta") } })),

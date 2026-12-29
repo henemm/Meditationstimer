@@ -11,7 +11,7 @@ import { getTranscript } from "./transcripts.ts";
 type Db = pg.Pool | pg.PoolClient;
 export type Doc = Record<string, any>;
 export type Outcome = Doc | string;
-export type Kind = "exercise" | "program" | "breath" | "reminder" | "challenge" | "tracker";
+export type Kind = "exercise" | "program" | "breath" | "reminder" | "challenge" | "tracker" | "meditationText";
 
 // Höchstens so viele Erinnerungen von Claude gleichzeitig (Spec claude-erinnerung.md Abschnitt 4).
 const REMINDER_CAP = 6;
@@ -53,21 +53,28 @@ type Snapshot = {
 
 const LISTS: [string, Kind][] = [["exercises", "exercise"], ["programs", "program"], ["breaths", "breath"], ["reminders", "reminder"], ["challenges", "challenge"], ["trackers", "tracker"]];
 
+// #396: Satz der freien Meditation; ein Eintrag nur, solange er unverändert von Claude stammt (itemId in der Abschrift).
+function textFromTranscript(transcript: Doc | undefined): Known[] {
+  const t = transcript?.meditationText;
+  return isRecord(t) && typeof t.itemId === "string"
+    ? [{ id: t.itemId, kind: "meditationText", revision: 1, name: t.text, source: "transcript", origin: "claude" }] : [];
+}
+
 function fromTranscript(transcript: Doc | undefined): Known[] {
-  return LISTS.flatMap(([list, kind]) => ((transcript?.[list] ?? []) as Doc[]).map((e): Known => ({
+  return [...textFromTranscript(transcript), ...LISTS.flatMap(([list, kind]) => ((transcript?.[list] ?? []) as Doc[]).map((e): Known => ({
     id: e.id, kind, revision: e.revision ?? 1, name: e.name ?? e.title, source: "transcript", state: e.state, origin: e.origin,
     ...(e.enabled === undefined ? {} : { enabled: e.enabled }),
     ...(typeof e.startDate === "string" ? { startDate: e.startDate } : {}),
     ...(e.ended === undefined ? {} : { ended: true }),
     ...(typeof e.packageId === "string" ? { pkg: { packageId: e.packageId, name: e.packageName ?? e.packageId.replace(/^claude\./, "") } } : {}),
-  })));
+  })))];
 }
 
 function fromDeliveries(rows: KnownDelivery[]): Known[] {
   return rows.flatMap((row, at) => {
     const doc = row.delivery as Doc;
     return (doc.items as Doc[]).filter((i) => i.kind !== "withdrawal").map((i): Known => ({
-      id: i.itemId, kind: i.kind, revision: i.revision, name: i.name ?? i.title, source: row.state, at,
+      id: i.itemId, kind: i.kind, revision: i.revision, name: i.name ?? i.title ?? i.text, source: row.state, at,
       ...(typeof i.startDate === "string" ? { startDate: i.startDate } : {}),
       ...(typeof i.answer?.type === "string" ? { answerType: i.answer.type } : {}),
       ...(isRecord(doc.package) ? { pkg: doc.package } : {}),
@@ -152,7 +159,9 @@ function usesV2(value: unknown): boolean {
 // #342: Fassung 3, sobald eine Erinnerung ohne Ziel (`target`) oder mit einem Stufenplan als Ziel in der Lieferung steht.
 const usesV3 = (items: Doc[]): boolean =>
   items.some((i) => i.kind === "reminder" && (!("target" in i) || (isRecord(i.target) && i.target.type === "challenge")));
-const formatOf = (items: Doc[]): string => (usesV3(items) ? "hhhaven.delivery/3" : usesV2(items) ? "hhhaven.delivery/2" : "hhhaven.delivery/1");
+// #396: Fassung 4, sobald ein Satz für die freie Meditation (`meditationText`) in der Lieferung steht.
+const usesV4 = (items: Doc[]): boolean => items.some((i) => i.kind === "meditationText");
+const formatOf = (items: Doc[]): string => (usesV4(items) ? "hhhaven.delivery/4" : usesV3(items) ? "hhhaven.delivery/3" : usesV2(items) ? "hhhaven.delivery/2" : "hhhaven.delivery/1");
 
 function envelope(why: unknown, pkg: Doc | undefined, items: Doc[]): Doc {
   return {
@@ -222,12 +231,12 @@ function activeReminders(snap: Snapshot): number {
 const REMINDER_FULL = refuse(`Höchstens sechs Erinnerungen von Claude gleichzeitig.`,
   "Ziehe eine mit item_withdraw zurück oder ändere eine bestehende mit item_update.");
 
-// exercise_define, program_create, breath_create, reminder_create, challenge_create, tracker_create: why und package aus dem Aufruf, alles andere ist der Eintrag.
+// exercise_define, program_create, breath_create, reminder_create, challenge_create, tracker_create, meditation_text_set: why und package aus dem Aufruf, alles andere ist der Eintrag.
 export async function createItem(pool: pg.Pool, owner: string, kind: Kind, args: Doc): Promise<Outcome> {
   const { why, package: pkg, ...fields } = args;
   const reserved = serviceField(fields);
   if (reserved !== undefined) return reserved;
-  const itemId = newItemId(kind === "reminder" || kind === "challenge" ? fields.title : fields.name);
+  const itemId = newItemId(kind === "meditationText" ? "satz" : kind === "reminder" || kind === "challenge" ? fields.title : fields.name);
   const doc = envelope(why, packageOf(pkg), [{ ...fields, kind, itemId, revision: 1 }]);
   return locked(pool, owner, async (db) => {
     const snap = await snapshot(db, owner);

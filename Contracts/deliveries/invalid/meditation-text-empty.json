@@ -1,0 +1,30 @@
+{
+  "description": "Satz nur aus Leerzeichen (#396).",
+  "delivery": {
+    "format": "hhhaven.delivery/4",
+    "deliveryId": "5d1f3b7a-2c4e-4a6b-8d0f-1e3a5c7e9c31",
+    "source": "claude",
+    "createdAt": "2026-12-29T10:00:00Z",
+    "why": "Probe Satz.",
+    "items": [
+      {
+        "kind": "meditationText",
+        "itemId": "claude.satz-probe",
+        "revision": 1,
+        "text": "   "
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "TEXT_EMPTY",
+        "path": "/items/0/text"
+      }
+    ],
+    "reason": "Der Satz ist leer.",
+    "remedy": "Einen Satz mit sichtbarem Text senden.",
+    "schemaRejects": true
+  }
+}

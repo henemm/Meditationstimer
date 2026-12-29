@@ -58,6 +58,7 @@ Jedes Paar aus `Contracts/deliveries/vertrag/` nennt mindestens eine Probe `Klas
 | `zusatz-s5-metta.json` | `KettenprobePaareUITests/testAC09_Meditationen` |
 | `zusatz-s5-muskelentspannung.json` | `KettenprobePaareUITests/testAC09_Meditationen` |
 | `zusatz-s5-startgong-runden.json` | `KettenprobePaareUITests/testAC09_Meditationen` |
+| `zusatz-s5-satz-gelassenheit.json` | `KettenprobeSatzUITests/testSatzKommtAnUndGehtMitDerRuecknahme` |
 | `zusatz-s6-abendrueckblick.json` | `KettenprobePaareUITests/testAC09_Gewohnheiten` |
 | `zusatz-s6-bestand-bewusstsein.json` | `KettenprobePaareUITests/testAC09_Gewohnheiten`, `KettenprobeGewohnheitenUITests/testAC12_JedeAntwortartWirdEingetragen` |
 | `zusatz-s6-bestand-ja-nein.json` | `KettenprobePaareUITests/testAC09_Gewohnheiten`, `KettenprobeGewohnheitenUITests/testAC12_JedeAntwortartWirdEingetragen`, `KettenprobeGewohnheitenUITests/testAC08_12_ZielStufeAufGelieferteGewohnheit` |
@@ -93,6 +94,7 @@ Jedes Paar aus `Contracts/deliveries/vertrag/` nennt mindestens eine Probe `Klas
 | `KettenprobeMeditationUITests/testAC10c_SperrbildschirmHaeltGemeldetenZustand` | rot |
 | `KettenprobeMeditationUITests/testAC15_22_BisZumEndeNeustartUndRueckblick` | rot |
 | `KettenprobeMeditationUITests/testAC23_ToterDienstVerliertNichts` | grün: prüft nur, ob und wann die Lieferung ankommt; dieselben Inhalte vergleichen testAC02 und testAC15_22 |
+| `KettenprobeSatzUITests/testSatzKommtAnUndGehtMitDerRuecknahme` | rot |
 | `KettenprobeWorkoutUITests/testAC03_KraftZuHauseKommtAnUndIstStartbar` | rot |
 | `KettenprobeWorkoutUITests/testAC11_EigeneUebungLaeuftImProgramm` | rot |
 | `KettenprobeWorkoutUITests/testAC14_AendernUndZuruecknehmen` | rot |

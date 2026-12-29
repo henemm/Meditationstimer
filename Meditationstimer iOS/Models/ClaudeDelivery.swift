@@ -106,6 +106,9 @@ struct ClaudeChallenge: Equatable {
 
 struct ClaudeWithdrawal: Equatable { let itemId: String?; let packageId: String? }
 
+/// #396: Satz fuer die freie Meditation (getrimmt, 1 bis 300 Zeichen).
+struct ClaudeMeditationText: Equatable { let itemId: String; let revision: Int; let text: String }
+
 enum ClaudeItem: Equatable {
     case exercise(ClaudeExercise)
     case program(ClaudeProgram)
@@ -114,6 +117,7 @@ enum ClaudeItem: Equatable {
     case reminder(ClaudeReminder)
     case tracker(ClaudeTracker)
     case challenge(ClaudeChallenge)
+    case meditationText(ClaudeMeditationText)   // #396
     case unsupported(kind: String)
 }
 
@@ -152,6 +156,8 @@ struct ClaudeDelivery: Equatable {
             createdAt: try readDate(try Field.string(root, "createdAt")),
             why: try Field.string(root, "why"),
             package: package, items: items)
+        let texts = items.filter { if case .meditationText = $0 { return true } else { return false } }
+        if texts.count > 1 { throw cannotRead("Höchstens ein Satz für die Meditation je Lieferung.") }
         for case .unsupported(let kind) in items {
             throw ClaudeDeliveryError(code: "KIND_NOT_SUPPORTED", reason: kind == "challenge"
                                       ? "Stufenpläne und Ziele kann die App noch nicht annehmen."
@@ -194,6 +200,13 @@ struct ClaudeDelivery: Equatable {
             return try readChallenge(r)
         case "tracker":
             return .tracker(try readTracker(r))
+        case "meditationText":
+            let text = try Field.string(r, "text").trimmingCharacters(in: .whitespacesAndNewlines)
+            guard (1...IntroText.maxLength).contains(text.count) else {
+                throw cannotRead("Der Satz für die Meditation hat 1 bis \(IntroText.maxLength) Zeichen.")
+            }
+            return .meditationText(ClaudeMeditationText(itemId: try Field.string(r, "itemId"),
+                                                        revision: try Field.int(r, "revision"), text: text))
         default:
             throw cannotRead("Unbekannte Art \"\(kind)\" in der Lieferung.")
         }

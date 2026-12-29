@@ -1,0 +1,21 @@
+{
+  "description": "Satz für die freie Meditation (#396): ein Eintrag meditationText, Fassung 4.",
+  "delivery": {
+    "format": "hhhaven.delivery/4",
+    "deliveryId": "5d1f3b7a-2c4e-4a6b-8d0f-1e3a5c7e9b21",
+    "source": "claude",
+    "createdAt": "2026-12-29T10:00:00Z",
+    "why": "Henning wünscht sich einen Satz für die Woche.",
+    "items": [
+      {
+        "kind": "meditationText",
+        "itemId": "claude.satz-woche",
+        "revision": 1,
+        "text": "Ein Atemzug nach dem anderen."
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

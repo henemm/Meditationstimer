@@ -74,7 +74,8 @@ import SwiftData
         func transcript(withoutHabits: Bool, reminders: [SmartReminder]?) -> Data {
             TranscriptBuilder.build(sets: input.sets, presets: input.presets, claudeExercises: input.claudeExercises, log: input.log,
                                     diary: input.diary, streaks: input.streaks, trackers: habits, challenges: plans,
-                                    ended: ended, minutes: minutes, withoutHabits: withoutHabits, reminders: reminders, now: stamp)
+                                    ended: ended, minutes: minutes, withoutHabits: withoutHabits, reminders: reminders,
+                                    meditationText: input.meditationText, now: stamp)
         }
         // #267 AC-18, #302: gestuft nach 400 erst ohne Gewohnheiten, dann auch ohne Erinnerungen; alle vor der Pause beim Senden.
         // Gleiche Stufen (nichts weggelassen, auch wegen der Größengrenze) entfallen.

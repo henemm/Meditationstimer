@@ -77,6 +77,24 @@
         "$ref": "#/$defs/reminder"
       }
     },
+    "meditationText": {
+      "description": "#396: Satz im Meditations-Tab; itemId nur, solange er unveraendert von Claude stammt. Ohne Satz fehlt das Feld.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "itemId": {
+          "$ref": "#/$defs/claudeId"
+        }
+      }
+    },
     "challenges": {
       "type": "array",
       "maxItems": 20,

@@ -94,6 +94,14 @@ struct ClaudeStoredChallenge: Codable, Equatable {
     }
 }
 
+/// #396: Satz von Claude samt dem Satz von vorher ("" = kein Satz), fuer die Ruecknahme (Ablage `claudeMeditationText`).
+struct ClaudeStoredMeditationText: Codable, Equatable {
+    var itemId: String
+    var revision: Int
+    var text: String
+    var previous: String
+}
+
 struct ClaudeApplyState: Codable, Equatable {
     var sets: [WorkoutSet]
     var presets: [AtemView.Preset]
@@ -104,6 +112,8 @@ struct ClaudeApplyState: Codable, Equatable {
     var trackerOps: [ClaudeTrackerOp] = []   // #65: Ergebnis des Kerns fuer den Gateway, nicht gespeichert
     var challenges: [ClaudeStoredChallenge] = []   // #63-2: Challenge-Rahmen (Ablage `claudeChallenges`)
     var knownTrackers: [String: String] = [:]   // #213: eigene Tracker `own.<uuid>` -> Name, fuer Ziel-Stufen
+    var introText: String = ""   // #396: Satz im Meditations-Tab (Ablage `introText`, "" = kein Satz)
+    var meditationText: ClaudeStoredMeditationText? = nil   // #396: Herkunft des Satzes von Claude
 }
 
 /// Wendet eine Lieferung auf eine Kopie des Zustands an: ganz oder gar nicht (Bausteine), jedes Ergebnis wird gemerkt.
@@ -121,10 +131,14 @@ func apply(_ delivery: ClaudeDelivery, to state: ClaudeApplyState,
             one = applyProgram(p, from: delivery, to: &work, lastSnapshotAt: lastSnapshotAt, initialSets: state.sets)
         case .exercise(let e): one = applyExercise(e, from: delivery, to: &work)
         case .breath(let b): one = applyBreath(b, from: delivery, to: &work, lastSnapshotAt: lastSnapshotAt)
-        case .withdrawal(let w): one = applyWithdrawal(w, to: &work, lastSnapshotAt: lastSnapshotAt)
+        case .withdrawal(let w):
+            let text = withdrawMeditationText(w, from: &work)   // #396
+            let rest = applyWithdrawal(w, to: &work, lastSnapshotAt: lastSnapshotAt)
+            if case .rejected = rest { one = rest } else { one = text == .applied ? .applied : rest }
         case .reminder(let r): one = applyReminder(r, from: delivery, to: &work, lastSnapshotAt: lastSnapshotAt, now: now)
         case .tracker(let t): one = applyTracker(t, from: delivery, to: &work)
         case .challenge(let c): one = applyChallenge(c, from: delivery, to: &work)
+        case .meditationText(let t): one = applyMeditationText(t, to: &work)
         default:
             one = .rejected(code: "KIND_NOT_SUPPORTED", reason: "Diese Art von Baustein kann die App noch nicht annehmen.")
         }
@@ -136,6 +150,7 @@ func apply(_ delivery: ClaudeDelivery, to state: ClaudeApplyState,
     if case .rejected = result {} else {
         final.sets = work.sets; final.presets = work.presets; final.exercises = work.exercises; final.reminders = work.reminders
         final.trackers = work.trackers; final.trackerOps = work.trackerOps; final.challenges = work.challenges
+        final.introText = work.introText; final.meditationText = work.meditationText
     }
     final.log.append(ClaudeApplyLogEntry(deliveryId: delivery.deliveryId, result: result, at: now))
     if final.log.count > 50 { final.log.removeFirst(final.log.count - 50) }
@@ -281,6 +296,27 @@ func applyWithdrawal(_ w: ClaudeWithdrawal, to state: inout ClaudeApplyState, la
     state.challenges.removeAll { hit($0.claude) }
     state.trackers.removeAll { trackers.contains($0) }
     state.trackerOps += trackers.map { .release(itemId: $0.itemId) }
+    return .applied
+}
+
+// MARK: - Satz fuer die freie Meditation (#396)
+
+/// Ersetzt den Satz; merkt den Satz von vorher (bei gleicher `itemId` bleibt der von vor der ersten Fassung).
+func applyMeditationText(_ t: ClaudeMeditationText, to state: inout ClaudeApplyState) -> ClaudeApplyResult {
+    let same = state.meditationText?.itemId == t.itemId ? state.meditationText : nil
+    if let same, t.revision <= same.revision { return .noEffect }
+    let previous = same?.previous ?? state.introText
+    state.meditationText = ClaudeStoredMeditationText(itemId: t.itemId, revision: t.revision, text: t.text, previous: previous)
+    state.introText = t.text
+    return .applied
+}
+
+/// Ruecknahme per `itemId`: Satz von vorher zurueck, ausser Henning hat ihn inzwischen geaendert (dann ohne Wirkung).
+func withdrawMeditationText(_ w: ClaudeWithdrawal, from state: inout ClaudeApplyState) -> ClaudeApplyResult {
+    guard let stored = state.meditationText, w.itemId == stored.itemId else { return .noEffect }
+    state.meditationText = nil
+    guard IntroText.normalized(state.introText) == stored.text else { return .noEffect }
+    state.introText = stored.previous
     return .applied
 }
 

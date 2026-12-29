@@ -32,9 +32,11 @@ final class MeditationSatzVonClaudeUITests: XCTestCase {
 
     // MARK: - Hilfen
 
-    private func launch(delivery: String? = nil) {
+    /// `reset`: leert vorher die Ablage (sonst bliebe ein Satz aus einem frueheren Lauf mit gleicher Revision stehen).
+    private func launch(delivery: String? = nil, reset: Bool = false) {
         if app.state != .notRunning { app.terminate() }
-        app.launchArguments = ["enable-testing"] + (delivery == nil ? [] : ["uitest-claude-apply"])
+        app.launchArguments = ["enable-testing"] + (reset ? ["uitest-reset-store"] : [])
+            + (delivery == nil ? [] : ["uitest-claude-apply"])
         app.launchEnvironment = delivery.map { ["UITEST_CLAUDE_DELIVERY": $0] } ?? [:]
         app.launch()
     }
@@ -88,7 +90,7 @@ final class MeditationSatzVonClaudeUITests: XCTestCase {
     func testGelieferterSatzStehtUeberDemRing() throws {
         let base = try ChainDelivery(Self.pair).base()
         let expected = try sentence(of: base)
-        launch(delivery: base.json)
+        launch(delivery: base.json, reset: true)
         openMeditationTab()
         let (ok, shown) = fieldShows(expected)
         XCTAssertTrue(ok, "Gelieferter Satz fehlt im Meditations-Tab: '\(shown)'")
@@ -103,7 +105,7 @@ final class MeditationSatzVonClaudeUITests: XCTestCase {
         let chain = try ChainDelivery(Self.pair)
         for item in [try chain.base(), try chain.variant("text-anders")] {
             let expected = try sentence(of: item)
-            launch(delivery: item.json)
+            launch(delivery: item.json, reset: true)
             openMeditationTab()
             let (ok, shown) = fieldShows(expected)
             XCTAssertTrue(ok, "Satz '\(expected)' fehlt: '\(shown)'")
@@ -113,7 +115,7 @@ final class MeditationSatzVonClaudeUITests: XCTestCase {
     /// Verhalten: Die Ruecknahme stellt Hennings eigenen Satz von vorher wieder her.
     func testRuecknahmeStelltEigenenSatzWiederHer() throws {
         let chain = try ChainDelivery(Self.pair)
-        launch()
+        launch(reset: true)
         openMeditationTab()
         typeOwnSentence()
         let base = try chain.base()
