@@ -78,7 +78,7 @@
       }
     },
     "meditationText": {
-      "description": "#396: Satz im Meditations-Tab; itemId nur, solange er unveraendert von Claude stammt. Ohne Satz fehlt das Feld.",
+      "description": "#396: aktueller Satz im Meditations-Tab (dieselbe Form wie intention.text an einer Meditations-Sitzung, #395; dort steht der Satz, mit dem eine vergangene Sitzung lief). itemId nur, solange er unveraendert von Claude stammt. Ohne Satz fehlt das Feld.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -86,9 +86,7 @@
       ],
       "properties": {
         "text": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 300
+          "$ref": "#/$defs/sentence"
         },
         "itemId": {
           "$ref": "#/$defs/claudeId"
@@ -204,6 +202,20 @@
           "pattern": "[^ \\u00A0\\n]"
         }
       ]
+    },
+    "sentence": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "allOf": [
+        {
+          "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F  ‪-‮⁦-⁩]*$"
+        },
+        {
+          "pattern": "[^ \\u00A0\\n]"
+        }
+      ],
+      "description": "#395/#396: Satz der offenen Meditation, einzeilig, 1 bis 300 Zeichen; gleich an der Sitzung (intention.text) und als aktueller Satz (meditationText.text)."
     },
     "description": {
       "type": "string",
@@ -1080,17 +1092,7 @@
           ],
           "properties": {
             "text": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 300,
-              "allOf": [
-                {
-                  "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F  ‪-‮⁦-⁩]*$"
-                },
-                {
-                  "pattern": "[^ \\u00A0\\n]"
-                }
-              ]
+              "$ref": "#/$defs/sentence"
             },
             "carried": {
               "enum": [

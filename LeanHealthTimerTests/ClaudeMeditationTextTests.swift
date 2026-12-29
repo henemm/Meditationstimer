@@ -139,6 +139,27 @@ final class ClaudeMeditationTextTests: XCTestCase {
         XCTAssertEqual(defaults.string(forKey: "introText"), "Mein Satz.")
     }
 
+    /// Abgestimmt mit #395: der aktuelle Satz steht in der Abschrift in derselben Form wie `intention.text` an der Sitzung
+    /// (einzeilig, ohne Steuer- und Richtungszeichen); die Herkunft bleibt am ungeglaetteten Satz erkennbar.
+    func testAbschriftSatzWieIntentionDerSitzung() throws {
+        let raw = "Erste Zeile\nzweite\u{202E} Zeile"
+        defaults.set(raw, forKey: "introText")
+        let now = Date()
+        var entry = SessionDiaryEntry(id: UUID(), startedAt: now.addingTimeInterval(-3600), kind: .meditation, programId: nil,
+                                      durationSeconds: 600, completed: true, rating: nil, note: nil)
+        entry.intention = raw
+        let data = TranscriptBuilder.build(sets: [], presets: [], claudeExercises: [], log: [], diary: [entry],
+                                           streaks: TranscriptStreaks(meditation: .init(current: 0, longest: 0),
+                                                                      workout: .init(current: 0, longest: 0)),
+                                           meditationText: TranscriptBuilder.meditationText(defaults), now: now)
+        let root = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let current = try XCTUnwrap((root["meditationText"] as? [String: Any])?["text"] as? String)
+        let sessions = try XCTUnwrap((root["history"] as? [String: Any])?["sessions"] as? [[String: Any]])
+        let atSession = try XCTUnwrap((sessions.first?["intention"] as? [String: Any])?["text"] as? String)
+        XCTAssertEqual(current, "Erste Zeile zweite Zeile")
+        XCTAssertEqual(current, atSession, "aktueller Satz und Satz der Sitzung in gleicher Form")
+    }
+
     func testAbschriftOhneSatzFehlt() {
         XCTAssertNil(TranscriptBuilder.meditationText(defaults))
         let data = TranscriptBuilder.build(sets: [], presets: [], claudeExercises: [], log: [], diary: [],

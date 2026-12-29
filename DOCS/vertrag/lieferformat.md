@@ -107,7 +107,7 @@ Regeln, geprüft im Prüfer (`Contracts/validator`), im Schema und im App-Leser:
 - **In der App:** Der gelieferte Satz ersetzt den Satz im Meditations-Tab (gekürzt und getrimmt wie eine Eingabe von Henning) und steht beim nächsten Start über dem Ring; eine laufende Meditation behält ihren Satz. Kein Hinweis auf die Herkunft. Die App merkt sich den Satz von vorher (auch „kein Satz“).
 - **Rücknahme:** `item_withdraw` mit der `itemId` stellt den Satz von vorher wieder her. Hat Henning den Satz inzwischen selbst geändert, bleibt sein Satz (keine Wirkung). Ein neuer Satz von Claude ersetzt den vorigen; die Rücknahme des neuen stellt dann den Satz von vor dem neuen wieder her.
 - **Aktualisierung:** `item_update` mit `fields` `{text}` ändert den Satz derselben `itemId`; der Satz von vorher bleibt der von vor der ersten Fassung.
-- **Abschrift:** Auf oberster Ebene `meditationText` mit `text` (aktueller Satz) und `itemId`, solange der Satz unverändert von Claude stammt; ohne Satz fehlt das Feld. So sieht Claude den Satz, bevor es einen neuen vorschlägt.
+- **Abschrift:** Auf oberster Ebene `meditationText` mit `text` (aktueller Satz) und `itemId`, solange der Satz unverändert von Claude stammt; ohne Satz fehlt das Feld. So sieht Claude den Satz, bevor es einen neuen vorschlägt. `text` hat dieselbe Form wie `intention.text` an einer Meditations-Sitzung (#395, einzeilig, ohne Steuerzeichen; Schema `$defs/sentence`): `meditationText` ist der Satz jetzt, `intention` der Satz, mit dem eine vergangene Sitzung lief, samt Rückblick. Beispiele: `Contracts/transcript/v2/valid/meditation-text.json`, `invalid/meditation-text-multiline.json`.
 
 Beispiel: `zusatz-s5-satz-gelassenheit.json` (Paar mit Variante `text-anders` und `withdraw`).
 

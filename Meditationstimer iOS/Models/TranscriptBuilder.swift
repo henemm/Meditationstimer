@@ -62,9 +62,10 @@ enum TranscriptBuilder {
 
     /// #396: `text` = aktueller Satz; `itemId` nur, solange er unveraendert von Claude stammt.
     static func meditationText(_ defaults: UserDefaults) -> [String: String]? {
-        guard let text = IntroText.normalized(defaults.string(forKey: ClaudeStore.introTextKey) ?? "") else { return nil }
+        guard let raw = IntroText.normalized(defaults.string(forKey: ClaudeStore.introTextKey) ?? ""),
+              let text = sentence(raw) else { return nil }
         var item = ["text": text]
-        if let stored = ClaudeStore.loadMeditationText(from: defaults), stored.text == text { item["itemId"] = stored.itemId }
+        if let stored = ClaudeStore.loadMeditationText(from: defaults), stored.text == raw { item["itemId"] = stored.itemId }
         return item
     }
 
@@ -259,9 +260,14 @@ enum TranscriptBuilder {
 
     /// #395: Satz (einzeilig, hoechstens 300 Zeichen) mit Antwort und Notiz; nil ohne Satz.
     private static func intention(_ e: SessionDiaryEntry) -> Item? {
-        let oneLine = e.intention.map { String($0.map { $0.isNewline ? " " : $0 }) }
-        guard let text = clean(oneLine, 300) else { return nil }
+        guard let text = sentence(e.intention) else { return nil }
         return compact(["text": text, "carried": e.carried?.rawValue, "note": clean(e.note, 200)])
+    }
+
+    /// #395/#396: Satz der offenen Meditation in der Abschrift, gleich fuer `meditationText` und `intention`:
+    /// einzeilig, ohne Steuer- und Richtungszeichen, hoechstens 300 Zeichen; nil, wenn nichts bleibt.
+    static func sentence(_ raw: String?) -> String? {
+        clean(raw.map { String($0.map { $0.isNewline ? " " : $0 }) }, IntroText.maxLength)
     }
 
     /// R20: geklemmt auf 0 bis 10000, `current` hoechstens `longest`.
