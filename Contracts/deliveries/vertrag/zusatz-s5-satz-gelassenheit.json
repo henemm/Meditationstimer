@@ -1,0 +1,70 @@
+{
+  "description": "Satz für die freie Meditation (#396): Claude setzt auf Bitte den Satz über dem Ring der offenen Meditation. Paar input/delivery mit Variante (anderer Satz) und Rücknahme (der Satz von vorher kommt zurück).",
+  "formatVersion": 2,
+  "step": "S5",
+  "area": "meditation",
+  "tool": "meditation_text_set",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "text": "Gelassen bleiben, auch wenn es eng wird.",
+    "why": "Henning wünscht sich für diese Woche einen Satz zur Gelassenheit."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/4",
+    "deliveryId": "8c2e4a6b-1d3f-4e5a-9b7c-2f4e6a8c0d13",
+    "source": "claude",
+    "createdAt": "2026-12-29T10:00:00Z",
+    "why": "Henning wünscht sich für diese Woche einen Satz zur Gelassenheit.",
+    "items": [
+      {
+        "kind": "meditationText",
+        "itemId": "claude.satz-gelassenheit",
+        "revision": 1,
+        "text": "Gelassen bleiben, auch wenn es eng wird."
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "text-anders",
+      "change": {
+        "path": "text",
+        "value": "Ich lasse los, was ich nicht ändern kann."
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/4",
+        "deliveryId": "8c2e4a6b-1d3f-4e5a-9b7c-2f4e6a8c0d14",
+        "source": "claude",
+        "createdAt": "2026-12-29T10:00:00Z",
+        "why": "Henning wünscht sich für diese Woche einen Satz zur Gelassenheit.",
+        "items": [
+          {
+            "kind": "meditationText",
+            "itemId": "claude.satz-gelassenheit",
+            "revision": 1,
+            "text": "Ich lasse los, was ich nicht ändern kann."
+          }
+        ]
+      }
+    }
+  ],
+  "withdraw": {
+    "input": {
+      "why": "Henning möchte wieder seinen vorigen Satz."
+    },
+    "delivery": {
+      "format": "hhhaven.delivery/1",
+      "deliveryId": "8c2e4a6b-1d3f-4e5a-9b7c-2f4e6a8c0d15",
+      "source": "claude",
+      "createdAt": "2026-12-29T10:00:00Z",
+      "why": "Henning möchte wieder seinen vorigen Satz.",
+      "items": [
+        {
+          "kind": "withdrawal",
+          "itemId": "claude.satz-gelassenheit"
+        }
+      ]
+    }
+  }
+}
