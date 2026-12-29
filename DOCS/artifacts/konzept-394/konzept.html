@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Konzept: Vorsatz und Rückblick bei der Meditation</title>
+<style>
+  :root { --blau:#007AFF; --grund:#F2F2F7; --karte:#FFFFFF; --text:#1C1C1E; --grau:#8E8E93; --linie:#E5E5EA; --gruen:#34C759; --orange:#FF9500; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--text); font:16px/1.5 -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+  main { max-width:1120px; margin:0 auto; padding:40px 32px 64px; }
+  h1 { font-size:30px; margin:0 0 6px; }
+  h2 { font-size:22px; margin:44px 0 10px; padding-top:18px; border-top:1px solid var(--linie); }
+  h3 { font-size:18px; margin:18px 0 6px; }
+  p { margin:6px 0 10px; max-width:780px; }
+  .unter { color:var(--grau); margin-bottom:20px; }
+  .kasten { background:var(--grund); border-radius:14px; padding:16px 20px; margin:14px 0; max-width:900px; }
+  .kasten.empf { background:#EAF3FF; border:1px solid #BBD7FF; }
+  .reihe { display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start; margin:14px 0; }
+  figure { margin:0; width:220px; }
+  figure img { width:220px; border-radius:22px; border:1px solid var(--linie); display:block; }
+  figcaption { font-size:13px; color:var(--grau); margin-top:6px; }
+  .variante { border:1px solid var(--linie); border-radius:18px; padding:20px 24px; margin:18px 0; }
+  .variante.empfohlen { border:2px solid var(--blau); }
+  .marke { display:inline-block; font-size:12px; font-weight:600; padding:2px 10px; border-radius:20px; background:var(--blau); color:#fff; vertical-align:middle; margin-left:8px; }
+  .lieferbar { font-weight:600; }
+  ul { margin:6px 0 10px; padding-left:22px; max-width:800px; }
+  li { margin:3px 0; }
+  table { border-collapse:collapse; margin:12px 0; font-size:15px; }
+  th, td { border:1px solid var(--linie); padding:8px 12px; text-align:left; vertical-align:top; }
+  th { background:var(--grund); }
+  /* Telefon-Entwürfe in App-Farben */
+  .tel { width:250px; height:520px; border-radius:36px; background:#D1D1D6; border:1px solid #C7C7CC; position:relative; overflow:hidden; flex:none; }
+  .tel .hinten { position:absolute; inset:0; background:var(--grund); filter:blur(3px); opacity:.7; }
+  .blatt { position:absolute; left:6px; right:6px; bottom:6px; background:#F7F7F9; border-radius:30px; padding:16px 16px 18px; box-shadow:0 -4px 20px rgba(0,0,0,.12); }
+  .knoepfe { display:flex; justify-content:space-between; margin-bottom:12px; }
+  .pille { background:#fff; border:1px solid #E0E0E5; border-radius:20px; padding:5px 12px; font-size:13px; font-weight:500; }
+  .pille.stark { font-weight:700; }
+  .klein { font-size:12px; color:var(--grau); }
+  .satz { background:#fff; border-radius:12px; padding:10px 12px; font-size:14px; font-style:italic; color:var(--blau); margin:6px 0 12px; }
+  .frage { font-weight:700; font-size:15px; margin:4px 0 8px; }
+  .wahl { display:flex; gap:6px; margin-bottom:10px; }
+  .wahl span { flex:1; text-align:center; background:#fff; border:1px solid #E0E0E5; border-radius:12px; padding:8px 2px; font-size:12px; }
+  .wahl span.an { background:var(--blau); color:#fff; border-color:var(--blau); }
+  .feld { background:#fff; border-radius:10px; padding:9px 10px; font-size:13px; color:#C7C7CC; }
+  .bild { background:var(--grund); position:absolute; inset:0; padding:46px 16px 16px; }
+  .karte { background:#fff; border-radius:18px; padding:14px; margin-bottom:12px; }
+  .zeile { display:flex; justify-content:space-between; font-size:13px; padding:6px 0; border-bottom:1px solid var(--linie); }
+  .zeile:last-child { border-bottom:0; }
+  .blauschrift { color:var(--blau); font-size:13px; }
+  .schalter { width:42px; height:24px; border-radius:12px; background:var(--gruen); position:relative; display:inline-block; vertical-align:middle; }
+  .schalter::after { content:""; position:absolute; right:2px; top:2px; width:20px; height:20px; border-radius:50%; background:#fff; }
+  .schalter.aus { background:#E5E5EA; } .schalter.aus::after { right:auto; left:2px; }
+  .titel { font-weight:700; font-size:20px; margin:0 0 10px; }
+  .chat { background:#fff; border-radius:14px; padding:10px 12px; font-size:13px; margin-bottom:8px; }
+  .chat.claude { background:#FFF6EC; }
+  .quellen li { font-size:14px; }
+  .quellen a { color:var(--blau); word-break:break-all; }
+</style>
+</head>
+<body>
+<main>
+<h1>Vorsatz und Rückblick bei der Meditation</h1>
+<p class="unter">Konzept zu deiner Frage vom 29.12.2026: „Nach einer freien Meditation kam jetzt eine Frage. Was soll die da und kommt die jedes Mal?“ · Stand App 3.2.2 · noch keine Änderung an der App</p>
+
+<div class="kasten empf">
+  <strong>Kurz:</strong> Heute stehen der Satz vor der Meditation und die Frage danach unverbunden nebeneinander. Die Frage kommt nach jeder freien Meditation, auch wenn du nichts vorgenommen hast, und sagt nicht, wozu. Üblich ist das Gegenteil: Der Rückblick greift den Vorsatz auf und schließt so den Kreis. <strong>Meine Empfehlung ist Variante A</strong>: Die Frage kommt nur, wenn du vorher einen Satz gesetzt hast, sie zeigt diesen Satz und will nur einen Tipp. Claude sieht beides und kann daraus im Gespräch neue Sätze vorschlagen.
+</div>
+
+<h2>1. Heute (3.2.2)</h2>
+<div class="reihe">
+  <figure><img src="img/heute-start.png" alt="Startseite offene Meditation"><figcaption>Vorher: „Satz oder Mantra hinzufügen“, freiwillig.</figcaption></figure>
+  <figure><img src="img/heute-meditation.png" alt="Meditation läuft"><figcaption>Während: der Satz steht im Bild.</figcaption></figure>
+  <figure><img src="img/heute-themenblatt.png" alt="Frage nach dem Thema"><figcaption>Danach: „Welches Thema hatte diese Meditation?“, immer.</figcaption></figure>
+  <figure><img src="img/heute-tagesansicht.png" alt="Tagesansicht mit Thema"><figcaption>Später: das Thema steht in der Tagesansicht.</figcaption></figure>
+</div>
+<p><strong>Warum es gestückelt wirkt:</strong></p>
+<ul>
+  <li>Die Frage kommt nach <em>jeder</em> freien Meditation über 5 Sekunden, auch ohne Satz, ohne Erklärung, wozu sie dient.</li>
+  <li>Sie fragt nach einem „Thema“, nicht nach dem Satz, den du dir vorgenommen hast. Satz und Frage wissen nichts voneinander.</li>
+  <li>Der Satz bleibt stehen, bis du ihn löschst. Nach Tagen läuft er still weiter, und die Frage kommt trotzdem.</li>
+  <li>Claude sieht nur das eingetippte Thema, den Satz selbst nicht. Claude kann für die freie Meditation auch keinen Satz vorschlagen oder setzen.</li>
+</ul>
+
+<h2>2. Was üblich ist</h2>
+<ul>
+  <li><strong>Vorsatz und Rückblick gehören zusammen.</strong> In der Meditationslehre setzt man am Anfang eine Absicht und kehrt am Ende zu ihr zurück (Thupten Jinpa: die Widmung am Ende „schließt den Kreis“; Kadampa: Vorbereitung, Meditation, Widmung; iRest: Sankalpa am Anfang und am Ende).</li>
+  <li><strong>Die großen Apps fragen danach nur freiwillig.</strong> Insight Timer zeigt nach jeder Sitzung eine Rückblick-Seite, die man in den Einstellungen abschalten kann; die Tagebuch-Frage kommt nur, wenn man sie einschaltet. Calm fragt nach der Stimmung, auch das abschaltbar. Waking Up und Headspace fragen gar nicht schriftlich.</li>
+  <li><strong>Kurz wirkt am besten.</strong> Konkrete Vorsätze helfen nachweislich (Gollwitzer und Sheeran, 94 Studien). Ein kurzer Rückblick mit einem Tipp hält die Leute eher dabei als ein Freitextfeld (Calm-Auswertung, JMIR 2021).</li>
+  <li><strong>Apple Journal</strong> schlägt Einträge aus Ereignissen vor, statt zu fragen: der Rückblick wird angeboten, nicht verlangt.</li>
+</ul>
+
+<h2>3. Varianten</h2>
+
+<div class="variante empfohlen">
+<h3>A · Kreis schließen <span class="marke">Empfehlung</span></h3>
+<p>Die Frage danach gibt es nur, wenn du vorher einen Satz gesetzt hast. Sie zeigt deinen Satz und fragt mit einem Tipp, ob er dich getragen hat; eine Notiz ist möglich, nicht nötig. Ohne Satz endet die Meditation wie früher, ganz ohne Frage. Der Satz gilt für die nächste Meditation und lässt sich dort mit einem Tipp löschen oder ändern.</p>
+<div class="reihe">
+  <div class="tel"><div class="hinten"></div>
+    <div class="blatt">
+      <div class="knoepfe"><span class="pille">Überspringen</span><span class="pille stark">Fertig</span></div>
+      <div class="klein">Dein Satz für diese Meditation</div>
+      <div class="satz">„Ich lasse den Tag los.“</div>
+      <div class="frage">Hat er dich getragen?</div>
+      <div class="wahl"><span class="an">Ja</span><span>Teils</span><span>Kaum</span></div>
+      <div class="feld">Notiz (optional)</div>
+    </div>
+  </div>
+  <div class="tel"><div class="bild">
+      <div class="titel">Claude-Gespräch</div>
+      <div class="chat">Wie liefen meine Meditationen diese Woche?</div>
+      <div class="chat claude">Fünf Sitzungen mit „Ich lasse den Tag los.“ Viermal hat er dich getragen, einmal kaum, am Montag mit der Notiz „Kopf voll von der Arbeit“. Willst du für die nächsten Tage „Ich bin hier, nicht dort.“ probieren? Ich kann ihn dir als Satz für die freie Meditation setzen.</div>
+      <div class="chat">Ja, setz ihn.</div>
+  </div></div>
+</div>
+<ul>
+  <li><strong>Für dich:</strong> Die Frage kommt nur, wenn sie einen Sinn hat, und der Sinn steht oben im Blatt. Ein Tipp genügt.</li>
+  <li><strong>Mit Claude:</strong> Satz, Rückblick und Notiz gehen in die Abschrift für Claude. Claude erkennt, welche Sätze tragen, schlägt neue vor und kann sie dir für die freie Meditation setzen. Gelieferte Meditationen mit eigenem Leitsatz fragen am Ende genauso.</li>
+  <li><strong>Folgen:</strong> Das bisherige Feld „Thema“ entfällt; bereits eingetragene Themen bleiben in der Tagesansicht sichtbar. Wer nie einen Satz setzt, sieht nie eine Frage.</li>
+  <li class="lieferbar">Von Claude lieferbar: ja, für Lesen und Setzen des Satzes. Dafür braucht die Abschrift zwei Angaben mehr (Satz, Rückblick) und das Lieferformat eine Angabe „Satz für die freie Meditation“.</li>
+</ul>
+</div>
+
+<div class="variante">
+<h3>B · Frage ganz weg, Rückblick nur nachträglich</h3>
+<p>Nach der Meditation kommt nichts mehr. Wer will, tippt in der Tagesansicht auf die Sitzung und trägt dort nachträglich etwas ein.</p>
+<div class="reihe">
+  <div class="tel"><div class="bild">
+    <div class="titel">Dienstag, 29. Dez.</div>
+    <div class="karte">
+      <div class="zeile"><span>🧘 Offene Meditation · 10 min</span><span class="klein">07:12</span></div>
+      <div class="zeile"><span class="blauschrift">＋ Notiz hinzufügen</span><span></span></div>
+    </div>
+    <div class="karte"><div class="zeile"><span>🏃 Workout · 20 min</span><span class="klein">18:30</span></div></div>
+  </div></div>
+</div>
+<ul>
+  <li><strong>Für dich:</strong> Am ruhigsten, keine Unterbrechung am Ende.</li>
+  <li><strong>Mit Claude:</strong> Claude sieht nur, was du von dir aus nachträgst, in der Praxis also fast nichts. Der Satz vorher bleibt ohne Rückmeldung.</li>
+  <li><strong>Folgen:</strong> Der Kreis bleibt offen; der Satz ist nur noch Anzeige während der Meditation.</li>
+  <li class="lieferbar">Von Claude lieferbar: ja für die Anzeige, nein für den Rückblick (es gibt keinen).</li>
+</ul>
+</div>
+
+<div class="variante">
+<h3>C · Wie heute, aber abschaltbar</h3>
+<p>Die Frage bleibt nach jeder freien Meditation, bekommt eine Zeile, wozu sie dient, und lässt sich in den Einstellungen abschalten (wie bei Insight Timer).</p>
+<div class="reihe">
+  <div class="tel"><div class="bild">
+    <div class="titel">Einstellungen</div>
+    <div class="karte">
+      <div class="zeile"><span>Nach der Meditation fragen</span><span class="schalter"></span></div>
+      <div class="zeile"><span class="klein">Ein Wort zur Meditation, damit du und Claude später sehen, worum es ging.</span><span></span></div>
+    </div>
+  </div></div>
+</div>
+<ul>
+  <li><strong>Für dich:</strong> Kleinster Umbau, aber Satz und Frage bleiben getrennt. Das Gefühl „gestückelt“ bleibt.</li>
+  <li><strong>Mit Claude:</strong> wie heute: Claude sieht das Thema, nicht den Satz.</li>
+  <li><strong>Folgen:</strong> ein neuer Schalter in den Einstellungen; die Frage passt weiter nicht zum Satz.</li>
+  <li class="lieferbar">Von Claude lieferbar: ja für das Lesen des Themas, nein für den Satz.</li>
+</ul>
+</div>
+
+<h2>4. Vergleich</h2>
+<table>
+  <tr><th></th><th>A Kreis schließen</th><th>B ganz weg</th><th>C abschaltbar</th></tr>
+  <tr><td>Frage nach jeder Meditation?</td><td>nein, nur mit Satz</td><td>nie</td><td>ja, außer abgeschaltet</td></tr>
+  <tr><td>Weiß man, wozu?</td><td>ja, der Satz steht oben</td><td>entfällt</td><td>eine Zeile Erklärung</td></tr>
+  <tr><td>Claude sieht den Satz</td><td>ja</td><td>nein</td><td>nein</td></tr>
+  <tr><td>Claude kann Satz setzen</td><td>ja</td><td>nein</td><td>nein</td></tr>
+  <tr><td>Umfang</td><td>mittel (Blatt, Abschrift, Lieferformat)</td><td>klein</td><td>klein</td></tr>
+</table>
+
+<div class="kasten empf">
+<strong>Empfehlung: A.</strong> Nur A beantwortet deine beiden Punkte zugleich: Du musst nichts eintragen, ohne zu wissen wozu, und Vorsatz, Meditation und Rückblick werden ein Ablauf statt drei Stücke. Es ist zugleich die übliche Praxis aus Lehre und Apps. B ist ruhiger, nimmt aber Claude jede Rückmeldung. C ändert am Grundproblem nichts.<br><br>
+<strong>Was kippen würde:</strong> Willst du nach der Meditation grundsätzlich nie gefragt werden, auch nicht zu deinem eigenen Satz, ist B richtig. Dann entfällt der Rückblick für Claude, und der bisherige Plan „Vorsatz und Rückblick“ wäre auf „nur Vorsatz“ zu verkleinern.
+</div>
+
+<h2>5. Quellen</h2>
+<ul class="quellen">
+  <li>Insight Timer, Rückblick-Seiten abschalten: <a href="https://insight-timer.freshdesk.com/support/solutions/articles/67000753553-how-do-i-disable-post-meditation-screens-">insight-timer.freshdesk.com …67000753553</a></li>
+  <li>Insight Timer, Tagebuch-Frage nur eingeschaltet: <a href="https://insight-timer.freshdesk.com/support/solutions/articles/67000664991-how-do-i-add-journal-entries-">insight-timer.freshdesk.com …67000664991</a></li>
+  <li>Insight Timer, Daily Check-In: <a href="https://insight-timer.freshdesk.com/support/solutions/articles/67000685931-what-is-daily-check-in-">insight-timer.freshdesk.com …67000685931</a></li>
+  <li>Calm, Check-ins: <a href="https://support.calm.com/hc/en-us/articles/9699990936731-How-to-Use-Check-Ins">support.calm.com …9699990936731</a></li>
+  <li>JMIR mHealth 2021, Calm-Stimmungs-Check-ins: <a href="https://mhealth.jmir.org/2021/4/e27106/">mhealth.jmir.org/2021/4/e27106</a></li>
+  <li>Thupten Jinpa, Lion's Roar: <a href="https://www.lionsroar.com/set-your-intention-rejoice-in-your-day/">lionsroar.com/set-your-intention-rejoice-in-your-day</a></li>
+  <li>Kadampa, Aufbau einer Sitzung: <a href="https://kadampa.org/reference/the-meditation-session">kadampa.org/reference/the-meditation-session</a></li>
+  <li>Richard Miller, iRest (Yoga Journal): <a href="https://www.irest.org/sites/default/files/YogaJournal-RichardMiller-04april-meditation.pdf">irest.org … YogaJournal-RichardMiller</a></li>
+  <li>Gollwitzer und Sheeran 2006, Umsetzungsabsichten: <a href="https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions">cancercontrol.cancer.gov … implementation-intentions</a></li>
+  <li>Apple Journal, WWDC 2024: <a href="https://developer.apple.com/videos/play/wwdc2024/10209/">developer.apple.com/videos/play/wwdc2024/10209</a></li>
+  <li>Waking Up, Funktionen: <a href="https://www.wakingup.com/inside-the-app">wakingup.com/inside-the-app</a></li>
+</ul>
+</main>
+</body>
+</html>
