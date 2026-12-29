@@ -2,20 +2,17 @@
 //  MantraThemaUITests.swift
 //  LeanHealthTimerUITests
 //
-//  TDD RED #191: Satz oder Mantra waehrend der ganzen Meditation, Thema danach.
+//  TDD RED #191: Satz oder Mantra waehrend der ganzen Meditation; #395: Rueckblick danach nur mit Satz.
 //  Spec: docs/specs/fast/feat-191-mantra.md (AC-1, AC-2, AC-4, AC-5, AC-6, AC-7).
 //
 //  Neue Kennungen (vom Developer einzubauen):
-//    meditation.topic.sheet   Themenblatt nach der offenen Meditation
-//    meditation.topic.field   freies Textfeld im Blatt
-//    meditation.topic.save    Knopf "Speichern"
-//    meditation.topic.skip    Knopf "Ueberspringen"
+//    meditation.reflection.sheet / .intention / .carried.<yes|partly|barely> / .note / .skip / .done (#395)
 //    dayDetail.sessionRow.meditation   Zeile einer Meditation in der Tagesansicht (Anker)
 //    dayDetail.meditationTopic         zweite Zeile mit dem Thema (nur wenn ein Thema da ist)
 //  Vorhandene: meditation.introText, meditation.runIntro, meditation.runPhase (laut Spec), meditation.ring,
 //  diaryReadout (Startargument uitest-diary-readout, steht im Workout-Reiter), calendar.day.<yyyy-MM-dd>.
 //  Neue Lokalisierungsschluessel (englischer Text = Schluessel, DE/EN laut Spec):
-//    "Add a phrase or mantra" / "What was this meditation about?" / "A word or a sentence (optional)".
+//    "Add a phrase or mantra" / "Your sentence for this meditation" / "Did it carry you?" (#395).
 //  Vorhandene Schluessel: "Save", "Skip", "Closing", "End".
 //  Aufruf: ./Scripts/run-uitests.sh MantraThemaUITests/<Methode>
 //
@@ -67,7 +64,7 @@ final class MantraThemaUITests: XCTestCase {
         endButton().tap()
     }
 
-    private func topicSheet() -> XCUIElement { element("meditation.topic.sheet") }
+    private func sheet() -> XCUIElement { element("meditation.reflection.sheet") }
 
     /// Letzter Tagebucheintrag aus der Pruefzeile im Workout-Reiter (Position 1).
     private func diaryReadout() -> [String: String] {
@@ -97,14 +94,28 @@ final class MantraThemaUITests: XCTestCase {
         return XCTWaiter().wait(for: [exp], timeout: timeout) == .completed
     }
 
-    private func enterTopicAndSave(_ topic: String) {
-        let field = element("meditation.topic.field")
-        XCTAssertTrue(field.waitForExistence(timeout: 5), "Themenfeld fehlt")
-        field.tap()
-        app.typeText(topic)
-        let save = element("meditation.topic.save")
-        XCTAssertTrue(save.waitForExistence(timeout: 5), "Speichern fehlt")
-        save.tap()
+    /// #395: Antwort waehlen, optional Notiz tippen, "Fertig".
+    private func answer(_ carried: String?, note: String? = nil, shot: String? = nil) {
+        if let carried {
+            let b = element("meditation.reflection.carried.\(carried)")
+            XCTAssertTrue(b.waitForExistence(timeout: 5), "Antwort \(carried) fehlt")
+            b.tap()
+        }
+        if let note {
+            let field = element("meditation.reflection.note")
+            XCTAssertTrue(field.waitForExistence(timeout: 5), "Notizfeld fehlt")
+            field.tap()
+            app.typeText(note)
+        }
+        if let shot {
+            let attachment = XCTAttachment(screenshot: app.screenshot())
+            attachment.name = shot
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+        let done = element("meditation.reflection.done")
+        XCTAssertTrue(done.waitForExistence(timeout: 5), "Fertig fehlt")
+        done.tap()
     }
 
     // MARK: - AC-1
@@ -164,62 +175,80 @@ final class MantraThemaUITests: XCTestCase {
         XCTAssertFalse(element("meditation.runIntro").exists, "meditation.runIntro darf ohne Satz nicht existieren")
     }
 
-    // MARK: - AC-5
+    // MARK: - #395 Rueckblick nur mit Satz (ersetzt AC-5/AC-6 aus #191)
 
-    /// Verhalten: Nach "Beenden" (laenger als 5 s) erscheint das Themenblatt mit der Frage; "Dankbarkeit" + Speichern
-    /// legt die Notiz an die letzte Meditations-Sitzung.
-    func testSheetAfterEndSavesTopicInDiary() throws {
+    /// Verhalten: Ohne Satz endet die Meditation still: kein Blatt, die Sitzung steht trotzdem im Tagebuch.
+    func testNoSheetWithoutSentence() throws {
         launch(["-introText", ""])
         startMeditation()
         runLongerThanFiveSecondsAndEnd()
-        XCTAssertTrue(topicSheet().waitForExistence(timeout: 10), "meditation.topic.sheet erscheint nicht")
-        XCTAssertTrue(app.staticTexts[UITestCatalog.text("What was this meditation about?")].firstMatch.exists,
-                      "Frage fehlt im Blatt")
-        enterTopicAndSave("Dankbarkeit")
-        XCTAssertTrue(gone(topicSheet()), "Blatt schliesst nach Speichern nicht")
-        let d = waitForDiary { $0["kind"] == "meditation" && $0["note"] == "Dankbarkeit" }
-        XCTAssertEqual(d["kind"], "meditation")
-        XCTAssertEqual(d["note"], "Dankbarkeit", "Notiz an der Meditations-Sitzung fehlt: \(d)")
-    }
-
-    /// Verhalten: Auch beim natuerlichen Ende (Gong) erscheint das Themenblatt.
-    func testSheetAfterNaturalEnd() throws {
-        launch(["-introText", "", "-phase1Minutes", "1", "-phase2Minutes", "1"])
-        startMeditation()
-        XCTAssertTrue(topicSheet().waitForExistence(timeout: 200), "meditation.topic.sheet nach natuerlichem Ende fehlt")
-    }
-
-    // MARK: - AC-6
-
-    /// Verhalten: "Ueberspringen" schliesst das Blatt, die Sitzung hat keine Notiz.
-    func testSkipSavesNothing() throws {
-        launch(["-introText", ""])
-        startMeditation()
-        runLongerThanFiveSecondsAndEnd()
-        XCTAssertTrue(topicSheet().waitForExistence(timeout: 10), "Blatt fehlt")
-        let field = element("meditation.topic.field")
-        if field.waitForExistence(timeout: 3) { field.tap(); app.typeText("Wird nicht gespeichert") }
-        let skip = element("meditation.topic.skip")
-        XCTAssertTrue(skip.waitForExistence(timeout: 5), "Ueberspringen fehlt")
-        skip.tap()
-        XCTAssertTrue(gone(topicSheet()), "Blatt schliesst nicht")
+        XCTAssertFalse(sheet().waitForExistence(timeout: 5), "Ohne Satz darf kein Blatt erscheinen")
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 10), "Karte ist nicht zurueck")
         let d = waitForDiary { $0["kind"] == "meditation" }
         XCTAssertEqual(d["kind"], "meditation", "Tagebuch-Sitzung fehlt: \(d)")
-        XCTAssertEqual(d["note"], "-", "Sitzung darf keine Notiz haben: \(d)")
+        XCTAssertEqual(d["intention"], "-", "Ohne Satz kein Satz an der Sitzung: \(d)")
     }
 
-    /// Verhalten: Leer gespeichert schliesst das Blatt, die Sitzung hat keine Notiz.
-    func testEmptySaveSavesNothing() throws {
-        launch(["-introText", ""])
+    /// Verhalten: Mit Satz zeigt das Blatt den Satz, die Frage und drei Antworten; "Teils" + Notiz + "Fertig"
+    /// legt Satz, Antwort und Notiz an die Sitzung.
+    func testSheetWithSentenceSavesAnswer() throws {
+        launch(["-introText", sentence])
         startMeditation()
         runLongerThanFiveSecondsAndEnd()
-        XCTAssertTrue(topicSheet().waitForExistence(timeout: 10), "Blatt fehlt")
-        let save = element("meditation.topic.save")
-        XCTAssertTrue(save.waitForExistence(timeout: 5), "Speichern fehlt")
-        save.tap()
-        XCTAssertTrue(gone(topicSheet()), "Blatt schliesst nicht")
+        XCTAssertTrue(sheet().waitForExistence(timeout: 10), "meditation.reflection.sheet erscheint nicht")
+        XCTAssertTrue(app.staticTexts[UITestCatalog.text("Your sentence for this meditation")].firstMatch.exists,
+                      "Ueberschrift zum Satz fehlt")
+        XCTAssertTrue(app.staticTexts[UITestCatalog.text("Did it carry you?")].firstMatch.exists, "Frage fehlt")
+        let shown = element("meditation.reflection.intention")
+        XCTAssertTrue(shown.waitForExistence(timeout: 5), "Satz fehlt im Blatt")
+        XCTAssertTrue(text(of: shown).contains(sentence), "Satz falsch: '\(text(of: shown))'")
+        for option in ["yes", "partly", "barely"] {
+            XCTAssertTrue(element("meditation.reflection.carried.\(option)").exists, "Antwort \(option) fehlt")
+        }
+        XCTAssertFalse(element("meditation.topic.field").exists, "Freies Feld Thema muss entfallen")
+        answer("partly", note: "Dankbarkeit", shot: "rueckblick-satz")
+        XCTAssertTrue(gone(sheet()), "Blatt schliesst nach Fertig nicht")
+        let d = waitForDiary { $0["kind"] == "meditation" && $0["carried"] == "partly" }
+        XCTAssertEqual(d["carried"], "partly", "Antwort fehlt: \(d)")
+        XCTAssertEqual(d["note"], "Dankbarkeit", "Notiz fehlt: \(d)")
+        XCTAssertEqual(d["intention"], sentence, "Satz fehlt an der Sitzung: \(d)")
+    }
+
+    /// Verhalten: Auch beim natuerlichen Ende (Gong) erscheint das Blatt, wenn ein Satz gesetzt war.
+    func testSheetAfterNaturalEnd() throws {
+        launch(["-introText", sentence, "-phase1Minutes", "1", "-phase2Minutes", "1"])
+        startMeditation()
+        XCTAssertTrue(sheet().waitForExistence(timeout: 200), "Blatt nach natuerlichem Ende fehlt")
+    }
+
+    /// Verhalten: "Ueberspringen" schliesst das Blatt; die Sitzung behaelt den Satz, aber ohne Antwort und Notiz.
+    func testSkipSavesNothing() throws {
+        launch(["-introText", sentence])
+        startMeditation()
+        runLongerThanFiveSecondsAndEnd()
+        XCTAssertTrue(sheet().waitForExistence(timeout: 10), "Blatt fehlt")
+        element("meditation.reflection.carried.yes").tap()
+        let skip = element("meditation.reflection.skip")
+        XCTAssertTrue(skip.waitForExistence(timeout: 5), "Ueberspringen fehlt")
+        skip.tap()
+        XCTAssertTrue(gone(sheet()), "Blatt schliesst nicht")
         let d = waitForDiary { $0["kind"] == "meditation" }
-        XCTAssertEqual(d["note"], "-", "Sitzung darf keine Notiz haben: \(d)")
+        XCTAssertEqual(d["carried"], "-", "Keine Antwort nach Ueberspringen: \(d)")
+        XCTAssertEqual(d["note"], "-", "Keine Notiz nach Ueberspringen: \(d)")
+        XCTAssertEqual(d["intention"], sentence, "Satz bleibt an der Sitzung: \(d)")
+    }
+
+    /// Verhalten: "Fertig" ohne Antwort und Notiz schliesst das Blatt und speichert nichts.
+    func testDoneWithoutAnswerSavesNothing() throws {
+        launch(["-introText", sentence])
+        startMeditation()
+        runLongerThanFiveSecondsAndEnd()
+        XCTAssertTrue(sheet().waitForExistence(timeout: 10), "Blatt fehlt")
+        answer(nil)
+        XCTAssertTrue(gone(sheet()), "Blatt schliesst nicht")
+        let d = waitForDiary { $0["kind"] == "meditation" }
+        XCTAssertEqual(d["carried"], "-", "\(d)")
+        XCTAssertEqual(d["note"], "-", "\(d)")
     }
 
     /// Startet die offene Meditation ohne die lange Alert-Wartezeit von `startOpenMeditation()` (bis 5 s), damit
@@ -238,22 +267,21 @@ final class MantraThemaUITests: XCTestCase {
         }
     }
 
-    /// Verhalten: Eine Meditation unter 5 s zeigt nach "Beenden" kein Blatt.
+    /// Verhalten: Eine Meditation unter 5 s zeigt auch mit Satz nach "Beenden" kein Blatt.
     func testNoSheetForVeryShortMeditation() throws {
-        launch(["-introText", ""])
+        launch(["-introText", sentence])
         // Zuerst der lange Lauf: erteilt Health und belegt, dass das Blatt ueberhaupt erscheinen kann (Gegenprobe).
         startMeditation()
         runLongerThanFiveSecondsAndEnd()
-        XCTAssertTrue(topicSheet().waitForExistence(timeout: 10), "Blatt fehlt nach Meditation ueber 5 s")
-        element("meditation.topic.skip").tap()
-        XCTAssertTrue(gone(topicSheet()), "Blatt schliesst nicht")
+        XCTAssertTrue(sheet().waitForExistence(timeout: 10), "Blatt fehlt nach Meditation ueber 5 s")
+        element("meditation.reflection.skip").tap()
+        XCTAssertTrue(gone(sheet()), "Blatt schliesst nicht")
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 10), "Karte ist nicht zurueck")
-        // Danach der kurze Lauf: sofort beenden, deutlich unter 5 s.
         startMeditationQuickly()
         XCTAssertTrue(element("meditation.ring").waitForExistence(timeout: 10), "Ring fehlt")
         XCTAssertTrue(endButton().waitForExistence(timeout: 2), "Beenden fehlt")
         endButton().tap()
-        XCTAssertFalse(topicSheet().waitForExistence(timeout: 5), "Blatt darf unter 5 s nicht erscheinen")
+        XCTAssertFalse(sheet().waitForExistence(timeout: 5), "Blatt darf unter 5 s nicht erscheinen")
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 10), "Karte ist nicht zurueck")
     }
 
@@ -266,35 +294,31 @@ final class MantraThemaUITests: XCTestCase {
         cell.tap()
     }
 
-    /// Verhalten: Eine Meditation mit Thema "Dankbarkeit" zeigt es in der Tagesansicht als zweite Zeile.
-    func testDayDetailShowsTopic() throws {
-        launch(["-introText", ""])
+    /// Verhalten: Die Notiz des Rueckblicks steht in der Tagesansicht als zweite Zeile unter der Meditation.
+    func testDayDetailShowsNote() throws {
+        launch(["-introText", sentence])
         startMeditation()
         runLongerThanFiveSecondsAndEnd()
-        XCTAssertTrue(topicSheet().waitForExistence(timeout: 10), "Blatt fehlt")
-        enterTopicAndSave("Dankbarkeit")
-        XCTAssertTrue(gone(topicSheet()), "Blatt schliesst nicht")
+        XCTAssertTrue(sheet().waitForExistence(timeout: 10), "Blatt fehlt")
+        answer("yes", note: "Dankbarkeit")
+        XCTAssertTrue(gone(sheet()), "Blatt schliesst nicht")
         openTodayInCalendar()
         let row = element("dayDetail.sessionRow.meditation")
         XCTAssertTrue(row.waitForExistence(timeout: 15), "Zeile der Meditation fehlt in der Tagesansicht")
         let topic = element("dayDetail.meditationTopic")
-        XCTAssertTrue(topic.waitForExistence(timeout: 5), "Zweite Zeile mit dem Thema fehlt")
-        XCTAssertTrue(text(of: topic).contains("Dankbarkeit"), "Thema falsch: '\(text(of: topic))'")
+        XCTAssertTrue(topic.waitForExistence(timeout: 5), "Zweite Zeile mit der Notiz fehlt")
+        XCTAssertTrue(text(of: topic).contains("Dankbarkeit"), "Notiz falsch: '\(text(of: topic))'")
     }
 
-    /// Verhalten: Eine Meditation ohne Thema zeigt keine zweite Zeile.
-    func testDayDetailWithoutTopicHasNoSecondLine() throws {
+    /// Verhalten: Eine Meditation ohne Satz zeigt keine zweite Zeile.
+    func testDayDetailWithoutNoteHasNoSecondLine() throws {
         launch(["-introText", ""])
         startMeditation()
         runLongerThanFiveSecondsAndEnd()
-        XCTAssertTrue(topicSheet().waitForExistence(timeout: 10), "Blatt fehlt")
-        let skip = element("meditation.topic.skip")
-        XCTAssertTrue(skip.waitForExistence(timeout: 5), "Ueberspringen fehlt")
-        skip.tap()
-        XCTAssertTrue(gone(topicSheet()), "Blatt schliesst nicht")
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 10), "Karte ist nicht zurueck")
         openTodayInCalendar()
         XCTAssertTrue(element("dayDetail.sessionRow.meditation").waitForExistence(timeout: 15),
                       "Zeile der Meditation fehlt in der Tagesansicht")
-        XCTAssertFalse(element("dayDetail.meditationTopic").exists, "Ohne Thema keine zweite Zeile")
+        XCTAssertFalse(element("dayDetail.meditationTopic").exists, "Ohne Notiz keine zweite Zeile")
     }
 }
