@@ -1071,6 +1071,48 @@
               "pattern": "[^ \\u00A0\\n]"
             }
           ]
+        },
+        "intention": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "allOf": [
+                {
+                  "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F  ‪-‮⁦-⁩]*$"
+                },
+                {
+                  "pattern": "[^ \\u00A0\\n]"
+                }
+              ]
+            },
+            "carried": {
+              "enum": [
+                "yes",
+                "partly",
+                "barely"
+              ]
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "allOf": [
+                {
+                  "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F  ‪-‮⁦-⁩]*$"
+                },
+                {
+                  "pattern": "[^ \\u00A0\\n]"
+                }
+              ]
+            }
+          }
         }
       },
       "allOf": [
@@ -1112,8 +1154,17 @@
               "programId"
             ],
             "not": {
-              "required": [
-                "topic"
+              "anyOf": [
+                {
+                  "required": [
+                    "topic"
+                  ]
+                },
+                {
+                  "required": [
+                    "intention"
+                  ]
+                }
               ]
             }
           }
@@ -1140,6 +1191,11 @@
                 {
                   "required": [
                     "topic"
+                  ]
+                },
+                {
+                  "required": [
+                    "intention"
                   ]
                 }
               ]

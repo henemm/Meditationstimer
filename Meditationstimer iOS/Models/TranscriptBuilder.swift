@@ -251,8 +251,17 @@ enum TranscriptBuilder {
             item["feedback"] = compact(["rating": rating.rawValue, "note": clean(e.note, 200)])
         }
         // #191: Thema der Meditation (Notiz ohne Bewertung; Notiz mit Bewertung ist Altlast und bleibt draussen)
-        if e.kind == .meditation, e.rating == nil { item["topic"] = clean(e.note, 200) }
+        if e.kind == .meditation, e.rating == nil {
+            if let intention = intention(e) { item["intention"] = intention } else { item["topic"] = clean(e.note, 200) }
+        }
         return item
+    }
+
+    /// #395: Satz (einzeilig, hoechstens 300 Zeichen) mit Antwort und Notiz; nil ohne Satz.
+    private static func intention(_ e: SessionDiaryEntry) -> Item? {
+        let oneLine = e.intention.map { String($0.map { $0.isNewline ? " " : $0 }) }
+        guard let text = clean(oneLine, 300) else { return nil }
+        return compact(["text": text, "carried": e.carried?.rawValue, "note": clean(e.note, 200)])
     }
 
     /// R20: geklemmt auf 0 bis 10000, `current` hoechstens `longest`.
