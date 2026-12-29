@@ -19,6 +19,7 @@ struct TranscriptInput {
     var streaks = TranscriptStreaks(meditation: .init(current: 0, longest: 0), workout: .init(current: 0, longest: 0))
     var reminders: [SmartReminder]?   // #262: nil, wenn die Liste nicht lesbar war; blockiert die Abschrift nicht
     var unreadable = false
+    var meditationText: [String: String]?   // #396: Satz im Meditations-Tab, nil = kein Satz
 }
 
 /// R20: Serien Meditation und Workout, aus dem Tagebuch der letzten 90 Tage gerechnet (#337).
@@ -55,7 +56,17 @@ enum TranscriptBuilder {
                                         workout: streak(seconds.mapValues(\.workout), today: now, calendar: calendar))
         return TranscriptInput(sets: sets.list, presets: presets.list, claudeExercises: state.state.exercises,
                                log: state.state.log, diary: diary, streaks: streaks,
-                               reminders: readReminders(defaults), unreadable: sets.unreadable || presets.unreadable || state.unreadable)
+                               reminders: readReminders(defaults), unreadable: sets.unreadable || presets.unreadable || state.unreadable,
+                               meditationText: meditationText(defaults))
+    }
+
+    /// #396: `text` = aktueller Satz; `itemId` nur, solange er unveraendert von Claude stammt.
+    static func meditationText(_ defaults: UserDefaults) -> [String: String]? {
+        guard let raw = IntroText.normalized(defaults.string(forKey: ClaudeStore.introTextKey) ?? ""),
+              let text = sentence(raw) else { return nil }
+        var item = ["text": text]
+        if let stored = ClaudeStore.loadMeditationText(from: defaults), stored.text == raw { item["itemId"] = stored.itemId }
+        return item
     }
 
     /// #262: fehlend oder leer ergibt `[]` (wie `SmartReminderEngine`), unlesbar nil.
@@ -84,7 +95,7 @@ enum TranscriptBuilder {
                       log: [ClaudeApplyLogEntry], diary: [SessionDiaryEntry], streaks: TranscriptStreaks,
                       trackers: [Tracker]? = nil, challenges: [ClaudeStoredChallenge]? = nil, ended: [ClaudeEndedChallenge] = [],
                       minutes: HabitSourceLoader.Minutes? = nil, withoutHabits: Bool = false, reminders: [SmartReminder]? = nil,
-                      calendar: Calendar = .current, now: Date) -> Data {
+                      meditationText: [String: String]? = nil, calendar: Calendar = .current, now: Date) -> Data {
         let catalog = ExerciseDatabase.catalog.map {
             ["id": $0.id, "name": $0.name, "category": "\($0.category)", "origin": "builtin"] as Item
         }
@@ -105,6 +116,7 @@ enum TranscriptBuilder {
         ]
         // #262: Erinnerungen haengen nicht an den Gewohnheiten; diese sagen nur, wie die Karte heisst, an die erinnert wird.
         let known = ReminderTranscript.Known(programs: ids(programs), breaths: ids(breaths), trackers: trackers ?? [])
+        root["meditationText"] = meditationText   // #396
         root["reminders"] = reminders.map { ReminderTranscript.items($0, known: known, calendar: calendar) }
         guard let trackers else { return encodeLast(root) }   // #267: ohne Zugang zu den Gewohnheiten fehlt der Schluessel
         let plans = HabitTranscript.reportable(challenges ?? [], now: now, calendar: calendar)
@@ -248,9 +260,14 @@ enum TranscriptBuilder {
 
     /// #395: Satz (einzeilig, hoechstens 300 Zeichen) mit Antwort und Notiz; nil ohne Satz.
     private static func intention(_ e: SessionDiaryEntry) -> Item? {
-        let oneLine = e.intention.map { String($0.map { $0.isNewline ? " " : $0 }) }
-        guard let text = clean(oneLine, 300) else { return nil }
+        guard let text = sentence(e.intention) else { return nil }
         return compact(["text": text, "carried": e.carried?.rawValue, "note": clean(e.note, 200)])
+    }
+
+    /// #395/#396: Satz der offenen Meditation in der Abschrift, gleich fuer `meditationText` und `intention`:
+    /// einzeilig, ohne Steuer- und Richtungszeichen, hoechstens 300 Zeichen; nil, wenn nichts bleibt.
+    static func sentence(_ raw: String?) -> String? {
+        clean(raw.map { String($0.map { $0.isNewline ? " " : $0 }) }, IntroText.maxLength)
     }
 
     /// R20: geklemmt auf 0 bis 10000, `current` hoechstens `longest`.

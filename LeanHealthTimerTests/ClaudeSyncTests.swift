@@ -636,7 +636,7 @@ final class ClaudeSyncTests: XCTestCase {
     func testOhneZustimmungGehtKeineAnfrageHinaus() async {
         let wire = SyncWire(claim: [claimAnswer(uid(1), items: [programItem()]), .answer(204, Data())])
         let rig = makeRig(wire, consent: false)
-        for fassung in [nil, 0, 2] as [Int?] {
+        for fassung in [nil, 0, 1, 3] as [Int?] {
             rig.defaults.set(fassung, forKey: "claudeConsentVersion")
             let konto = AccountState(client: ServiceClient(baseURL: Self.base, transport: wire), store: rig.store, defaults: rig.defaults)
             let sync = ClaudeSync(account: konto, client: ServiceClient(baseURL: Self.base, transport: wire), defaults: rig.defaults,

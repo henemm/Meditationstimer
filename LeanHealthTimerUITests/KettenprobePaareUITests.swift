@@ -313,9 +313,11 @@ final class KettenprobePaareUITests: KettenprobeUITestCase {
     /// Verhalten: Given das Verzeichnis der Paare, Then gehoert jedes Werkzeug zu genau einem Bereich, jedes Paar faehrt in genau einer
     /// Gruppe, und keine Gruppe reisst die Grenzen des Dienstes.
     func testAC09_KeinPaarOhneGruppe() throws {
-        let dateien = Self.paarDateien()
-        XCTAssertFalse(dateien.isEmpty, "Verzeichnis der Paare ist leer oder fehlt: \(ChainDelivery.directory().path)")
-        for paar in try Self.allePaare() {
+        XCTAssertFalse(Self.paarDateien().isEmpty, "Verzeichnis der Paare ist leer oder fehlt: \(ChainDelivery.directory().path)")
+        // #396: Der Satz der Meditation hat eine eigene Probe (KettenprobeSatzUITests), keine Zeile in einer Liste.
+        let eigeneProbe: Set<String> = ["meditation_text_set"]
+        let dateien = try Self.allePaare().filter { !eigeneProbe.contains($0.tool) }.map(\.datei).sorted()
+        for paar in try Self.allePaare() where !eigeneProbe.contains(paar.tool) {
             XCTAssertEqual(Bereich.allCases.filter { $0.werkzeuge.contains(paar.tool) }.count, 1, "\(paar.datei): unbekanntes Werkzeug \(paar.tool)")
         }
         var gefahren: [String] = []

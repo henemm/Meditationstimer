@@ -8,7 +8,7 @@ import { BOTH_SIDES_HELP, buildForms, FORM_KINDS, ONE_SIDE_HELP } from "./forms.
 import { historyDoc, type HistoryArgs } from "./history.ts";
 import { catalogDoc, deliveryStatusDoc, overviewDoc, showDoc, type Kind } from "./read-tools.ts";
 import { getTranscript } from "./transcripts.ts";
-import { createItem, reportWish, updateItem, withdrawItem, type Doc } from "./write-tools.ts";
+import { createItem, reportWish, updateItem, withdrawItem, type Doc, type Kind as WriteKind } from "./write-tools.ts";
 
 // Die elf Grundregeln aus DOCS/konzept-claude-verbindung.md Abschnitt 10, wörtlich, dazu die zwei Zusätze der Spec.
 export const INSTRUCTIONS = [
@@ -26,7 +26,8 @@ export const INSTRUCTIONS = [
   "11. Trainings sind Vorschläge und kein medizinischer Rat. Halte dich an genannte Einschränkungen und frage im Zweifel nach.",
   "",
   "Werkzeuge zum Lesen: `overview`, `catalog`, `show`, `forms` (der Bauplan), `delivery_status` und `history` (Rückblick auf die Einheiten der letzten 90 Tage, dazu Antworten, Notizen und Wochenstand deiner Gewohnheiten und der Stand deiner Stufenpläne).",
-  "Werkzeuge zum Liefern: `exercise_define`, `program_create`, `breath_create`, `reminder_create`, `challenge_create`, `tracker_create`, `item_update`, `item_withdraw` und `wish_report`.",
+  "Werkzeuge zum Liefern: `exercise_define`, `program_create`, `breath_create`, `reminder_create`, `challenge_create`, `tracker_create`, `meditation_text_set`, `item_update`, `item_withdraw` und `wish_report`.",
+  "Den Satz über dem Ring der freien Meditation setzt du mit `meditation_text_set` nur, wenn Henning im Gespräch darum bittet; den aktuellen Satz zeigt `overview` (meditationText). `item_withdraw` stellt seinen Satz von vorher wieder her.",
   "Höchstens sechs Erinnerungen von Claude gleichzeitig; Erinnerungen laden ein und mahnen nicht. Bei `reminder_create` ist `target` optional; ohne `target` gilt kein Rückblick, die Erinnerung öffnet die App ohne Sprungziel. Mit `target` {type: challenge, itemId} zeigt sie auf einen Stufenplan: Sie kommt nur an seinen Tagen, entfällt an einem schon erledigten Tag, und nach dem letzten Plantag bleibt es still; sie belegt dann weiter einen der sechs Plätze, bis du sie zurückziehst. `lookbackHours` ist dabei Pflicht, hat aber keine Wirkung.",
   "Eine Challenge (`challenge_create`) hat 1 bis 6 Stufen: Impuls-Stufen mit einem Impuls je Tag oder Ziel-Stufen (Minuten Meditation oder Workout, oder ein Tracker); `history` zeigt Fortschritt, Notizen zu deinen Impulsen und bei Ziel-Stufen die Summe erreichter Tage. Ausgelassene Tage sind neutral; frag nach, statt zu bewerten.",
   "Eine neue Gewohnheit legst du mit `tracker_create` an (Zähler, Ja/Nein, Stufen, Bewusstsein, Vermeiden; ohne Kopplung an Apple Health) oder als Karte mit Frage (`text`, `answer` Skala 1 bis 5 oder Notiz, `fulfilled`), täglich oder mit `rhythm` einige Male pro Woche (1 bis 7), oder als Karte, die sich selbst füllt (`answer` auto mit `goal`, immer mit `rhythm`); ausgelassene Tage sind neutral; vorhandene Tracker änderst du nie.",
@@ -165,7 +166,7 @@ export function mcpHandler(pool: pg.Pool): McpHttpHandler {
 
 // Die Lieferwerkzeuge; jede Antwort ist JSON, jede Ablehnung ein Text mit Grund und Ausweg (nichts ist dann gespeichert).
 function registerWriteTools(server: McpServer, pool: pg.Pool): void {
-  const create = (kind: Kind) => guarded<Doc>((owner, args) => createItem(pool, owner, kind, args));
+  const create = (kind: WriteKind) => guarded<Doc>((owner, args) => createItem(pool, owner, kind, args));
   server.registerTool("exercise_define", {
     description: `Neue Übung für Henning liefern (Lieferung erscheint beim nächsten Öffnen der App); vorher Bauplan (forms) und Katalog lesen und Henning bestätigen lassen. ${ONE_SIDE_HELP}`,
     inputSchema: loose(EXERCISE_FIELDS), annotations: Writes,
@@ -190,6 +191,10 @@ function registerWriteTools(server: McpServer, pool: pg.Pool): void {
     description: "Neue Gewohnheit (Tracker) liefern: Zähler, Ja/Nein, Stufen, Bewusstsein oder Vermeiden, ohne Kopplung an Apple Health, oder eine Karte mit Frage (text, answer Skala 1 bis 5 oder Notiz, fulfilled), täglich oder mit rhythm {unit week, times 1 bis 7} einige Male pro Woche, oder eine Karte, die sich selbst füllt (answer {type auto, goal}, nur mit rhythm); höchstens zwei neue Gewohnheiten gleichzeitig anstoßen (overview.building); vorher forms lesen und Henning bestätigen lassen",
     inputSchema: loose(TRACKER_FIELDS), annotations: Writes,
   }, create("tracker"));
+  server.registerTool("meditation_text_set", {
+    description: "Den Satz über dem Ring der freien Meditation setzen (Satz oder Mantra im Meditations-Tab, eine Zeile, 1 bis 300 Zeichen); nur auf ausdrückliche Bitte von Henning, nie von dir aus; ersetzt seinen Satz, item_withdraw stellt den vorigen wieder her; den aktuellen Satz zeigt overview; vorher Henning den Wortlaut bestätigen lassen",
+    inputSchema: loose({ text: field("Pflicht: der Satz, eine Zeile, 1 bis 300 Zeichen") }), annotations: Writes,
+  }, create("meditationText"));
   server.registerTool("item_update", {
     description: "Einen eigenen Baustein von Claude ändern: neue vollständige Fassung in fields; basedOnRevision ist die Fassung, die du zuletzt mit show gelesen hast",
     inputSchema: z.looseObject({

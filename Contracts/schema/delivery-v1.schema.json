@@ -18,7 +18,8 @@
       "enum": [
         "hhhaven.delivery/1",
         "hhhaven.delivery/2",
-        "hhhaven.delivery/3"
+        "hhhaven.delivery/3",
+        "hhhaven.delivery/4"
       ]
     },
     "deliveryId": {
@@ -142,6 +143,7 @@
             "reminder",
             "challenge",
             "tracker",
+            "meditationText",
             "withdrawal"
           ]
         }
@@ -217,6 +219,18 @@
           },
           "then": {
             "$ref": "#/$defs/tracker"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "meditationText"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/meditationText"
           }
         },
         {
@@ -1753,6 +1767,30 @@
           }
         }
       ]
+    },
+    "meditationText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "itemId",
+        "revision",
+        "text"
+      ],
+      "properties": {
+        "kind": {
+          "const": "meditationText"
+        },
+        "itemId": {
+          "$ref": "#/$defs/itemId"
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "text": {
+          "$ref": "#/$defs/text300"
+        }
+      }
     }
   }
 }

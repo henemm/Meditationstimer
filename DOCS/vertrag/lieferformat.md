@@ -92,6 +92,25 @@ S11 (#202): Sperrbildschirm. Fortschreibung ohne Formatänderung (Regel 6):
 
 Paare aus Eingabe und Lieferung (S12 Schnitt 3, #235), alle unter `Contracts/deliveries/vertrag/`, 14 Paare: die Lieferproben `s2-wim-hof-runden.json`, `s4-zazen-25.json`, `s5-koerperreise-am-abend.json`, `s11-wim-hof-sperrbildschirm.json` und zehn Rasterbeispiele `zusatz-s2-anhalte-tabelle.json`, `zusatz-s2-abendatem-kreis.json`, `zusatz-s2-kreis-flach.json`, `zusatz-s4-gehmeditation.json`, `zusatz-s4-sitzen-ausklang.json`, `zusatz-s4-einschlafen-still.json`, `zusatz-s4-stille-kurz.json`, `zusatz-s5-metta.json`, `zusatz-s5-muskelentspannung.json`, `zusatz-s5-leitsatz-tag.json` (Eingabe aus dem gleichnamigen `valid/breath-…`). Paar-Format wie bei S9: neben `input` das `delivery`, das der Dienst mit `breath_create` daraus erzeugt (feste `itemId` und `deliveryId` je Paar; S11 hat eine andere `itemId` als S2), dazu `variants` (je eine geänderte Angabe `change` mit `path` und `value` oder `remove`, und ihre Lieferung), bei den vier Lieferproben `update` (Eingabe und Lieferung für `item_update`, Revision 2 mit `basedOnRevision` 1) und `withdraw` (für `item_withdraw`, `kind` `withdrawal`). Der Dienst-Test `server/test/kette-meditation.test.ts` erzeugt jede dieser Lieferungen aus der Eingabe und verlangt für jede Variante eine andere Lieferung als die Basis; die UI-Tests der App speisen genau sie ein. `type` gibt es nur im Abschnitt: eine flache Atemübung mit `type` lehnt der Dienst ab (Feld nicht vorgesehen), `type` `breath` am Atem-Abschnitt ändert am Ablauf nichts (Variante `type-breath` in `zusatz-s2-abendatem-kreis.json`).
 
+### Satz für die freie Meditation (#396)
+
+Werkzeug `meditation_text_set` (Eingabe `text`, `why`). Claude setzt den Satz, der in der offenen Meditation über dem Ring steht (in der App der Satz oder das Mantra im Meditations-Tab), nur auf Bitte von Henning im Gespräch; einen automatischen Wechsel ohne Bitte gibt es nicht (PO-Wahl Variante A, #394).
+
+| Baustein | Felder | Werkzeug | Schritt | heute lieferbar |
+|---|---|---|---|---|
+| Satz für die freie Meditation | `text` (Gemeinsamer Begriff, 1 bis 300 Zeichen) in einem Eintrag `kind` `meditationText` | `meditation_text_set` | S5 | ja |
+
+Regeln, geprüft im Prüfer (`Contracts/validator`), im Schema und im App-Leser:
+
+- **Eintrag:** `kind` `meditationText` mit `itemId`, `revision` und `text`; andere Felder sind unbekannt. `text` 1 bis 300 Zeichen (leer oder nur Leerzeichen: `TEXT_EMPTY`, länger: `TEXT_TOO_LONG`). Höchstens ein solcher Eintrag je Lieferung.
+- **Fassung:** Der Dienst schreibt `hhhaven.delivery/4` und liefert nur an Apps, die `4` melden; eine ältere App bekommt den Satz nicht (er bleibt `waiting`, `delivery_status` zeigt den Hinweis aus Regel 8 mit „Fassung 4“).
+- **In der App:** Der gelieferte Satz ersetzt den Satz im Meditations-Tab (gekürzt und getrimmt wie eine Eingabe von Henning) und steht beim nächsten Start über dem Ring; eine laufende Meditation behält ihren Satz. Kein Hinweis auf die Herkunft. Die App merkt sich den Satz von vorher (auch „kein Satz“).
+- **Rücknahme:** `item_withdraw` mit der `itemId` stellt den Satz von vorher wieder her. Hat Henning den Satz inzwischen selbst geändert, bleibt sein Satz (keine Wirkung). Ein neuer Satz von Claude ersetzt den vorigen; die Rücknahme des neuen stellt dann den Satz von vor dem neuen wieder her.
+- **Aktualisierung:** `item_update` mit `fields` `{text}` ändert den Satz derselben `itemId`; der Satz von vorher bleibt der von vor der ersten Fassung.
+- **Abschrift:** Auf oberster Ebene `meditationText` mit `text` (aktueller Satz) und `itemId`, solange der Satz unverändert von Claude stammt; ohne Satz fehlt das Feld. So sieht Claude den Satz, bevor es einen neuen vorschlägt. `text` hat dieselbe Form wie `intention.text` an einer Meditations-Sitzung (#395, einzeilig, ohne Steuerzeichen; Schema `$defs/sentence`): `meditationText` ist der Satz jetzt, `intention` der Satz, mit dem eine vergangene Sitzung lief, samt Rückblick. Beispiele: `Contracts/transcript/v2/valid/meditation-text.json`, `invalid/meditation-text-multiline.json`.
+
+Beispiel: `zusatz-s5-satz-gelassenheit.json` (Paar mit Variante `text-anders` und `withdraw`).
+
 ## Workout
 
 Werkzeug `program_create` (Bestand: `name`, `symbol`, `description`, `rounds`, `steps`).

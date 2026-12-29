@@ -31,7 +31,7 @@ enum AccountError: Error, Equatable {
     @ObservationIgnored private let defaults: UserDefaults
 
     /// Raise this when the app shares other data than before; everyone is then asked again.
-    static let consentVersion = 1
+    static let consentVersion = 2   // #396: Satz der Meditation in der Abschrift
     private static let consentVersionKey = "claudeConsentVersion"
     private static let consentDateKey = "claudeConsentAt"
 

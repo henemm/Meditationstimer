@@ -130,6 +130,7 @@ export function overviewDoc(transcript: Transcript | undefined, open: OpenDelive
   return {
     messages, counts, waiting: open.length, building,
     activeClaudeReminders: all.reminder.filter((e) => e.origin === "claude" && e.state === "active" && e.enabled === true).length,
+    ...(transcript?.meditationText === undefined ? {} : { meditationText: transcript.meditationText }),   // #396
     ...(transcript === undefined ? {} : { generatedAt: transcript.generatedAt, transcriptAgeHours: ageHours(transcript, now) }),
   };
 }
@@ -207,12 +208,12 @@ function brief(delivery: unknown): Doc[] {
 }
 
 // Grund, warum eine Lieferung liegen bleiben kann (#259): eine App, die nur Fassung 1 meldet, bekommt Fassung 2 nie;
-// ebenso Fassung 3 (#342) bei einer App, die nur 1 und 2 meldet.
+// ebenso Fassung 3 (#342) bei einer App, die nur 1 und 2 meldet, und Fassung 4 (#396, Satz der Meditation).
 const formatNote = (n: string): string => `Braucht eine App, die Fassung ${n} annimmt; eine ältere App bekommt diese Lieferung nicht.`;
 
 function waitNote(r: DeliveryRow): string | undefined {
   const format = (r.delivery as Doc).format;
-  if (r.state !== "waiting" || (format !== "hhhaven.delivery/2" && format !== "hhhaven.delivery/3")) return undefined;
+  if (r.state !== "waiting" || !["hhhaven.delivery/2", "hhhaven.delivery/3", "hhhaven.delivery/4"].includes(format)) return undefined;
   return formatNote(format.slice(-1));
 }
 

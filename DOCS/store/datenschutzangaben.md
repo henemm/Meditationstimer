@@ -26,7 +26,7 @@ das prüft `Tests/release/test-336-datenschutz-manifest.sh`.
 - **Health:** Gewohnheiten samt NoAlc und Antworten (`HabitTranscript`) können etwas über die Gesundheit aussagen.
 - **Fitness:** Die Abschrift enthält Workout-Einheiten mit Bewertung und die Serien (`TranscriptBuilder`, `history` und
   `streaks`).
-- **Other User Content:** Die Abschrift enthält Notizen, eigene Übungen, Programme und Erinnerungen (`TranscriptBuilder`,
+- **Other User Content:** Die Abschrift enthält Notizen, den Satz der Meditation (#396), eigene Übungen, Programme und Erinnerungen (`TranscriptBuilder`,
   `HabitTranscript`, `ReminderTranscript`). Wünsche sendet nicht die App: Claude meldet sie dem Dienst (Werkzeug
   `wish_report`). Der Absatz dazu steht in der Tabelle, weil er erklärt, was der Dienst neben der Abschrift speichert.
 - **Other Diagnostic Data:** Der Webserver protokolliert IP-Adresse und App-Version 14 Tage lang. Apple ordnet IP-Adressen

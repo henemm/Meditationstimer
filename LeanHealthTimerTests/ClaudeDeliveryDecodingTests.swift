@@ -139,11 +139,13 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
                 case .reminder: seen.insert("reminder")
                 case .tracker: seen.insert("tracker")
                 case .challenge: seen.insert("challenge")
+                case .meditationText: seen.insert("meditationText")
                 case .unsupported: XCTFail("\(s.name): unsupported in lesbarer Lieferung")
                 }
             }
         }
-        XCTAssertEqual(seen, ["exercise", "program", "breath", "withdrawal", "reminder", "tracker", "challenge"])
+        XCTAssertEqual(seen, ["exercise", "program", "breath", "withdrawal", "reminder", "tracker", "challenge",
+                              "meditationText"])
     }
 
     // MARK: - AC-5
@@ -188,6 +190,10 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
             XCTAssertEqual(c.revision, int(raw["revision"]), ctx)
             XCTAssertEqual(c.title, raw["title"] as? String, ctx)
             XCTAssertEqual(c.startDate, raw["startDate"] as? String, ctx)
+        case .meditationText(let t):
+            XCTAssertEqual(raw["kind"] as? String, "meditationText", ctx)
+            XCTAssertEqual(t.itemId, raw["itemId"] as? String, ctx)
+            XCTAssertEqual(t.text, raw["text"] as? String, ctx)
         case .unsupported:
             XCTFail("\(ctx): unsupported")
         }

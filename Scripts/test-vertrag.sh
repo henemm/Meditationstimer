@@ -129,7 +129,7 @@ ac_3() {
   all=""
   for area in Meditation Workout Gewohnheiten; do
     case "$area" in
-      Meditation) list="Abschnitt|Stille|Atem|Ende nach Zeit|Ende auf Tippen|Glocken|Satz je Abschnitt" ;;
+      Meditation) list="Abschnitt|Stille|Atem|Ende nach Zeit|Ende auf Tippen|Glocken|Satz je Abschnitt|Satz für die freie Meditation" ;;   # #396
       Workout) list="Teil|Rundenzahl|Schritt nach Zeit|Schritt nach Wiederholungen|Seitenwechsel" ;;
       Gewohnheiten) list="Antwort|Erfüllt-Regel|Rhythmus|Verlauf|Text des Tages" ;;
     esac
@@ -148,7 +148,7 @@ $rows"
       b=$(cell "$l" 1)
       printf '%s\n' "$list" | tr '|' '\n' | grep -qxF "$b" || fail "AC-3 $area: Baustein „${b}“ gehört nicht in diese Tabelle"
       [ "$(filled_cells "$l")" -eq 5 ] || fail "AC-3 $area: Zeile „${b}“ hat nicht fünf gefüllte Zellen"
-      printf '%s\n' "$(cell "$l" 3)" | grep -qE '[a-z]+_create' || fail "AC-3 $area: Zeile „${b}“ nennt kein Werkzeug (…_create)"
+      printf '%s\n' "$(cell "$l" 3)" | grep -qE '[a-z]+_(create|set)' || fail "AC-3 $area: Zeile „${b}“ nennt kein Werkzeug (…_create, …_set)"
       printf '%s\n' "$(cell "$l" 4)" | grep -qE 'S(1[01]|[1-9])([^0-9]|$)' || fail "AC-3 $area: Zeile „${b}“ nennt keinen Schritt S1 bis S11"
     done <<EOF
 $rows
@@ -186,7 +186,7 @@ ac_4() {
     if (files.length < 9) p.push(`nur ${files.length} .json-Dateien (erwartet mindestens neun)`);
     const KEYS = ["area", "deliverableToday", "description", "formatVersion", "input", "newFields", "step", "tool"];
     const AREAS = ["meditation", "workout", "habits"];
-    const TOOLS = ["program_create", "breath_create", "challenge_create", "tracker_create", "reminder_create", "exercise_define"];
+    const TOOLS = ["program_create", "breath_create", "challenge_create", "tracker_create", "reminder_create", "exercise_define", "meditation_text_set"];
     const STEP = /^S([1-9]|1[01]|10[bc])$/;   // S10b (#238), S10c (#243): Nachholschritte von S10
     const area = { meditation: 0, workout: 0, habits: 0 }, probe = {};
     for (const f of files) {

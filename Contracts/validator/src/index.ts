@@ -18,7 +18,7 @@ export type { DeliveryError, ErrorCode, ValidationResult } from './messages.ts';
 export type KnownExercise = { id: string; name: string };
 export type ValidationContext = { knownExercises?: KnownExercise[]; knownPrograms?: string[]; knownBreaths?: string[]; knownTrackers?: string[]; knownCards?: string[]; knownChallenges?: string[]; keepStartDate?: string };
 
-const FORMATS = ['hhhaven.delivery/1', 'hhhaven.delivery/2', 'hhhaven.delivery/3'];
+const FORMATS = ['hhhaven.delivery/1', 'hhhaven.delivery/2', 'hhhaven.delivery/3', 'hhhaven.delivery/4'];
 const CATEGORIES = ['strength', 'stretching', 'core', 'cardio', 'legs', 'upperBody', 'fullBody', 'warmup', 'cooldown'];
 const ITEM_ID_FORM = 'Muster: „claude.“ gefolgt von 2–63 Zeichen aus a–z, 0–9 und „-“ (nicht am Anfang), z. B. claude.ruecken-a.';
 const EXERCISE_ID_FORM = 'Muster: „builtin.“, „own.“ oder „claude.“ gefolgt von 2–63 Zeichen aus a–z, 0–9 und „-“ (nicht am Anfang).';
@@ -321,6 +321,12 @@ function checkBreath(st: State, item: Obj, base: string): void {
   if (total > 3600) st.errors.push(M.total(base, total, 3600));
 }
 
+/** #396: Satz für die freie Meditation, eine Zeile mit 1 bis 300 Zeichen. */
+function checkMeditationText(st: State, item: Obj, base: string): void {
+  noUnknown(st, item, base, ['kind', 'itemId', 'revision', 'text']);
+  field(st, item, 'text', base, true, single(300));
+}
+
 function checkWithdrawal(st: State, item: Obj, base: string): void {
   noUnknown(st, item, base, ['kind', 'itemId', 'packageId']);
   const hasItem = has(item, 'itemId');
@@ -350,7 +356,7 @@ function checkItem(st: State, item: unknown, base: string): void {
   if (!has(item, 'kind')) return void st.errors.push(M.missing(kindPath));
   const kind = item.kind;
   if (typeof kind !== 'string') return void st.errors.push(M.type(kindPath, 'ein Text'));
-  if (!['exercise', 'program', 'breath', 'reminder', 'challenge', 'tracker', 'withdrawal'].includes(kind)) return void st.errors.push(M.kindUnknown(kindPath, kind));
+  if (!['exercise', 'program', 'breath', 'reminder', 'challenge', 'tracker', 'meditationText', 'withdrawal'].includes(kind)) return void st.errors.push(M.kindUnknown(kindPath, kind));
   checkIdentity(st, item, base, kind);
   if (kind !== 'withdrawal') field(st, item, 'revision', base, true, int(1, 1_000_000));
   if (kind === 'exercise') checkExercise(st, item, base);
@@ -359,6 +365,7 @@ function checkItem(st: State, item: unknown, base: string): void {
   else if (kind === 'reminder') checkReminder(st, item, base);
   else if (kind === 'challenge') checkChallenge(st, item, base);
   else if (kind === 'tracker') checkTracker(st, item, base);
+  else if (kind === 'meditationText') checkMeditationText(st, item, base);
   else checkWithdrawal(st, item, base);
 }
 
@@ -399,6 +406,8 @@ export function validateDelivery(input: unknown, context?: ValidationContext): V
     collectTrackerIds(items, st.trackers);
     const reminders = items.filter((it) => isObj(it) && it.kind === 'reminder').length;
     if (reminders > REMINDER_MAX) st.errors.push(M.reminderLimit('/items', reminders, REMINDER_MAX));
+    const texts = items.filter((it) => isObj(it) && it.kind === 'meditationText').length;
+    if (texts > 1) st.errors.push(M.meditationTextCount('/items', texts));   // #396
     items.forEach((item, i) => checkItem(st, item, ptr('/items', i)));
   }
   return { valid: st.errors.length === 0, errors: st.errors };

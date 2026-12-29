@@ -44,6 +44,7 @@ export type Transcript = {
   challenges?: ChallengeEntry[];
   trackers?: TrackerEntry[];
   shortened?: Shortened;
+  meditationText?: { text: string; itemId?: string };   // #396
 };
 
 // Einmal kompiliert; das Schema ist die einzige Quelle der Regeln. Im Image liegt es unter /app/Contracts, im Repo an derselben Stelle relativ zu server/.

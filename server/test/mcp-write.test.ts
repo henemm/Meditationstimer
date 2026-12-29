@@ -274,6 +274,7 @@ type Plan = { dir: "valid" | "invalid"; file: string; data: Doc; skip?: string }
 // #233 (AC-G48, E13): tracker- und challenge-Dateien laufen mit; nichts wird still übergangen.
 const KINDS: Record<string, string> = {
   exercise: "exercise_define", program: "program_create", breath: "breath_create", tracker: "tracker_create", challenge: "challenge_create",
+  meditationText: "meditation_text_set",   // #396
 };
 const NOT_IN_ITEM = ["/items/0/itemId", "/items/0/revision", "/items/0/kind"];
 const DAY_MS = 24 * 3_600_000;
@@ -325,7 +326,7 @@ const skipped = plans.length - checked.length;
 const SKIPPED: Record<string, string[]> = {
   [NOT_ONE_ITEM]: [
     "invalid/duplicate-item-id.json", "invalid/duplicate-withdrawal-and-item.json", "invalid/exercise-name-taken-delivery.json", "invalid/items-21.json",
-    "invalid/items-empty.json", "invalid/items-not-array.json", "invalid/reminder-seven.json", "invalid/root-array.json", "invalid/step-exercise-is-program.json",
+    "invalid/items-empty.json", "invalid/items-not-array.json", "invalid/meditation-text-two.json", "invalid/reminder-seven.json", "invalid/root-array.json", "invalid/step-exercise-is-program.json",
     "valid/breath-bounds-2.json", "valid/challenge-stages-plan.json", "valid/exercise-and-program.json", "valid/items-20.json", "valid/name-greek-sigma.json",
     "valid/package-mixed.json", "valid/package-with-withdrawal.json", "valid/program-before-exercise.json", "valid/reminder-kraft-zu-hause.json",
     "valid/reminder-program-in-delivery.json", "valid/reminder-schlaf-check.json", "valid/reminder-six.json", "valid/reminder-wenn-dann-anker.json",

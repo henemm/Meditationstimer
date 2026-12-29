@@ -57,6 +57,7 @@ soll_tests() {
     KettenprobeLesenUITests) echo 3 ;;
     KettenprobeLoeschenUITests) echo 3 ;;
     KettenprobeMeditationUITests) echo 10 ;;
+    KettenprobeSatzUITests) echo 1 ;;   # #396
     KettenprobePaareUITests) echo 5 ;;
     KettenprobeWorkoutUITests) echo 6 ;;
     ModellGewohnheitenUITests) echo 1 ;;

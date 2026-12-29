@@ -51,6 +51,22 @@ enum ClaudeStore {
     static let challengesKey = "claudeChallenges"
     static let endedChallengesKey = "claudeEndedChallenges"   // #267 D5: beendete Plaene, nur fuer die Abschrift
     static let stateBackupPrefix = "claudeStateBackup."
+    static let introTextKey = "introText"   // #396: Satz im Meditations-Tab (gleicher Key wie @AppStorage)
+    static let meditationTextKey = "claudeMeditationText"   // #396: Herkunft des Satzes von Claude
+
+    /// #396: Herkunft des gelieferten Satzes; fehlend oder unlesbar -> nil.
+    static func loadMeditationText(from defaults: UserDefaults) -> ClaudeStoredMeditationText? {
+        defaults.data(forKey: meditationTextKey).flatMap { try? JSONDecoder().decode(ClaudeStoredMeditationText.self, from: $0) }
+    }
+
+    private static func storeMeditationText(_ new: ClaudeApplyState, in defaults: UserDefaults) {
+        defaults.set(new.introText, forKey: introTextKey)
+        if let stored = new.meditationText, let data = try? JSONEncoder().encode(stored) {
+            defaults.set(data, forKey: meditationTextKey)
+        } else {
+            defaults.removeObject(forKey: meditationTextKey)
+        }
+    }
 
     /// #51 2b-2: Unveraendert -> nil (nichts schreiben), ausser `isNew` (ueber die Neu-Karte angelegt, AC-14). Sonst `modifiedAt = now`, per id ersetzen, sonst anhaengen.
     static func savingEdit<T: Identifiable & Equatable>(_ edited: T, original: T, in list: [T],
@@ -246,7 +262,9 @@ enum ClaudeStore {
         let isNew = !old.log.contains { $0.deliveryId == delivery.deliveryId }
         let input = ClaudeApplyState(sets: sets.list, presets: presets.list, exercises: old.exercises, log: old.log,
                                    reminders: reminders, trackers: trackers, challenges: challenges,
-                                   knownTrackers: (try? trackerGateway?.ownTrackerNames()) ?? [:])
+                                   knownTrackers: (try? trackerGateway?.ownTrackerNames()) ?? [:],
+                                   introText: defaults.string(forKey: introTextKey) ?? "",
+                                   meditationText: loadMeditationText(from: defaults))
         let (new, result) = applyToState(delivery, input, lastSnapshotAt, now)
 
         let wroteLists = isNew && result == .applied
@@ -269,6 +287,9 @@ enum ClaudeStore {
                 defaults.set(data, forKey: challengesKey)
             }
         }
+        let textChanged = isNew && [.applied, .noEffect].contains(result)
+            && (new.introText != input.introText || new.meditationText != input.meditationText)
+        if textChanged { storeMeditationText(new, in: defaults) }   // #396: auch die stille Ruecknahme loest die Herkunft
         let newStored = ClaudeStoredState(exercises: new.exercises, log: new.log)
         if newStored != old, let data = try? JSONEncoder().encode(newStored) { defaults.set(data, forKey: stateKey) }
         let droppedEnded = isNew && [.applied, .noEffect].contains(result) && withdrawEnded(delivery, in: defaults)   // #267 D5

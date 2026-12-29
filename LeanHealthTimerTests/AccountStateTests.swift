@@ -447,8 +447,8 @@ final class AccountStateTests: XCTestCase {
         let before = Date()
         state.giveConsent()
         XCTAssertTrue(state.hasConsent)
-        XCTAssertEqual(AccountState.consentVersion, 1)
-        XCTAssertEqual(defaults.object(forKey: "claudeConsentVersion") as? Int, 1)
+        XCTAssertEqual(AccountState.consentVersion, 2)   // #396: Satz der Meditation
+        XCTAssertEqual(defaults.object(forKey: "claudeConsentVersion") as? Int, 2)
         let at = try XCTUnwrap(defaults.object(forKey: "claudeConsentAt") as? Date)
         XCTAssertEqual(at.timeIntervalSince(before), 0, accuracy: 5)
 
@@ -466,7 +466,7 @@ final class AccountStateTests: XCTestCase {
 
     /// #338 AC-3, AC-6: Gueltig ist nur genau die heutige Fassung; gespeichert uebersteht die Zustimmung einen Neustart.
     func testNurDieselbeFassungGiltUndUeberstehtNeustart() async throws {
-        for (stored, valid) in [(nil, false), (0, false), (1, true), (2, false)] as [(Int?, Bool)] {
+        for (stored, valid) in [(nil, false), (0, false), (1, false), (2, true), (3, false)] as [(Int?, Bool)] {
             let defaults = freshDefaults()
             if let stored { defaults.set(stored, forKey: "claudeConsentVersion"); defaults.set(Date(), forKey: "claudeConsentAt") }
             let (state, _, _) = make([], token: "T1", consent: false, defaults: defaults)

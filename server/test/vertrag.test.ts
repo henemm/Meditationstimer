@@ -30,7 +30,7 @@ const KEYS = ["description", "formatVersion", "step", "area", "tool", "deliverab
 // Seit S9 (#177) darf eine Paar-Datei zusätzlich die Lieferung selbst und ihre Spielarten tragen (Spec „Kette“).
 const PAIR_KEYS = ["delivery", "variants", "update", "withdraw"];
 const AREAS = ["meditation", "workout", "habits"];
-const TOOLS = ["program_create", "breath_create", "challenge_create", "tracker_create", "reminder_create", "exercise_define"];
+const TOOLS = ["program_create", "breath_create", "challenge_create", "tracker_create", "reminder_create", "exercise_define", "meditation_text_set"];
 const STEP = /^S([1-9]|1[01])$/;
 // S10b (#238): Nachholschritt von S10; Beispiele s10b-<name>.json und die Angabe-Paare reminder-wirkung-<name>.json.
 // S10c (#243): Leiter nach "erledigt"; Beispiele s10c-<name>.json (Paare).
