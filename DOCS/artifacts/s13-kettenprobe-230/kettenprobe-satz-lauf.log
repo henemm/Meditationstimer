@@ -1,0 +1,43 @@
+Stand: be6e57ae+lokal
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KettenprobeSatzUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe Simulator iPhone 17 Pro...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher 3CD83CCF-F6D6-42DB-B519-2A350A35E35D: 816208 KB, unter Grenze (1048576 KB)
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-29 10:22:41 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+   → Mitteilungsdienst bereit nach 27 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KettenprobeSatzUITests testSatzKommtAnUndGehtMitDerRuecknahme]' started.
+2026-12-29 11:23:19.197 xcodebuild[22535:54793510] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-29 11:24:42.773 xcodebuild[22535:54793510] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-29 11:25:14.686 xcodebuild[22535:54793510] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-29 11:25:44.974 xcodebuild[22535:54793510] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeSatzUITests testSatzKommtAnUndGehtMitDerRuecknahme]' passed (185.903 seconds).
+Test Suite 'KettenprobeSatzUITests' passed at 2026-12-29 11:26:24.833.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-29 11:26:24.834.
+Test Suite 'Selected tests' passed at 2026-12-29 11:26:24.834.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════

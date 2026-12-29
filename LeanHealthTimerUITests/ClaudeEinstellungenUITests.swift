@@ -274,7 +274,7 @@ final class ClaudeEinstellungenUITests: XCTestCase {
 
     private let weitergabe = [
         "What is shared", "With our service",
-        "Your exercises, programs, habits and reminders, your sessions, answers and notes from the last 90 days, and your streaks. The app sends them for as long as you are signed in.",
+        "Your exercises, programs, habits and reminders, the sentence for your meditation, your sessions, answers and notes from the last 90 days, and your streaks. The app sends them for as long as you are signed in.",
         "With Claude, the AI service from Anthropic", "The same data, when you connect Claude and ask it for something.",
         "This data may reveal something about your health.",
     ]
