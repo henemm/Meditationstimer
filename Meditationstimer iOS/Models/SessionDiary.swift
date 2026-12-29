@@ -13,6 +13,8 @@ import SwiftUI
 struct SessionDiaryEntry: Codable, Sendable, Equatable, Identifiable {
     enum Kind: String, Codable, Sendable { case meditation, workout, breath }
     enum Rating: String, Codable, Sendable, CaseIterable { case tooEasy = "too_easy", right, tooHard = "too_hard" }
+    /// #395: Antwort auf "Hat er dich getragen?" nach einer Meditation mit Satz.
+    enum Carried: String, Codable, Sendable, CaseIterable { case yes, partly, barely }
 
     var id: UUID
     var startedAt: Date
@@ -24,6 +26,10 @@ struct SessionDiaryEntry: Codable, Sendable, Equatable, Identifiable {
     var note: String?
     /// #163: gehaltene Sekunden je "Halten bis Tippen" in Reihenfolge; nil ohne Halten.
     var holdSeconds: [Int]?
+    /// #395: Satz der offenen Meditation (eingefroren beim Start); nil ohne Satz.
+    var intention: String?
+    /// #395: Rueckblick zum Satz; nil = nicht beantwortet.
+    var carried: Carried?
 }
 
 struct SessionDiary {
@@ -47,12 +53,13 @@ struct SessionDiary {
     /// Haengt eine Einheit an (Dedupe ueber Art und Beginn) und bereinigt nach Alter und Anzahl.
     @discardableResult
     func record(kind: SessionDiaryEntry.Kind, programId: String?, startedAt: Date,
-                durationSeconds: Int, completed: Bool, holdSeconds: [Int] = []) -> UUID {
+                durationSeconds: Int, completed: Bool, holdSeconds: [Int] = [], intention: String? = nil) -> UUID {
         var list = entries()
         if let existing = list.first(where: { $0.kind == kind && $0.startedAt == startedAt }) { return existing.id }
         let entry = SessionDiaryEntry(id: UUID(), startedAt: startedAt, kind: kind, programId: programId,
                                       durationSeconds: min(max(durationSeconds, 0), 86_400), completed: completed,
-                                      holdSeconds: holdSeconds.isEmpty ? nil : holdSeconds.map { max($0, 0) })
+                                      holdSeconds: holdSeconds.isEmpty ? nil : holdSeconds.map { max($0, 0) },
+                                      intention: kind == .meditation ? IntroText.normalized(intention ?? "") : nil)
         list.append(entry)
         let cutoff = now().addingTimeInterval(-90 * 86_400)
         list = list.filter { $0.startedAt >= cutoff }.sorted { $0.startedAt < $1.startedAt }
@@ -89,12 +96,13 @@ struct SessionDiary {
         save(list)
     }
 
-    /// #191: Thema einer Meditation als Notiz (gleiche Bereinigung wie beim Workout, leer entfernt sie);
-    /// nur fuer Meditationen, unbekannte `id` bleibt wirkungslos.
-    func setTopic(id: UUID, topic: String?) {
+    /// #395: Rueckblick zum Satz (Antwort und Notiz, Notiz bereinigt wie beim Workout); nur fuer Meditationen,
+    /// unbekannte `id` bleibt wirkungslos.
+    func setReflection(id: UUID, carried: SessionDiaryEntry.Carried?, note: String?) {
         var list = entries()
         guard let i = list.firstIndex(where: { $0.id == id }), list[i].kind == .meditation else { return }
-        list[i].note = Self.cleanNote(topic)
+        list[i].carried = carried
+        list[i].note = Self.cleanNote(note)
         save(list)
     }
 
@@ -185,9 +193,10 @@ struct SessionDiaryReadout: View {
 
     static func line() -> String {
         let list = SessionDiary().entries()
-        guard let e = list.last else { return "count=0;kind=-;programId=-;completed=-;rating=-;note=-" }
+        guard let e = list.last else { return "count=0;kind=-;programId=-;completed=-;rating=-;note=-;intention=-;carried=-" }
         return "count=\(list.count);kind=\(e.kind.rawValue);programId=\(e.programId ?? "-");"
-            + "completed=\(e.completed ? 1 : 0);rating=\(e.rating?.rawValue ?? "-");note=\(e.note ?? "-")"
+            + "completed=\(e.completed ? 1 : 0);rating=\(e.rating?.rawValue ?? "-");note=\(e.note ?? "-");"
+            + "intention=\(e.intention ?? "-");carried=\(e.carried?.rawValue ?? "-")"
     }
 }
 #endif

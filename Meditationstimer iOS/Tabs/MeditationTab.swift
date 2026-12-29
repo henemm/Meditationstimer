@@ -42,7 +42,7 @@ struct MeditationTab: View {
     @FocusState private var introFocused: Bool
     @State private var introSelection: TextSelection? = nil
     @State private var introSnapshot: String? = nil
-    @State private var topicSessionId: UUID? = nil   // #191: Tagebuch-Sitzung, deren Thema das Blatt erfragt
+    @State private var reflection: ReflectionTarget? = nil   // #395: Sitzung mit Satz, deren Rueckblick das Blatt erfragt
     @State private var sessionStart = Date()
     @State private var showOffenInfo = false
 
@@ -184,10 +184,9 @@ struct MeditationTab: View {
                 .fullScreenCover(isPresented: $showSettings) {
                     SettingsSheet()
                 }
-                .sheet(isPresented: Binding(get: { topicSessionId != nil }, set: { if !$0 { topicSessionId = nil } })) {
-                    TopicSheet { topic in
-                        if let id = topicSessionId, let topic { SessionDiary().setTopic(id: id, topic: topic) }
-                        topicSessionId = nil
+                .sheet(item: $reflection) { target in
+                    ReflectionSheet(intention: target.intention) { carried, note in
+                        SessionDiary().setReflection(id: target.id, carried: carried, note: note)
                     }
                 }
                 .sheet(isPresented: $showOffenInfo) {
@@ -543,8 +542,10 @@ struct MeditationTab: View {
         if let phase1End = engine.phase1EndDate {
             let ran = sessionStart.distance(to: min(Date(), phase1End))
             if ran > 5 {
-                topicSessionId = SessionDiary().record(kind: .meditation, programId: nil, startedAt: sessionStart,
-                                                       durationSeconds: Int(ran.rounded()), completed: !manual)
+                let id = SessionDiary().record(kind: .meditation, programId: nil, startedAt: sessionStart,
+                                               durationSeconds: Int(ran.rounded()), completed: !manual, intention: introSnapshot)
+                // #395: Rueckblick nur mit Satz; ohne Satz endet die Meditation still
+                if let intention = introSnapshot { reflection = ReflectionTarget(id: id, intention: intention) }
             }
         }
         // Log to HealthKit
@@ -725,38 +726,81 @@ private struct RunCard: View {
     }
 }
 
-// MARK: - Thema danach (#191)
-private struct TopicSheet: View {
-    /// Gespeichertes Thema oder nil (Ueberspringen, Wegwischen).
-    var onFinish: (String?) -> Void
-    @State private var topic = ""
+// MARK: - Rueckblick zum Satz (#395, ersetzt "Thema danach" aus #191)
+private struct ReflectionTarget: Identifiable {
+    let id: UUID
+    let intention: String
+}
+
+private struct ReflectionSheet: View {
+    let intention: String
+    /// Antwort und Notiz; Ueberspringen und Wegwischen speichern nichts.
+    var onSave: (SessionDiaryEntry.Carried?, String) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var carried: SessionDiaryEntry.Carried?
+    @State private var note = ""
 
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 16) {
-                Text(NSLocalizedString("What was this meditation about?", comment: "Meditation topic question"))
+                Text(NSLocalizedString("Your sentence for this meditation", comment: "Reflection: sentence header"))
+                    .font(.subheadline).foregroundStyle(.secondary)
+                Text(intention)
+                    .font(.title3.weight(.semibold))
+                    .accessibilityIdentifier("meditation.reflection.intention")
+                Text(NSLocalizedString("Did it carry you?", comment: "Reflection question"))
                     .font(.headline)
-                TextField(NSLocalizedString("A word or a sentence (optional)", comment: "Meditation topic field"), text: $topic)
+                    .padding(.top, 4)
+                HStack(spacing: 8) {
+                    ForEach(SessionDiaryEntry.Carried.allCases, id: \.self) { option in
+                        answerButton(option)
+                    }
+                }
+                TextField(NSLocalizedString("A note (optional)", comment: "Reflection note field"), text: $note)
                     .textFieldStyle(.roundedBorder)
-                    .onChange(of: topic) { _, value in if value.count > 200 { topic = String(value.prefix(200)) } }
-                    .accessibilityIdentifier("meditation.topic.field")
+                    .onChange(of: note) { _, value in if value.count > 200 { note = String(value.prefix(200)) } }
+                    .accessibilityIdentifier("meditation.reflection.note")
                 Spacer()
             }
             .padding()
             .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("meditation.topic.sheet")
+            .accessibilityIdentifier("meditation.reflection.sheet")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(NSLocalizedString("Skip", comment: "Skip button")) { onFinish(nil) }
-                        .accessibilityIdentifier("meditation.topic.skip")
+                    Button(NSLocalizedString("Skip", comment: "Skip button")) { dismiss() }
+                        .accessibilityIdentifier("meditation.reflection.skip")
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(NSLocalizedString("Save", comment: "Save button")) { onFinish(topic) }
-                        .accessibilityIdentifier("meditation.topic.save")
+                    Button(NSLocalizedString("Done", comment: "Done button")) { onSave(carried, note); dismiss() }
+                        .accessibilityIdentifier("meditation.reflection.done")
                 }
             }
         }
-        .presentationDetents([.medium])
+        .presentationDetents([.medium, .large])
+    }
+
+    private func answerButton(_ option: SessionDiaryEntry.Carried) -> some View {
+        Button { carried = carried == option ? nil : option } label: {
+            Text(Self.title(option))
+                .font(.subheadline.weight(.medium))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 10)
+                .background(carried == option ? Color.accentColor : Color.secondary.opacity(0.15))
+                .foregroundStyle(carried == option ? Color.white : Color.primary)
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+        }
+        .buttonStyle(.plain)
+        .sensoryFeedback(.selection, trigger: carried)
+        .accessibilityIdentifier("meditation.reflection.carried.\(option.rawValue)")
+        .accessibilityAddTraits(carried == option ? .isSelected : [])
+    }
+
+    private static func title(_ option: SessionDiaryEntry.Carried) -> String {
+        switch option {
+        case .yes: return NSLocalizedString("Yes", comment: "Reflection answer: carried")
+        case .partly: return NSLocalizedString("Partly", comment: "Reflection answer: partly carried")
+        case .barely: return NSLocalizedString("Barely", comment: "Reflection answer: barely carried")
+        }
     }
 }
 

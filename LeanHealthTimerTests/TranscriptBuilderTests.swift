@@ -403,6 +403,10 @@ final class TranscriptBuilderTests: XCTestCase {
         let defs = try XCTUnwrap(schema["$defs"] as? Json)
         var rich = fullFixture()
         rich.diary += [session(.meditation, ago(3600), program: "own.x", rating: .right, note: "Altlast")]
+        var withIntention = session(.meditation, ago(1800), note: "Notiz")   // #395
+        withIntention.intention = "Ich bin hier."
+        withIntention.carried = .yes
+        rich.diary += [withIntention]
         for f in [emptyFixture(), rich, limitsFixture()] {
             let data = build(f)
             let r = try root(data)
@@ -412,7 +416,7 @@ final class TranscriptBuilderTests: XCTestCase {
             XCTAssertFalse(containsNull(r), "kein Wert darf null sein")
             let history = try XCTUnwrap(r["history"] as? Json)
             XCTAssertEqual(Set(history.keys), ["sessions", "streaks"])
-            let allowed: Set<String> = ["startedAt", "kind", "programId", "durationSeconds", "completed", "feedback", "topic"]
+            let allowed: Set<String> = ["startedAt", "kind", "programId", "durationSeconds", "completed", "feedback", "topic", "intention"]
             for one in try sessions(data) {
                 XCTAssertTrue(Set(one.keys).isSubset(of: allowed), "unerlaubte Schlüssel: \(Set(one.keys).subtracting(allowed))")
                 for forbidden in ["id", "rating", "note"] { XCTAssertNil(one[forbidden], "\(forbidden) steht auf Ebene der Einheit") }
@@ -1436,6 +1440,54 @@ extension TranscriptBuilderTests {
         XCTAssertEqual(topic["maxLength"] as? Int, 200)
         let text = String(decoding: try JSONSerialization.data(withJSONObject: session), as: UTF8.self)
         XCTAssertTrue(text.contains("topic"), "Schema schliesst `topic` nicht fuer Workout/Atem aus")
+    }
+
+    // MARK: - #395 Satz und Rueckblick in der Abschrift
+
+    private func t395Entry(_ start: String, intention: String?, carried: SessionDiaryEntry.Carried? = nil,
+                           note: String? = nil) -> SessionDiaryEntry {
+        var e = t191Entry(.meditation, start, note: note)
+        e.intention = intention
+        e.carried = carried
+        return e
+    }
+
+    /// Verhalten: Meditation mit Satz traegt `intention` (Satz, Antwort, Notiz) und kein `topic`;
+    /// ohne Antwort nur der Satz; altes Thema ohne Satz bleibt `topic`.
+    func testIntentionMitAntwortUndNotiz() throws {
+        let diary = [
+            t395Entry("2026-11-23T07:00:00Z", intention: "Ich bin hier.", carried: .partly, note: "Am Ende unruhig"),
+            t395Entry("2026-11-23T08:00:00Z", intention: "Ruhig atmen."),
+            t395Entry("2026-11-23T09:00:00Z", intention: nil, note: "Dankbarkeit"),
+        ]
+        let list = try t191Sessions(t191Build(diary))
+        let full = try t191Find(list, "2026-11-23T07:00:00Z")
+        XCTAssertNil(full["topic"])
+        let i1 = try XCTUnwrap(full["intention"] as? J)
+        XCTAssertEqual(i1["text"] as? String, "Ich bin hier.")
+        XCTAssertEqual(i1["carried"] as? String, "partly")
+        XCTAssertEqual(i1["note"] as? String, "Am Ende unruhig")
+        let bare = try XCTUnwrap(try t191Find(list, "2026-11-23T08:00:00Z")["intention"] as? J)
+        XCTAssertEqual(Set(bare.keys), ["text"])
+        let legacy = try t191Find(list, "2026-11-23T09:00:00Z")
+        XCTAssertNil(legacy["intention"])
+        XCTAssertEqual(legacy["topic"] as? String, "Dankbarkeit")
+    }
+
+    /// Verhalten: Der Satz ist einzeilig (Zeilenumbruch wird Leerzeichen) und hoechstens 300 Zeichen lang;
+    /// alle drei Antworten haben ihren Rohwert.
+    func testIntentionBereinigtUndAntwortwerte() throws {
+        let diary = [
+            t395Entry("2026-11-23T07:00:00Z", intention: "Erste Zeile\nzweite Zeile", carried: .yes),
+            t395Entry("2026-11-23T08:00:00Z", intention: String(repeating: "x", count: 320), carried: .barely),
+        ]
+        let list = try t191Sessions(t191Build(diary))
+        let a = try XCTUnwrap(try t191Find(list, "2026-11-23T07:00:00Z")["intention"] as? J)
+        XCTAssertEqual(a["text"] as? String, "Erste Zeile zweite Zeile")
+        XCTAssertEqual(a["carried"] as? String, "yes")
+        let b = try XCTUnwrap(try t191Find(list, "2026-11-23T08:00:00Z")["intention"] as? J)
+        XCTAssertEqual((b["text"] as? String)?.count, 300)
+        XCTAssertEqual(b["carried"] as? String, "barely")
     }
 }
 

@@ -58,6 +58,7 @@ function sessionRow(s: HistorySession, names: Names): Doc {
     ...(s.programId === undefined ? {} : { programId: s.programId }), ...(name === undefined ? {} : { programName: name }),
     durationSeconds: s.durationSeconds, completed: s.completed, ...(s.feedback === undefined ? {} : { feedback: feedbackRow(s.feedback) }),
     ...(s.topic === undefined ? {} : { topic: s.topic }),
+    ...(s.intention === undefined ? {} : { intention: { ...s.intention } }),
   };
 }
 

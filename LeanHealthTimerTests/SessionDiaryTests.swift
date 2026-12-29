@@ -282,66 +282,61 @@ final class SessionDiaryTests: XCTestCase {
                      durationSeconds: 300, completed: true)
     }
 
-    private func topicAfterSet(_ input: String?) -> String? {
+    // MARK: - #395 Rueckblick nur mit Satz
+
+    /// Verhalten: Der Satz der Sitzung steht im Tagebuch, ohne Satz bleibt das Feld leer.
+    func testRecordMerktSichDenSatz() {
+        let diary = makeDiary()
+        let with = diary.record(kind: .meditation, programId: nil, startedAt: clock.addingTimeInterval(-600),
+                                durationSeconds: 300, completed: true, intention: "Ich bin hier.")
+        let without = recordMeditation(diary, secondsAgo: 300)
+        XCTAssertEqual(diary.entries().first { $0.id == with }?.intention, "Ich bin hier.")
+        XCTAssertNil(diary.entries().first { $0.id == without }?.intention)
+    }
+
+    /// Verhalten: Antwort "Teils" und Notiz landen an der Meditation; Notiz bereinigt wie beim Workout, keine Bewertung.
+    func testSetReflectionSchreibtAntwortUndNotiz() {
+        let diary = makeDiary()
+        let id = diary.record(kind: .meditation, programId: nil, startedAt: clock.addingTimeInterval(-600),
+                              durationSeconds: 300, completed: true, intention: "Ruhig atmen.")
+        diary.setReflection(id: id, carried: .partly, note: "  Am Ende\nunruhig  ")
+        let e = makeDiary().entries().first { $0.id == id }
+        XCTAssertEqual(e?.carried, .partly)
+        XCTAssertEqual(e?.note, "Am Ende unruhig")
+        XCTAssertNil(e?.rating)
+        XCTAssertEqual(e?.intention, "Ruhig atmen.")
+    }
+
+    /// Verhalten: Ohne Antwort und mit leerer Notiz bleibt die Sitzung ohne Rueckblick.
+    func testSetReflectionLeerSpeichertNichts() {
         let diary = makeDiary()
         let id = recordMeditation(diary)
-        diary.setTopic(id: id, topic: input)
-        return diary.entries().first { $0.id == id }?.note
+        diary.setReflection(id: id, carried: nil, note: "   ")
+        let e = diary.entries().first { $0.id == id }
+        XCTAssertNil(e?.carried)
+        XCTAssertNil(e?.note)
     }
 
-    /// Verhalten: Das Thema "Dankbarkeit" steht danach als Notiz an der Meditations-Sitzung.
-    func testSetTopicSchreibtNotizAnMeditation() {
-        XCTAssertEqual(topicAfterSet("Dankbarkeit"), "Dankbarkeit")
-    }
-
-    /// Verhalten: Das Thema wird getrimmt und einzeilig, wie die Notiz beim Workout.
-    func testSetTopicWirdGetrimmtUndEinzeilig() {
-        XCTAssertEqual(topicAfterSet("  Atem\nund Ruhe  "), "Atem und Ruhe")
-    }
-
-    /// Verhalten: Das Thema ist hoechstens 200 Zeichen lang.
-    func testSetTopicWirdAuf200Zeichenbegrenzt() {
-        XCTAssertEqual(topicAfterSet(String(repeating: "x", count: 250))?.count, 200)
-    }
-
-    /// Verhalten: Leer, nur Leerraum oder nil ergibt keine Notiz.
-    func testSetTopicLeerErgibtKeineNotiz() {
-        XCTAssertNil(topicAfterSet(""))
-        XCTAssertNil(topicAfterSet("   "))
-        XCTAssertNil(topicAfterSet(nil))
-    }
-
-    /// Verhalten: Leer gespeichert: ein spaeteres leeres Speichern entfernt die Notiz.
-    func testSetTopicLeerNachThemaEntferntNotiz() {
-        let diary = makeDiary()
-        let id = recordMeditation(diary)
-        diary.setTopic(id: id, topic: "Dankbarkeit")
-        diary.setTopic(id: id, topic: "  ")
-        XCTAssertNil(diary.entries().first { $0.id == id }?.note)
-    }
-
-    /// Verhalten: Bei Workout und Atemuebung wird kein Thema gesetzt; unbekannte Kennung aendert nichts.
-    func testSetTopicIgnoriertWorkoutAtemUndUnbekannteId() {
+    /// Verhalten: Workout, Atemuebung und unbekannte Kennung bekommen keinen Rueckblick.
+    func testSetReflectionNurFuerMeditation() {
         let diary = makeDiary()
         let w = recordWorkout(diary, at: clock.addingTimeInterval(-900))
         let b = diary.record(kind: .breath, programId: "own.y", startedAt: clock.addingTimeInterval(-700),
                              durationSeconds: 120, completed: true)
-        let m = recordMeditation(diary, secondsAgo: 500)
         let before = diary.entries()
-        diary.setTopic(id: w, topic: "Thema")
-        diary.setTopic(id: b, topic: "Thema")
-        diary.setTopic(id: UUID(), topic: "Thema")
+        diary.setReflection(id: w, carried: .yes, note: "x")
+        diary.setReflection(id: b, carried: .yes, note: "x")
+        diary.setReflection(id: UUID(), carried: .yes, note: "x")
         XCTAssertEqual(diary.entries(), before)
-        XCTAssertNil(diary.entries().first { $0.id == m }?.note)
     }
 
-    /// Verhalten: Das Thema bleibt nach einer neuen Instanz erhalten und setzt keine Bewertung.
-    func testSetTopicUeberlebtNeueInstanzOhneBewertung() {
-        let diary = makeDiary()
-        let id = recordMeditation(diary)
-        diary.setTopic(id: id, topic: "Dankbarkeit")
-        let e = makeDiary().entries().first { $0.id == id }
-        XCTAssertEqual(e?.note, "Dankbarkeit")
-        XCTAssertNil(e?.rating)
+    /// Verhalten: Alte Eintraege ohne die neuen Felder bleiben lesbar (Thema bleibt erhalten).
+    func testAlteEintraegeOhneSatzBleibenLesbar() throws {
+        let old = #"[{"id":"6F1D6A52-0D2B-4E37-9C0A-111111111111","startedAt":0,"kind":"meditation","durationSeconds":600,"completed":true,"note":"Dankbarkeit"}]"#
+        defaults.set(Data(old.utf8), forKey: SessionDiary.key)
+        let e = try XCTUnwrap(makeDiary().entries().first)
+        XCTAssertEqual(e.note, "Dankbarkeit")
+        XCTAssertNil(e.intention)
+        XCTAssertNil(e.carried)
     }
 }
