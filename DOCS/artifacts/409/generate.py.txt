@@ -1,0 +1,81 @@
+"""Erzeugt die Icon-Composer-Pakete (.icon) und rendert sie mit Apples ictool.
+Aufruf im Ordner DOCS/artifacts/409: python3 generate.py  (vorher umbenennen)"""
+import json, math, os, shutil, subprocess, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+C = 512
+
+def pt(cx, cy, r, deg):
+    a = math.radians(deg)
+    return f"{cx + r*math.cos(a):.1f} {cy + r*math.sin(a):.1f}"
+
+def arc(cx, cy, r, a0, a1, w):
+    big = 1 if a1 - a0 > 180 else 0
+    return lambda c: (f'<path d="M {pt(cx,cy,r,a0)} A {r} {r} 0 {big} 1 {pt(cx,cy,r,a1)}" fill="none" '
+                      f'stroke="{c}" stroke-width="{w}" stroke-linecap="round"/>')
+
+def disc(cx, cy, r):
+    return lambda c: f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{c}"/>'
+
+# Je Entwurf: Grund hell/dunkel (oben, unten), Ebenen von vorn nach hinten: Name, Form, hell, dunkel, getönt
+# (getönt = Grauwert, aus dem das System die Farbe des Nutzers rechnet)
+def _dot(deg, r): return round(C + r*math.cos(math.radians(deg))), round(C + r*math.sin(math.radians(deg)))
+ICONS = {
+ "a-ring": dict(bg=("#FFFFFF", "#E6EDFA"), dark=("#1B2338", "#0D1220"), layers=[
+    ("punkt", disc(C, C, 116), "#12A67A", "#3DD9A4", "#FFFFFF"),
+    ("ring", arc(C, C, 296, 90, 360, 104), "#2C5FD6", "#7FA6FF", "#D9D9D9")]),
+ "b-schluss": dict(bg=("#4B83F5", "#1F4FC4"), dark=("#1B2A52", "#0C142B"), layers=[
+    ("punkt", disc(*_dot(-45, 280), 92), "#7DF0C0", "#5FE3B0", "#FFFFFF"),
+    ("ring", arc(C, C, 280, -7, 277, 104), "#FFFFFF", "#A9C3FF", "#D9D9D9")]),
+ "c-schale": dict(bg=("#35BE8F", "#0E8566"), dark=("#143A31", "#091D18"), layers=[
+    ("punkt", disc(C, 372, 116), "#FFE08A", "#FFD978", "#FFFFFF"),
+    ("schale", arc(C, 432, 290, 0, 180, 104), "#FFFFFF", "#8FE8C8", "#E6E6E6")]),
+ "d-kreise": dict(bg=("#FFFFFF", "#E4F1F2"), dark=("#17263A", "#0B1420"), layers=[
+    ("klein", disc(276, 722, 112), "#7FE3B8", "#A5F2D0", "#FFFFFF"),
+    ("mittel", disc(424, 584, 170), "#1FB088", "#35CFA0", "#DADADA"),
+    ("gross", disc(640, 402, 236), "#2C5FD6", "#4C7DF0", "#B4B4B4")]),
+}
+
+def rgb(h):
+    return "srgb:" + ",".join(f"{int(h[i:i+2],16)/255:.5f}" for i in (1,3,5)) + ",1.00000"
+
+def grad(p):
+    return {"linear-gradient": [rgb(p[0]), rgb(p[1])],
+            "orientation": {"start": {"x": .5, "y": 0}, "stop": {"x": .5, "y": 1}}}
+
+def svg(body):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">{body}</svg>\n'
+
+def build(name, d):
+    pkg = f"{HERE}/icons/{name}.icon"
+    shutil.rmtree(pkg, ignore_errors=True); os.makedirs(pkg + "/Assets")
+    groups = []
+    for n, form, light, dark, tint in d["layers"]:
+        for suffix, col in (("", light), ("-dark", dark), ("-tinted", tint)):
+            open(f"{pkg}/Assets/{n}{suffix}.svg", "w").write(svg(form(col)))
+        groups.append({"layers": [{"glass": True, "name": n, "image-name-specializations": [
+            {"value": f"{n}.svg"}, {"appearance": "dark", "value": f"{n}-dark.svg"},
+            {"appearance": "tinted", "value": f"{n}-tinted.svg"}]}],
+            "shadow": {"kind": "neutral", "opacity": .5}, "specular": True})
+    json.dump({"fill-specializations": [{"value": grad(d["bg"])}, {"appearance": "dark", "value": grad(d["dark"])}],
+               "groups": groups, "supported-platforms": {"circles": ["watchOS"], "squares": "shared"}},
+              open(pkg + "/icon.json", "w"), indent=2)
+    g = f'<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="{d["bg"][0]}"/><stop offset="1" stop-color="{d["bg"][1]}"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#g)"/>'
+    open(f"{HERE}/icons/{name}.svg", "w").write(svg(g + "".join(f(l) for _, f, l, *_ in reversed(d["layers"]))))
+    return pkg
+
+def render(pkg, out, platform, rend, px):
+    dev = subprocess.check_output(["xcode-select", "-p"], text=True).strip()
+    subprocess.run([f"{dev}/../Applications/Icon Composer.app/Contents/Executables/ictool", pkg, "--export-image",
+        "--output-file", out, "--platform", platform, "--rendition", rend,
+        "--width", str(px), "--height", str(px), "--scale", "1"], check=True, stdout=subprocess.DEVNULL)
+
+if __name__ == "__main__":
+    scratch = sys.argv[1] if len(sys.argv) > 1 else None
+    todo = {n: build(n, d) for n, d in ICONS.items()}
+    if len(sys.argv) > 2: todo["loose-ends"] = sys.argv[2]   # nur lesen
+    for n, p in todo.items():
+        render(p, f"{HERE}/bilder/{n}.png", "iOS", "Default", 512)
+        render(p, f"{HERE}/bilder/{n}-watch.png", "watchOS", "Default", 512)
+        if scratch:
+            for r in ("Dark", "TintedLight", "TintedDark", "ClearLight", "ClearDark"):
+                render(p, f"{scratch}/{n}-{r}.png", "iOS", r, 256)
