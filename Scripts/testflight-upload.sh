@@ -38,9 +38,14 @@ fi
 # 3. Datenschutz-Manifeste im Archiv prüfen (#336); ein Fehler bricht hier ab (set -e)
 ./Scripts/pruefe-datenschutz-archiv.sh "$ARCHIVE"
 
-# App-Icon in iPhone- und Watch-Paket prüfen (#413); ein Fehler bricht vor dem Upload ab
+# App-Icon prüfen (#413); ein Fehler bricht vor dem Upload ab. Eine Watch-App wird mitgeprüft, sobald das Archiv
+# eine enthält (heute bettet das iPhone-Target keine ein).
 APP="$ARCHIVE/Products/Applications/Lean Health Timer.app"
-./Scripts/pruefe-appicon.sh "$APP" "$APP/Watch/"*.app
+PAKETE=("$APP")
+for watch in "$APP/Watch/"*.app; do
+  if [ -d "$watch" ]; then PAKETE+=("$watch"); fi
+done
+./Scripts/pruefe-appicon.sh "${PAKETE[@]}"
 
 # 4. Exportieren und hochladen (destination=upload in den ExportOptions)
 echo "==> Exportiere und lade zu App Store Connect hoch …"
