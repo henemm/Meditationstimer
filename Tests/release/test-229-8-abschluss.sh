@@ -51,7 +51,9 @@
 #          „<X> von 51 ACs sind erfüllt“ mit X = Zahl der AC-Zeilen mit Stand `erfüllt` (Nachtrag AC-6).
 #
 # Für Gegenproben überschreibbar: ABSCHLUSS_DOK (Dokument), ABSCHLUSS_PROTOKOLLE (Protokollordner),
-# ABSCHLUSS_VERTRAG_TEST (Diensttest), ABSCHLUSS_COMMIT (Abschluss-Stand, Vorgabe Merge von PR #319). Quellen der Sollmengen (Wirkungstabelle, Testordner) kommen immer aus dem Repo.
+# ABSCHLUSS_VERTRAG_TEST (Diensttest), ABSCHLUSS_COMMIT (Abschluss-Stand, Vorgabe Merge von PR #319).
+# Die Sollmengen (Wirkungstabelle, XCTSkip-Stellen, UI-Klassen) kommen immer aus git am Abschluss-Stand, nicht aus dem
+# Arbeitsbaum: Das Dokument beschreibt den Abschluss von #229, spätere Änderungen belegen ihre eigenen Tickets (#413).
 # Aufruf: ./Scripts/release-test-lauf.sh Tests/release/test-229-8-abschluss.sh   (Exit 0 = alles grün)
 set -u
 cd "$(dirname "$0")/../.." || exit 1
@@ -117,9 +119,23 @@ def rows(text):
 def ohne_kommentar(text):
     return [l for l in text.splitlines() if not re.match(r"^\s*//", l)]
 
-def code_lines(path):
-    with open(path, encoding="utf-8") as f:
-        return ohne_kommentar(f.read())
+def git(*args):
+    return subprocess.run(["git", "-c", "core.quotePath=false", *args], capture_output=True, check=True).stdout.decode("utf-8")
+
+def am_abschluss(path):
+    """Inhalt einer Repo-Datei am Abschluss-Stand; None, wenn git sie nicht lesen kann."""
+    try:
+        return git("show", f"{ABSCHLUSS}:{path}")
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+def swift_am_abschluss(ordner):
+    """{Pfad: Codezeilen} aller Swift-Dateien unter ordner am Abschluss-Stand; leer, wenn nicht lesbar."""
+    try:
+        namen = [p for p in git("ls-tree", "-r", "--name-only", ABSCHLUSS, f"{ordner}/").splitlines() if p.endswith(".swift")]
+        return {p: ohne_kommentar(git("show", f"{ABSCHLUSS}:{p}")) for p in sorted(namen)}
+    except (OSError, subprocess.CalledProcessError):
+        return {}
 
 def lesen(path):
     with open(path, encoding="utf-8", errors="replace") as f:
@@ -250,7 +266,7 @@ for b in BEREICHE:
 
 # (wirk) Angaben aus der Wirkungstabelle
 angaben, in_tab = [], False
-for line in open(WIRK, encoding="utf-8").read().splitlines():
+for line in (am_abschluss(WIRK) or "").splitlines():
     s = line.strip()
     if not s.startswith("|"):
         in_tab = False; continue
@@ -268,8 +284,10 @@ for a in angaben:
 check(not fehlend, f"Wirkungstabelle: alle {len(angaben)} Angaben stehen im Dokument", "fehlen: " + ", ".join(fehlend[:8]))
 
 # (skip) XCTSkip je Datei
-for path in sorted(glob.glob(f"{UNIT}/**/*.swift", recursive=True) + glob.glob(f"{UI}/**/*.swift", recursive=True)):
-    zahl = sum(1 for l in code_lines(path) if "XCTSkip" in l)
+unit_alt, ui_alt = swift_am_abschluss(UNIT), swift_am_abschluss(UI)
+check(bool(unit_alt) and bool(ui_alt), f"Testordner am Abschluss-Stand {ABSCHLUSS[:8]} gelesen", "Commit nicht lesbar")
+for path, zeilen in {**unit_alt, **ui_alt}.items():
+    zahl = sum(1 for l in zeilen if "XCTSkip" in l)
     if zahl == 0:
         continue
     hit = [r for r in R if len(r) >= 2 and r[0] == "XCTSkip" and r[1].strip("`") == path]
@@ -296,27 +314,11 @@ def klassen_mit_tests(dateien):
                 klassen[cur] += 1
     return sorted(k for k, n in klassen.items() if n > 0)
 
-def ui_dateien_am(commit):
-    """Codezeilen je UI-Testdatei am Commit; None, wenn git ihn nicht (vollständig) lesen kann."""
-    def git(*args):
-        return subprocess.run(["git", "-c", "core.quotePath=false", *args], capture_output=True, check=True).stdout.decode("utf-8")
-    try:
-        namen = [p for p in git("ls-tree", "--name-only", commit, f"{UI}/").splitlines() if p.endswith(".swift")]
-        return [ohne_kommentar(git("show", f"{commit}:{p}")) for p in namen]
-    except (OSError, subprocess.CalledProcessError):
-        return None
-
-mit_tests = klassen_mit_tests(code_lines(p) for p in sorted(glob.glob(f"{UI}/*.swift")))
-check(len(mit_tests) >= 1, f"UI-Testklassen gelesen ({len(mit_tests)})", "keine gefunden (Leser kaputt)")
 # Pflicht sind die Klassen am Abschluss-Stand; spätere konnten im Gesamtlauf nicht laufen.
-alt_dateien = ui_dateien_am(ABSCHLUSS)
-pflicht = klassen_mit_tests(alt_dateien or [])
+ui_direkt = {p: z for p, z in ui_alt.items() if os.path.dirname(p) == UI}
+pflicht = klassen_mit_tests(ui_direkt.values())
 check(len(pflicht) >= 1, f"UI-Testklassen am Abschluss-Stand {ABSCHLUSS[:8]} gelesen ({len(pflicht)})",
-      "Commit nicht im Repo oder nicht lesbar, Pflichtklassen unbekannt" if alt_dateien is None else "keine gefunden (Leser kaputt)")
-if pflicht:
-    for k in mit_tests:
-        if k not in pflicht:
-            check(True, f"UI {k}: nach Abschluss entstanden, Nachweis im eigenen Ticket")
+      "Commit nicht im Repo oder nicht lesbar, Pflichtklassen unbekannt" if not ui_direkt else "keine gefunden (Leser kaputt)")
 ERG = re.compile(r"^Executed ([0-9]+) tests?, with (?:[0-9]+ tests? skipped and )?([0-9]+) failures?$")
 for k in pflicht:
     hit = [r for r in R if len(r) >= 3 and r[0] == k and ERG.match(r[1])]
@@ -337,13 +339,13 @@ for k in pflicht:
 def pfad_dok(name):
     return f"DOCS/artifacts/feat-229-runde8-gesamtabschluss/{name}"
 starter = set()
-for path in sorted(glob.glob(f"{UI}/*.swift")):
+for zeilen in ui_direkt.values():
     cur = None
-    for l in code_lines(path):
+    for l in zeilen:
         m = re.match(r"^\s*(?:(?:final|open|public|internal|private|fileprivate|@\w+)\s+)*class\s+(\w+)\s*:", l)
         if m: cur = m.group(1)
         elif re.match(r"^extension\s", l): cur = None
-        if cur in mit_tests and SITZUNGSSTART.search(l): starter.add(cur)
+        if cur in pflicht and SITZUNGSSTART.search(l): starter.add(cur)
 fremd = sorted(starter - set(KLASSEN_ENDSTAND) - AUSNAHMEN_ENDSTAND)
 check(len(starter) >= 1 and not fremd, f"Endstand: alle {len(starter)} Klassen mit Sitzungsstart gelistet oder ausgenommen", "nicht gelistet: " + ", ".join(fremd))
 for k in sorted(AUSNAHMEN_ENDSTAND):
