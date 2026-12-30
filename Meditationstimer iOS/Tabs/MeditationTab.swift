@@ -29,6 +29,7 @@ struct MeditationTab: View {
     @State private var showingInfo: AtemView.Preset? = nil
     @State private var runningPreset: AtemView.Preset? = nil
     @State private var showSettings = false
+    @State private var editMode: EditMode = .inactive   // #402: Umsortieren der Atem-Uebungen
 
     // Open Meditation state (from OffenView)
     @AppStorage("phase1Minutes") private var phase1Minutes: Int = 10
@@ -139,16 +140,21 @@ struct MeditationTab: View {
                         .padding(.top, 8)
 
                         // MARK: - Breathing Presets
-                        ForEach(presets) { preset in
-                            AtemView.Row(
-                                preset: preset,
-                                play: { runningPreset = preset },
-                                edit: { showingEditor = preset },
-                                showInfo: { showingInfo = preset }
-                            )
-                            .reminderHighlight(rowId: SessionDiary.programId(claudeItemId: preset.claude?.itemId, uuid: preset.id), tab: .meditation)
-                            .padding(.horizontal, 16)
-                            .id(SessionDiary.programId(claudeItemId: preset.claude?.itemId, uuid: preset.id))
+                        if editMode.isEditing {
+                            ReorderableRows(items: $presets, idPrefix: "atem",
+                                            title: { ($0.emoji, $0.name) }, onChange: savePresets)
+                        } else {
+                            ForEach(presets) { preset in
+                                AtemView.Row(
+                                    preset: preset,
+                                    play: { runningPreset = preset },
+                                    edit: { showingEditor = preset },
+                                    showInfo: { showingInfo = preset }
+                                )
+                                .reminderHighlight(rowId: SessionDiary.programId(claudeItemId: preset.claude?.itemId, uuid: preset.id), tab: .meditation)
+                                .padding(.horizontal, 16)
+                                .id(SessionDiary.programId(claudeItemId: preset.claude?.itemId, uuid: preset.id))
+                            }
                         }
 
                         // MARK: - Add Preset Card
@@ -171,6 +177,13 @@ struct MeditationTab: View {
                 .onChange(of: router.highlight) { _, _ in scrollToReminderHighlight() }
                 .onChange(of: isSessionActive || runningPreset != nil) { _, running in router.sessionRunning = running }
                 .toolbar {
+                    if !isSessionActive && runningPreset == nil && presets.count > 1 {
+                        ToolbarItem(placement: .topBarLeading) {
+                            EditButton()
+                                .environment(\.editMode, $editMode)
+                                .accessibilityIdentifier("list.reorder")
+                        }
+                    }
                     if !isSessionActive && runningPreset == nil {
                         ToolbarItem(placement: .topBarTrailing) {
                             Button(action: { showSettings = true }) {

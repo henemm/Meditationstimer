@@ -35,6 +35,7 @@ struct WorkoutTab: View {
 
     // Workout Programs state (from WorkoutProgramsView)
     @State private var sets: [WorkoutSet] = []
+    @State private var editMode: EditMode = .inactive   // #403: Umsortieren der Workouts
     @State private var showingEditor: WorkoutSet? = nil
     @State private var newDraftId: UUID? = nil
     @State private var showingInfo: WorkoutSet? = nil
@@ -167,16 +168,23 @@ struct WorkoutTab: View {
 
     // MARK: - Workout Program Rows
     private var programRows: some View {
-        ForEach(sets) { set in
-            WorkoutProgramsView.WorkoutSetRow(
-                set: set,
-                play: { startProgram(set) },
-                edit: { showingEditor = set },
-                showInfo: { showingInfo = set }
-            )
-            .reminderHighlight(rowId: SessionDiary.programId(claudeItemId: set.claude?.itemId, uuid: set.id), tab: .workout)
-            .padding(.horizontal, 16)
-            .id(SessionDiary.programId(claudeItemId: set.claude?.itemId, uuid: set.id))
+        Group {
+            if editMode.isEditing {
+                ReorderableRows(items: $sets, idPrefix: "workout",
+                                title: { ($0.emoji, $0.name) }, onChange: saveSets)
+            } else {
+                ForEach(sets) { set in
+                    WorkoutProgramsView.WorkoutSetRow(
+                        set: set,
+                        play: { startProgram(set) },
+                        edit: { showingEditor = set },
+                        showInfo: { showingInfo = set }
+                    )
+                    .reminderHighlight(rowId: SessionDiary.programId(claudeItemId: set.claude?.itemId, uuid: set.id), tab: .workout)
+                    .padding(.horizontal, 16)
+                    .id(SessionDiary.programId(claudeItemId: set.claude?.itemId, uuid: set.id))
+                }
+            }
         }
     }
 
@@ -198,6 +206,13 @@ struct WorkoutTab: View {
 
     @ToolbarContentBuilder
     private var settingsToolbar: some ToolbarContent {
+        if !isSessionActive && sets.count > 1 {
+            ToolbarItem(placement: .topBarLeading) {
+                EditButton()
+                    .environment(\.editMode, $editMode)
+                    .accessibilityIdentifier("list.reorder")
+            }
+        }
         if !isSessionActive {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(action: { showSettings = true }) {
