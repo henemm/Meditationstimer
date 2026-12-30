@@ -38,6 +38,10 @@ fi
 # 3. Datenschutz-Manifeste im Archiv prüfen (#336); ein Fehler bricht hier ab (set -e)
 ./Scripts/pruefe-datenschutz-archiv.sh "$ARCHIVE"
 
+# App-Icon in iPhone- und Watch-Paket prüfen (#413); ein Fehler bricht vor dem Upload ab
+APP="$ARCHIVE/Products/Applications/Lean Health Timer.app"
+./Scripts/pruefe-appicon.sh "$APP" "$APP/Watch/"*.app
+
 # 4. Exportieren und hochladen (destination=upload in den ExportOptions)
 echo "==> Exportiere und lade zu App Store Connect hoch …"
 xcodebuild -exportArchive \
