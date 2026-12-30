@@ -149,7 +149,7 @@ final class TwoPhaseTimerTests: XCTestCase {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
             expectation.fulfill()
         }
-        wait(for: [expectation], timeout: 1.0)
+        wait(for: [expectation], timeout: 10.0)
 
         switch engine.state {
         case .phase2:

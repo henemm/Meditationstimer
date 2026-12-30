@@ -39,6 +39,7 @@ struct WorkoutTab: View {
     @State private var newDraftId: UUID? = nil
     @State private var showingInfo: WorkoutSet? = nil
     @State private var runningSet: WorkoutSet? = nil
+    @State private var editMode: EditMode = .inactive   // #403: Reihenfolge der Programme ziehen
 
     @State private var showSettings = false
     @AppStorage("countdownBeforeStart") private var countdownBeforeStart: Int = 0
@@ -136,6 +137,11 @@ struct WorkoutTab: View {
                 .padding(.horizontal, 16)
             programsHeader
             programRows
+            if TestProbe.isActive {
+                Color.clear.frame(width: 1, height: 1).accessibilityElement()
+                    .accessibilityIdentifier("workout.list.order")
+                    .testProbe(sets.map(\.name).joined(separator: "|")).probeOnly()
+            }
             addSetCard
         }
         .padding(.top, 8)
@@ -160,13 +166,49 @@ struct WorkoutTab: View {
                 .font(.headline)
                 .foregroundStyle(.secondary)
             Spacer()
+            if sets.count > 1 {
+                Button(LocalizedStringKey(editMode.isEditing ? "Done" : "Edit")) {
+                    withAnimation(.smooth) { editMode = editMode.isEditing ? .inactive : .active }
+                }
+                .font(.body)
+                .accessibilityIdentifier("workout.list.editToggle")
+            }
         }
         .padding(.horizontal, 20)
         .padding(.top, 8)
     }
 
     // MARK: - Workout Program Rows
+    @ViewBuilder
     private var programRows: some View {
+        if editMode.isEditing && sets.count > 1 { reorderList } else { cardRows }
+    }
+
+    /// #403: Umsortieren wie bei den Gewohnheiten (`List` + `onMove`); das freie Workout steht ausserhalb dieser Liste.
+    private var reorderList: some View {
+        List {
+            ForEach(sets) { set in
+                HStack(spacing: 12) {
+                    Text(set.emoji).font(.title2)
+                    Text(LocalizedStringKey(set.name)).font(.headline)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("workout.reorder.\(set.name)")
+                .listRowBackground(Color.clear)
+            }
+            .onMove { from, to in
+                sets.move(fromOffsets: from, toOffset: to)
+                saveSets()
+            }
+        }
+        .listStyle(.plain)
+        .environment(\.editMode, $editMode)
+        .scrollDisabled(true)
+        .frame(height: CGFloat(sets.count) * 56 + 8)
+        .padding(.horizontal, 16)
+    }
+
+    private var cardRows: some View {
         ForEach(sets) { set in
             WorkoutProgramsView.WorkoutSetRow(
                 set: set,
