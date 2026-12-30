@@ -133,6 +133,7 @@
 		B7AC15882E79CFFC00D0430A /* Exceptions for "Meditationstimer iOS" folder in "Meditationstimer Watch App" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				AppIcon.icon,
 				auftakt.caf,
 				Localizable.xcstrings,
 			);
