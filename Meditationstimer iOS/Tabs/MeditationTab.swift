@@ -28,6 +28,7 @@ struct MeditationTab: View {
     @State private var newDraftId: UUID? = nil
     @State private var showingInfo: AtemView.Preset? = nil
     @State private var runningPreset: AtemView.Preset? = nil
+    @State private var editMode: EditMode = .inactive   // #402: Reihenfolge der Uebungen ziehen
     @State private var showSettings = false
 
     // Open Meditation state (from OffenView)
@@ -108,6 +109,50 @@ struct MeditationTab: View {
         return false
     }
 
+    // MARK: - Breathing Presets
+    @ViewBuilder
+    private var presetRows: some View {
+        if editMode.isEditing && presets.count > 1 { reorderList } else { presetCards }
+    }
+
+    /// #402: Umsortieren wie bei den Workouts (#403); die freie Meditation steht ausserhalb dieser Liste.
+    private var reorderList: some View {
+        List {
+            ForEach(presets) { preset in
+                HStack(spacing: 12) {
+                    Text(preset.emoji).font(.title2)
+                    Text(preset.name).font(.headline)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("atem.reorder.\(preset.name)")
+                .listRowBackground(Color.clear)
+            }
+            .onMove { from, to in
+                presets.move(fromOffsets: from, toOffset: to)
+                savePresets()
+            }
+        }
+        .listStyle(.plain)
+        .environment(\.editMode, $editMode)
+        .scrollDisabled(true)
+        .frame(height: CGFloat(presets.count) * 56 + 8)
+        .padding(.horizontal, 16)
+    }
+
+    private var presetCards: some View {
+        ForEach(presets) { preset in
+            AtemView.Row(
+                preset: preset,
+                play: { runningPreset = preset },
+                edit: { showingEditor = preset },
+                showInfo: { showingInfo = preset }
+            )
+            .reminderHighlight(rowId: SessionDiary.programId(claudeItemId: preset.claude?.itemId, uuid: preset.id), tab: .meditation)
+            .padding(.horizontal, 16)
+            .id(SessionDiary.programId(claudeItemId: preset.claude?.itemId, uuid: preset.id))
+        }
+    }
+
     var body: some View {
         ZStack {
             NavigationStack {
@@ -134,21 +179,23 @@ struct MeditationTab: View {
                                 .foregroundStyle(.secondary)
                                 .accessibilityIdentifier("atem.list.heading")
                             Spacer()
+                            if presets.count > 1 {
+                                Button(LocalizedStringKey(editMode.isEditing ? "Done" : "Edit")) {
+                                    withAnimation(.smooth) { editMode = editMode.isEditing ? .inactive : .active }
+                                }
+                                .font(.body)
+                                .accessibilityIdentifier("atem.list.editToggle")
+                            }
                         }
                         .padding(.horizontal, 20)
                         .padding(.top, 8)
 
                         // MARK: - Breathing Presets
-                        ForEach(presets) { preset in
-                            AtemView.Row(
-                                preset: preset,
-                                play: { runningPreset = preset },
-                                edit: { showingEditor = preset },
-                                showInfo: { showingInfo = preset }
-                            )
-                            .reminderHighlight(rowId: SessionDiary.programId(claudeItemId: preset.claude?.itemId, uuid: preset.id), tab: .meditation)
-                            .padding(.horizontal, 16)
-                            .id(SessionDiary.programId(claudeItemId: preset.claude?.itemId, uuid: preset.id))
+                        presetRows
+                        if TestProbe.isActive {
+                            Color.clear.frame(width: 1, height: 1).accessibilityElement()
+                                .accessibilityIdentifier("atem.list.order")
+                                .testProbe(presets.map(\.name).joined(separator: "|")).probeOnly()
                         }
 
                         // MARK: - Add Preset Card
