@@ -1,0 +1,127 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "srgb:1.00000,1.00000,1.00000,1.00000",
+          "srgb:0.89412,0.94510,0.94902,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.5,
+            "y": 0
+          },
+          "stop": {
+            "x": 0.5,
+            "y": 1
+          }
+        }
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "srgb:0.09020,0.14902,0.22745,1.00000",
+          "srgb:0.04314,0.07843,0.12549,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.5,
+            "y": 0
+          },
+          "stop": {
+            "x": 0.5,
+            "y": 1
+          }
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "layers": [
+        {
+          "glass": true,
+          "name": "klein",
+          "image-name-specializations": [
+            {
+              "value": "klein.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "klein-dark.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "klein-tinted.svg"
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "specular": true
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "name": "mittel",
+          "image-name-specializations": [
+            {
+              "value": "mittel.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "mittel-dark.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "mittel-tinted.svg"
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "specular": true
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "name": "gross",
+          "image-name-specializations": [
+            {
+              "value": "gross.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "gross-dark.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "gross-tinted.svg"
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "specular": true
+    }
+  ],
+  "supported-platforms": {
+    "circles": [
+      "watchOS"
+    ],
+    "squares": "shared"
+  }
+}

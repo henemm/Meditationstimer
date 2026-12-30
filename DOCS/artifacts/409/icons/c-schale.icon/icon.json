@@ -1,0 +1,101 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "srgb:0.20784,0.74510,0.56078,1.00000",
+          "srgb:0.05490,0.52157,0.40000,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.5,
+            "y": 0
+          },
+          "stop": {
+            "x": 0.5,
+            "y": 1
+          }
+        }
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "srgb:0.07843,0.22745,0.19216,1.00000",
+          "srgb:0.03529,0.11373,0.09412,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.5,
+            "y": 0
+          },
+          "stop": {
+            "x": 0.5,
+            "y": 1
+          }
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "layers": [
+        {
+          "glass": true,
+          "name": "punkt",
+          "image-name-specializations": [
+            {
+              "value": "punkt.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "punkt-dark.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "punkt-tinted.svg"
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "specular": true
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "name": "schale",
+          "image-name-specializations": [
+            {
+              "value": "schale.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "schale-dark.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "schale-tinted.svg"
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "specular": true
+    }
+  ],
+  "supported-platforms": {
+    "circles": [
+      "watchOS"
+    ],
+    "squares": "shared"
+  }
+}
