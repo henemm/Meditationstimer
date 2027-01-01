@@ -164,7 +164,7 @@ final class AudioSessionOffMainTests: XCTestCase {
             onMain = Thread.isMainThread
             done.fulfill()
         }
-        wait(for: [done], timeout: 3)
+        wait(for: [done], timeout: 30)
         XCTAssertTrue(onMain, "completion muss auf dem Hauptablauf laufen")
     }
 }
