@@ -135,7 +135,7 @@ struct MeditationTab: View {
         .listStyle(.plain)
         .environment(\.editMode, $editMode)
         .scrollDisabled(true)
-        .frame(height: CGFloat(presets.count) * 56 + 8)
+        .reorderListHeight(estimate: CGFloat(presets.count) * 56 + 8)
         .padding(.horizontal, 16)
     }
 

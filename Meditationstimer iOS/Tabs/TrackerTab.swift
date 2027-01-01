@@ -119,7 +119,7 @@ struct TrackerTab: View {
                 // Calculate height based on tracker types
                 // Level-based trackers (3 rows: header, buttons, status) need ~200pt
                 // Counter trackers (1 row) need ~130pt
-                .frame(height: calculateListHeight())
+                .reorderListHeight(estimate: calculateListHeight(), keepsEstimate: true)
             }
         }
     }

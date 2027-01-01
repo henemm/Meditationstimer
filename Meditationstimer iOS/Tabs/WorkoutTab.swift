@@ -204,7 +204,7 @@ struct WorkoutTab: View {
         .listStyle(.plain)
         .environment(\.editMode, $editMode)
         .scrollDisabled(true)
-        .frame(height: CGFloat(sets.count) * 56 + 8)
+        .reorderListHeight(estimate: CGFloat(sets.count) * 56 + 8)
         .padding(.horizontal, 16)
     }
 
