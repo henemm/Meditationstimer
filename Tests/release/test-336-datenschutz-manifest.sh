@@ -435,6 +435,10 @@ def upload(name, quelle):
         if os.path.isfile(p):
             os.makedirs(os.path.dirname(os.path.join(repo, p)), exist_ok=True)
             shutil.copy(p, os.path.join(repo, p))
+    icon = os.path.join(repo, "Scripts/pruefe-appicon.sh")  # Icon-Prüfung (#413) ist hier nicht Gegenstand
+    with open(icon, "w", encoding="utf-8") as f:
+        f.write("#!/bin/bash\nexit 0\n")
+    os.chmod(icon, 0o755)
     attrappe = os.path.join(bin_, "xcodebuild")
     with open(attrappe, "w", encoding="utf-8") as f:
         f.write('#!/bin/bash\nfor a in "$@"; do\n'

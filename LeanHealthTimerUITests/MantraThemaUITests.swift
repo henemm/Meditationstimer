@@ -285,6 +285,76 @@ final class MantraThemaUITests: XCTestCase {
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 10), "Karte ist nicht zurueck")
     }
 
+    // MARK: - #421 Rueckblick-Frage abschaltbar
+
+    private func askSwitch() -> XCUIElement { app.switches["settings.askAfterMeditation"] }
+
+    private func openSettingsAtAskSwitch(file: StaticString = #filePath, line: UInt = #line) {
+        app.dismissStartHealthSheetIfAny()
+        app.tabButton(0).tap()
+        let gear = app.buttons["gearshape"]
+        XCTAssertTrue(gear.waitForExistence(timeout: 30), "Einstellungen-Knopf fehlt", file: file, line: line)
+        gear.tap()
+        XCTAssertTrue(app.navigationBars[UITestCatalog.text("Settings")].waitForExistence(timeout: 10),
+                      "Einstellungen oeffnen nicht", file: file, line: line)
+        for _ in 0..<10 where !(askSwitch().exists && askSwitch().isHittable) { app.swipeUp() }
+        XCTAssertTrue(askSwitch().waitForExistence(timeout: 5), "Schalter fehlt", file: file, line: line)
+    }
+
+    private func closeSettings() {
+        app.navigationBars.buttons[UITestCatalog.text("Done")].firstMatch.tap()
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 10), "Karte ist nicht zurueck")
+    }
+
+    private func flipAskSwitch() {
+        let inner = askSwitch().switches.firstMatch
+        (inner.exists ? inner : askSwitch()).tap()
+    }
+
+    private func keepScreenshot(_ name: String) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    /// Verhalten (#421): Schalter ist ab Werk an; ausgeschaltet uebersteht er den Neustart, dann endet die Meditation
+    /// mit Satz still (Satz bleibt an der Sitzung); wieder eingeschaltet kommt das Blatt.
+    func testAskSwitchSurvivesRestartAndControlsSheet() throws {
+        launch(["-introText", sentence])
+        openSettingsAtAskSwitch()
+        XCTAssertEqual(askSwitch().value as? String, "1", "Voreinstellung muss an sein")
+        XCTAssertEqual(askSwitch().label, UITestCatalog.text("Ask after the meditation"), "Beschriftung")
+        flipAskSwitch()
+        XCTAssertEqual(askSwitch().value as? String, "0", "Schalter geht nicht aus")
+        keepScreenshot("einstellung-aus")
+        closeSettings()
+        app.terminate()
+
+        app.launchArguments = ["enable-testing", "uitest-diary-readout", "-introText", sentence]
+        app.launch()
+        openSettingsAtAskSwitch()
+        XCTAssertEqual(askSwitch().value as? String, "0", "Wert geht beim Neustart verloren")
+        closeSettings()
+        startMeditation()
+        XCTAssertTrue(element("meditation.runIntro").waitForExistence(timeout: 5), "Satz steht nicht ueber dem Ring")
+        runLongerThanFiveSecondsAndEnd()
+        XCTAssertFalse(sheet().waitForExistence(timeout: 5), "Schalter aus: kein Blatt")
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 10), "Karte ist nicht zurueck")
+        keepScreenshot("ende-ohne-frage")
+        let d = waitForDiary { $0["kind"] == "meditation" }
+        XCTAssertEqual(d["intention"], sentence, "Satz bleibt an der Sitzung: \(d)")
+        XCTAssertEqual(d["carried"], "-", "Keine Antwort: \(d)")
+
+        openSettingsAtAskSwitch()
+        flipAskSwitch()
+        XCTAssertEqual(askSwitch().value as? String, "1", "Schalter geht nicht an")
+        closeSettings()
+        startMeditation()
+        runLongerThanFiveSecondsAndEnd()
+        XCTAssertTrue(sheet().waitForExistence(timeout: 10), "Schalter an: Blatt fehlt")
+    }
+
     // MARK: - AC-7
 
     private func openTodayInCalendar() {
