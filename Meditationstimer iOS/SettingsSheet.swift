@@ -25,6 +25,7 @@ struct SettingsSheet: View {
     @AppStorage("atemSoundTheme") private var selectedAtemTheme: AtemView.AtemSoundTheme = .distinctive
     @AppStorage("speakExerciseNames") private var speakExerciseNames: Bool = false
     @AppStorage("countdownBeforeStart") private var countdownBeforeStart: Int = 0
+    @AppStorage("askAfterMeditation") private var askAfterMeditation: Bool = true   // #421
 
     @State private var previewPlayer = AmbientSoundPlayer()
     @State private var gongPlayer = GongPlayer()
@@ -75,6 +76,15 @@ struct SettingsSheet: View {
                         .frame(width: 100, height: 120)
                         .help("Choose your daily workout goal in minutes.")
                     }
+                }
+
+                Section {
+                    Toggle(NSLocalizedString("Ask after the meditation", comment: "Settings toggle"), isOn: $askAfterMeditation)
+                        .accessibilityIdentifier("settings.askAfterMeditation")
+                } header: {
+                    Text(NSLocalizedString("Open Meditation", comment: "Section title"))
+                } footer: {
+                    Text(NSLocalizedString("After a meditation with a phrase or mantra, asks whether it carried you.", comment: "Reflection setting explanation"))
                 }
 
                 Section(header: Text(NSLocalizedString("Background Sounds", comment: "Settings section header"))) {

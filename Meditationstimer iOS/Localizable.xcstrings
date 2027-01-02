@@ -1,6 +1,40 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "After a meditation with a phrase or mantra, asks whether it carried you." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fragt nach einer Meditation mit Satz oder Mantra, ob er dich getragen hat."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After a meditation with a phrase or mantra, asks whether it carried you."
+          }
+        }
+      }
+    },
+    "Ask after the meditation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach der Meditation fragen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask after the meditation"
+          }
+        }
+      }
+    },
     "Drink Water" : {"comment" : "Tracker preset name (#97)", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Wasser trinken"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Drink Water"}}}},
     "Doomscrolling" : {"comment" : "Tracker preset name (#97)", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Doomscrolling"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Doomscrolling"}}}},
     "Snacking" : {"comment" : "Tracker preset name (#97)", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Snacking"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Snacking"}}}},

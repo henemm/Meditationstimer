@@ -64,6 +64,7 @@ struct MeditationTab: View {
 
     // AppStorage settings
     @AppStorage("logMeditationAsYogaWorkout") private var logMeditationAsYogaWorkout: Bool = false
+    @AppStorage("askAfterMeditation") private var askAfterMeditation: Bool = true   // #421
     @AppStorage("ambientSound") private var ambientSoundRaw: String = AmbientSound.none.rawValue
     @AppStorage("ambientSoundOffenEnabled") private var ambientSoundOffenEnabled: Bool = false
     @AppStorage("ambientSoundVolume") private var ambientSoundVolume: Int = 45
@@ -591,8 +592,8 @@ struct MeditationTab: View {
             if ran > 5 {
                 let id = SessionDiary().record(kind: .meditation, programId: nil, startedAt: sessionStart,
                                                durationSeconds: Int(ran.rounded()), completed: !manual, intention: introSnapshot)
-                // #395: Rueckblick nur mit Satz; ohne Satz endet die Meditation still
-                if let intention = introSnapshot { reflection = ReflectionTarget(id: id, intention: intention) }
+                // #395: Rueckblick nur mit Satz; ohne Satz endet die Meditation still. #421: abschaltbar
+                if askAfterMeditation, let intention = introSnapshot { reflection = ReflectionTarget(id: id, intention: intention) }
             }
         }
         // Log to HealthKit
